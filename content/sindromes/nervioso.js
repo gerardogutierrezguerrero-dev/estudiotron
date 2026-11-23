@@ -337,3 +337,84 @@ ECOE.register("sindromes", {
     { tipo: "mc", p: "Hallazgo en LCR:", ops: ["Disociación albúmino-citológica", "Bandas oligoclonales", "Neutrófilos", "Xantocromía"], r: 1, exp: "" },
   ],
 });
+
+/* Añadidos para el ECOE-MT (guía: cuadernillo del Taller de Propedéutica, módulo neurológico). */
+ECOE.register("sindromes", {
+  id: "encefalico",
+  sistema: "nervioso",
+  orden: 10,
+  emoji: "🧠",
+  titulo: "Síndrome encefálico",
+  resumen: "Daño del parénquima cerebral: alteración de conciencia, convulsiones, déficit focal y cambios de conducta, sin irritación meníngea.",
+  definicion: "Conjunto de manifestaciones por <b>afección del parénquima encefálico</b> (encefalitis, lesión estructural o encefalopatía metabólica). A diferencia del síndrome meníngeo, predominan la <b>disfunción cortical y el déficit focal</b>; puede coexistir con él (meningoencefalitis).",
+  causas: ["Encefalitis viral (<b>herpes simple</b>: lóbulo temporal), autoinmune", "Lesiones estructurales: EVC, tumor, absceso, traumatismo", "Encefalopatías metabólicas: hepática, urémica, hipoglucemia, hiponatremia, sepsis", "Tóxicos y fármacos"],
+  sintomas: ["<b>Alteración del estado de conciencia</b> (de confusión a coma)", "<b>Crisis convulsivas</b>", "<b>Déficit neurológico focal</b>: hemiparesia, afasia, alteración de pares", "Cambios de conducta o personalidad, alteraciones cognitivas, alucinaciones", "Fiebre si es infeccioso"],
+  inspeccionGeneral: "Glasgow, signos vitales (tríada de Cushing si hay hipertensión intracraneal), posturas de decorticación o descerebración, asterixis (metabólica).",
+  ippa: [
+    { fase: "M", clave: "<b>Conciencia y conducta alteradas</b>", detalle: "Confusión, desorientación, agitación o somnolencia; afasia si es cortical." },
+    { fase: "NC", clave: "Pupilas, fondo de ojo, pares", detalle: "Papiledema → hipertensión intracraneal. Pupila midriática fija → herniación." },
+    { fase: "Mo", clave: "<b>Déficit focal</b>", detalle: "Hemiparesia, posturas anormales; asterixis o mioclonías en las metabólicas." },
+    { fase: "S", clave: "Hemihipoestesia (si es focal)", detalle: "" },
+    { fase: "R", clave: "Babinski, hiperreflexia", detalle: "Signos de motora superior. <b>Sin</b> rigidez de nuca ni Kernig/Brudzinski (salvo meningoencefalitis)." },
+  ],
+  pista: "¿Cambió la <b>función</b> del cerebro (conciencia, conducta, convulsiones, déficit focal)? → encefálico. ¿Solo hay irritación de la cubierta (rigidez, Kernig, Brudzinski) con conciencia conservada? → meníngeo. Fiebre + convulsiones + conducta extraña → encefalitis herpética.",
+  diferenciales: {
+    cols: ["Hallazgo", "Meníngeo", "Encefálico"],
+    filas: [
+      ["Rigidez de nuca", "<b>Sí</b>", "No"],
+      ["Kernig / Brudzinski", "<b>Sí</b>", "No"],
+      ["Fotofobia", "<b>Sí</b>", "No"],
+      ["Náusea y vómito por irritación meníngea", "<b>Sí</b>", "Por HIC"],
+      ["Cefalea intensa y difusa", "Sí", "Sí (ambos)"],
+      ["Alteración del estado de conciencia", "Puede", "<b>Sí</b> (ambos)"],
+      ["Convulsiones", "Ocasional", "<b>Sí</b>"],
+      ["Déficit neurológico focal", "No", "<b>Sí</b>"],
+      ["Alteraciones cognitivas o de conducta", "No", "<b>Sí</b>"],
+    ],
+  },
+  estudios: ["Glucosa capilar inmediata, electrolitos, función hepática y renal, gasometría", "<b>TC de cráneo</b> (lesión estructural) antes de la punción si hay focalización", "Punción lumbar: PCR para herpes en sospecha de encefalitis", "RM y EEG"],
+  quiz: [
+    { tipo: "mc", p: "Hallazgo que distingue el síndrome encefálico del meníngeo:", ops: ["Cefalea", "Fiebre", "Déficit neurológico focal", "Vómito"], r: 2, exp: "" },
+    { tipo: "rel", p: "Relaciona el hallazgo con el síndrome:", pares: [["Rigidez de nuca", "Meníngeo"], ["Convulsiones y déficit focal", "Encefálico"], ["Alteración de conciencia", "Ambos"], ["Kernig positivo", "Meníngeo"]], exp: "" },
+    { tipo: "mc", p: "Fiebre, conducta extraña, convulsiones y lesión temporal:", ops: ["Meningitis bacteriana", "Encefalitis herpética", "HSA", "Migraña"], r: 1, exp: "" },
+    { tipo: "vf", p: "En todo paciente con alteración de conciencia debes medir la glucosa capilar.", r: true, exp: "La hipoglucemia es una causa reversible de encefalopatía." },
+  ],
+});
+
+ECOE.register("sindromes", {
+  id: "confusional-agudo",
+  sistema: "nervioso",
+  orden: 11,
+  emoji: "🌀",
+  titulo: "Síndrome confusional agudo (delirium)",
+  resumen: "Inicio agudo y fluctuante con inatención: se diagnostica con la escala CAM y siempre tiene una causa orgánica que buscar.",
+  definicion: "Disfunción cerebral <b>aguda y fluctuante</b> cuyo núcleo es la <b>inatención</b>, con pensamiento desorganizado o alteración del nivel de conciencia. Es una <b>urgencia</b>: es la expresión cerebral de otra enfermedad (infección, fármaco, desequilibrio metabólico).",
+  causas: ["Infecciones: neumonía, IVU, sepsis (muy común en ancianos)", "Fármacos: benzodiacepinas, anticolinérgicos, opioides; abstinencia de alcohol", "Metabólicas: hipoglucemia, hiponatremia, uremia, encefalopatía hepática, hipoxemia", "Dolor, retención urinaria, impactación fecal, privación de sueño", "EVC, traumatismo"],
+  sintomas: ["Cambio brusco de conducta (horas o días) que <b>va y viene</b>, peor en la noche", "Se distrae, no sigue la conversación", "Lenguaje incoherente", "Hiperactivo (agitación, se quita sondas) o <b>hipoactivo</b> (somnoliento, el más subdiagnosticado)", "Alucinaciones visuales"],
+  inspeccionGeneral: "Fiebre, hipoxemia, deshidratación, globo vesical, signos de abstinencia (temblor, diaforesis, taquicardia).",
+  ippa: [
+    { fase: "M", clave: "<b>CAM positivo</b>", detalle: "1. Inicio agudo y fluctuante + 2. Inatención + (3. Pensamiento desorganizado o 4. Conciencia alterada)." },
+    { fase: "NC", clave: "Habitualmente normales", detalle: "Si hay pares alterados, piensa en lesión estructural." },
+    { fase: "Mo", clave: "Asterixis, temblor, mioclonías", detalle: "Sugieren causa metabólica o tóxica." },
+    { fase: "S", clave: "Sin déficit focal", detalle: "Un déficit focal orienta a EVC (síndrome encefálico)." },
+    { fase: "R", clave: "Sin focalización", detalle: "" },
+  ],
+  pista: "El familiar dice “no es él, cambió de ayer a hoy y a ratos está bien”: aplica <b>CAM</b> y busca la causa (infección, fármaco, metabólica). La demencia es <b>crónica</b> y con atención conservada al inicio.",
+  diferenciales: {
+    cols: ["", "Delirium", "Demencia", "Psicosis primaria"],
+    filas: [
+      ["Inicio", "<b>Agudo</b> (horas-días)", "Insidioso (meses-años)", "Variable"],
+      ["Curso", "<b>Fluctuante</b>", "Progresivo", "Variable"],
+      ["Atención", "<b>Alterada</b>", "Conservada al inicio", "Generalmente conservada"],
+      ["Conciencia", "Alterada", "Normal", "Normal"],
+      ["Alucinaciones", "Visuales", "Tardías", "Auditivas"],
+      ["Reversible", "Sí, al tratar la causa", "No", "Con tratamiento"],
+    ],
+  },
+  estudios: ["Glucosa capilar, BH, electrolitos (Na), función renal y hepática", "EGO y urocultivo, radiografía de tórax, hemocultivos si hay fiebre", "Gasometría / SpO₂", "Revisión de fármacos", "TC de cráneo si hay déficit focal o traumatismo"],
+  quiz: [
+    { tipo: "mc", p: "Dato central (obligatorio) de la escala CAM, junto con el inicio agudo:", ops: ["Alucinaciones", "Inatención", "Agitación", "Desorientación en persona"], r: 1, exp: "" },
+    { tipo: "vf", p: "El delirium hipoactivo es el más fácil de reconocer.", r: false, exp: "Es el más subdiagnosticado: el paciente está quieto y somnoliento." },
+    { tipo: "mc", p: "Anciano con neumonía, 24 h con cambios fluctuantes, inatención y lenguaje incoherente:", ops: ["Demencia", "Síndrome confusional agudo", "Depresión", "Psicosis"], r: 1, exp: "Cumple 1 + 2 + 3 (y 4): CAM positivo." },
+  ],
+});

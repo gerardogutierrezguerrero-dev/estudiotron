@@ -43,7 +43,7 @@
       <span class="chip">${ECOE.sistemas[s.sistema]?.titulo || ""}</span>${bestChip("quiz.sx-" + s.id)}</a>`;
   const cardCaso = c => `<a class="card" href="#/ecoe/caso/${c.id}">
       <div class="emoji">${c.paciente.avatar}</div><h3>${c.titulo}</h3><p class="muted small">${c.resumen}</p>
-      <span class="chip">${ECOE.sistemas[c.sistema]?.titulo || ""}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
+      ${c.estacion ? `<span class="chip accent">🎯 ECOE-MT</span>` : ""}<span class="chip">${ECOE.sistemas[c.sistema]?.titulo || ""}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
 
   /* ---------- Vistas ---------- */
   function home() {
@@ -136,6 +136,51 @@
       <p class="muted small">Tu progreso se guarda solo en este navegador. Se cuenta tu mejor intento de cada examen y caso; “dominado” es ${DOMINADO}% o más.</p>`;
   }
 
+  /* ---------- ECOE de Media Trayectoria ---------- */
+  const itemChip = id => `<span class="item-chip d-${id[0]}" title="${(ECOE.mt.dominios.find(d => d.id === id[0])?.items.find(i => i.id === id) || {}).t || ""}">${id}</span>`;
+
+  function mediaTrayectoria() {
+    const mt = ECOE.mt, L = mt.logistica;
+    const casos = ECOE.list("casos").filter(c => c.estacion);
+    // Primer paso de la secuencia donde se cumple cada ítem.
+    const paso = id => {
+      const k = mt.secuencia.findIndex(p => p.items.includes(id));
+      return k > -1 ? `<a href="#/ecoe/mt#paso-${k + 1}" class="small">Paso ${k + 1}</a>` : "";
+    };
+    return `
+      <div class="callout warn"><b>📅 30 de noviembre · 8:00 am · CLAMPS</b>Llega 30 minutos antes. Estaciones de 10 minutos, sin dispositivos electrónicos.</div>
+      <div class="cols2">
+        <div class="box"><h3>¿Qué es?</h3><p>${L.queEs}</p>${C.list(L.formato)}</div>
+        <div class="box"><h3>Lo que esperan de ti</h3>${C.list(L.esperan)}
+          <h3>Solo puedes llevar</h3>${C.list(L.materiales)}<p class="muted small">Si el escenario requiere equipo especial, lo proporciona la Facultad.</p></div>
+      </div>
+
+      <section class="section" id="secuencia"><h2>⏱️ La rúbrica, en el orden en que se hace</h2>
+        <p>La rúbrica oficial agrupa los 20 ítems por dominio, no por el orden en que ocurren. Aquí están en <b>secuencia de estación</b>,
+        con el minuto aproximado de 10. Los chips indican qué ítem cumples en cada paso.
+        ${mt.transversales.map(itemChip).join(" ")} se evalúan <b>durante toda la estación</b>.</p>
+        <ol class="timeline">${mt.secuencia.map((p, k) => `<li id="paso-${k + 1}">
+          <div class="tl-time">${p.min}<span>${p.fase}</span></div>
+          <div class="tl-body"><h3>${k + 1}. ${p.titulo} ${p.items.map(itemChip).join(" ")}</h3>
+            ${C.list(p.haz)}
+            ${p.di ? `<div class="tl-say">🗣️ ${p.di}</div>` : ""}
+            ${p.cuaderno ? `<div class="small muted">Criterio del taller: ${p.cuaderno}</div>` : ""}</div></li>`).join("")}</ol>
+      </section>
+
+      <section class="section" id="rubrica"><h2>📋 Rúbrica oficial (20 ítems)</h2>
+        <div class="cols2">${mt.dominios.map(d => `<div class="box rub-dom"><h3><span class="item-chip d-${d.id}">${d.id}</span> ${d.titulo}</h3>
+          <ul class="rub-list">${d.items.map(i => `<li><span><b>${i.id}</b> ${i.t} ${mt.transversales.includes(i.id) ? `<span class="small muted">Toda la estación</span>` : paso(i.id)}</span></li>`).join("")}</ul></div>`).join("")}</div>
+      </section>
+
+      <section class="section" id="practica"><h2>🧑‍⚕️ Practica una estación</h2>
+        <p>Casos con cronómetro de 10 minutos que se califican con los 20 ítems de la rúbrica. Antes, repasa
+        <a href="#/ecoe/sistema/exploracion-general">Exploración general</a>: protocolo, signos vitales, habitus exterior y estado mental.</p>
+        <div class="grid">${casos.map(cardCaso).join("")}</div>
+      </section>
+
+      <section class="section"><h2>El día del examen</h2><div class="box">${C.list(L.dia)}</div></section>`;
+  }
+
   function resetProgreso() {
     if (!confirm("¿Borrar todos tus puntajes de exámenes y casos? No se puede deshacer.")) return;
     try {
@@ -145,7 +190,7 @@
   }
 
   function ecoe(tab = "sistemas") {
-    const tabs = [["sistemas", "🫀 Por sistema"], ["sindromes", "🔎 Por síndrome"], ["casos", "🧑‍⚕️ Casos simulados"], ["progreso", "📊 Mi progreso"]];
+    const tabs = [["mt", "🎯 ECOE-MT"], ["sistemas", "🫀 Por sistema"], ["sindromes", "🔎 Por síndrome"], ["casos", "🧑‍⚕️ Casos simulados"], ["progreso", "📊 Mi progreso"]];
     let lista;
     if (tab === "sistemas") lista = ECOE.list("sistemas").map(cardSistema).join("");
     if (tab === "sindromes") {
@@ -157,6 +202,7 @@
     }
     if (tab === "casos") lista = ECOE.list("casos").map(cardCaso).join("");
     if (tab === "progreso") lista = progreso();
+    if (tab === "mt") lista = mediaTrayectoria();
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE"]])}
       <div class="hero"><h1>🩺 ECOE · Exploración física</h1>
         <p class="muted">Guía paso a paso basada en <i>Bates. Guía de exploración física</i> (12ª ed.) y los resúmenes de clase.
@@ -164,7 +210,7 @@
       <input class="search" id="q" placeholder="Buscar sistema, síndrome, signo o maniobra…">
       <div id="res"></div>
       <div id="body"><div class="tabs">${tabs.map(([k, t]) => `<a class="${k === tab ? "active" : ""}" href="#/ecoe/${k}">${t}</a>`).join("")}</div>
-      ${tab === "sindromes" || tab === "progreso" ? lista : `<div class="grid">${lista}</div>`}</div>`;
+      ${["sindromes", "progreso", "mt"].includes(tab) ? lista : `<div class="grid">${lista}</div>`}</div>`;
     const rb = document.getElementById("resetProg");
     if (rb) rb.onclick = resetProgreso;
     const q = document.getElementById("q");
@@ -253,7 +299,7 @@
   function render(sec, a, b) {
     if (!sec) return home();
     if (sec === "ecoe") {
-      if (!a || ["sistemas", "sindromes", "casos", "progreso"].includes(a)) return ecoe(a || "sistemas");
+      if (!a || ["sistemas", "sindromes", "casos", "progreso", "mt"].includes(a)) return ecoe(a || "sistemas");
       if (a === "sistema") return sistema(b);
       if (a === "sindrome") return sindrome(b);
       if (a === "caso") return caso(b);

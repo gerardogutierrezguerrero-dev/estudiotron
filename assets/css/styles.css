@@ -310,3 +310,37 @@ table.t tr:last-child td { border-bottom: none; }
 .prog-sis[open] summary::after { transform: rotate(180deg); }
 .prog-sis[open] .prog-list { margin-top: 10px; }
 @media (max-width: 560px) { .prog-hero { flex-direction: column; align-items: stretch; text-align: left; gap: 8px; } .prog-big { flex-direction: row; gap: 8px; align-items: baseline; } }
+/* ===== ECOE de Media Trayectoria ===== */
+.item-chip { display: inline-block; font-size: .72rem; font-weight: 800; padding: 1px 7px; border-radius: 6px; vertical-align: middle; color: #fff; background: var(--accent); }
+.item-chip.d-A { background: var(--insp); }
+.item-chip.d-B { background: var(--palp); }
+.item-chip.d-C { background: var(--perc); }
+.item-chip.d-D { background: var(--ausc); }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--border); }
+.timeline > li { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 0 0 18px 0; position: relative; scroll-margin-top: 80px; }
+.timeline > li::before { content: ""; position: absolute; left: -9px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+.tl-time { padding-left: 16px; font-weight: 800; font-size: .9rem; color: var(--accent); }
+.tl-time span { display: block; font-weight: 600; color: var(--muted); font-size: .78rem; }
+.tl-body { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow); min-width: 0; }
+.tl-body h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.tl-body ul { margin: 4px 0 8px; padding-left: 20px; }
+.tl-say { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-style: italic; }
+.rub-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.rub-list li { display: flex; gap: 8px; align-items: flex-start; }
+.rub-list li.ok .rub-mark { color: var(--ok); }
+.rub-list li.no .rub-mark { color: var(--bad); }
+.rub-list .exp { display: block; font-size: .85rem; color: var(--muted); }
+.rub-mark { font-weight: 800; width: 1.2em; flex: none; }
+.rub-dom { margin-top: 12px; }
+.rub-dom h3 { margin-top: 0; }
+.timer { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); }
+.timer.warn { background: var(--warn-soft); color: var(--warn); }
+.timer.bad { background: var(--bad-soft); color: var(--bad); }
+.razon { margin-bottom: 12px; }
+.razon h3 { margin: 4px 0 10px; }
+.nota-tx { margin: 14px 0; border: 1px dashed var(--border); border-radius: var(--radius); padding: 10px 14px; background: var(--surface); }
+.nota-tx summary { cursor: pointer; color: var(--muted); font-weight: 700; }
+@media (max-width: 560px) { .timeline > li { grid-template-columns: 1fr; gap: 6px; } .tl-time { padding-left: 16px; } }
+.case-stages .timer { flex: none; position: sticky; right: 0; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.case-stages .timer.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+.case-stages .timer.bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad); }

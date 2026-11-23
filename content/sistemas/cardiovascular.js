@@ -179,6 +179,21 @@ ECOE.register("sistemas", {
     },
     {
       tipo: "tabla",
+      titulo: "Auscultación dinámica: maniobras que cambian el soplo",
+      intro: "Útil para confirmar el origen de un soplo y para diferenciar la estenosis aórtica de la miocardiopatía hipertrófica.",
+      cols: ["Maniobra", "Qué hace", "Efecto en los soplos"],
+      filas: [
+        ["<b>Inspiración profunda</b>", "Aumenta el retorno venoso al corazón derecho", "<b>Aumentan los soplos derechos</b> (insuficiencia tricuspídea: signo de Rivero-Carvallo)"],
+        ["<b>Valsalva</b> (fase de pujo) o ponerse de pie", "Disminuye el retorno venoso y la precarga", "Disminuyen casi todos (estenosis aórtica, insuficiencia mitral). <b>Aumentan</b> la miocardiopatía hipertrófica y el prolapso mitral (el clic se adelanta)"],
+        ["<b>Cuclillas</b> o elevar las piernas", "Aumenta el retorno venoso y la poscarga", "Aumentan la estenosis aórtica y las insuficiencias. <b>Disminuyen</b> la miocardiopatía hipertrófica y el prolapso mitral"],
+        ["<b>Empuñar las manos</b> (handgrip)", "Aumenta la poscarga", "Aumentan la insuficiencia mitral y la aórtica; disminuyen la estenosis aórtica y la miocardiopatía hipertrófica"],
+        ["Decúbito lateral izquierdo", "Acerca el ápex a la pared", "Mejor para la estenosis mitral (retumbo con campana) y R3/R4"],
+        ["Sentado, inclinado hacia adelante, en espiración", "Acerca la base del corazón", "Mejor para la insuficiencia aórtica y el frote pericárdico"],
+      ],
+      nota: "Caso del taller: soplo sistólico creciente-decreciente III/VI en foco aórtico, irradiado a carótidas, con frémito en 2º EIC derecho, que <b>disminuye con Valsalva y aumenta en cuclillas</b> → estenosis aórtica.",
+    },
+    {
+      tipo: "tabla",
       titulo: "Insuficiencia arterial vs venosa crónica",
       cols: ["Dato", "Arterial", "Venosa"],
       filas: [

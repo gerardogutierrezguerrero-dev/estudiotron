@@ -36,6 +36,24 @@ ECOE.register("sistemas", {
       ],
     },
     {
+      tipo: "tabla",
+      titulo: "Cuadrantes y nueve regiones: qué hay debajo",
+      intro: "Para el rubro B1 de la rúbrica: nombra la región y las estructuras que exploras. Las 9 regiones se trazan con dos líneas medioclaviculares verticales y dos horizontales (subcostal y biiliaca).",
+      cols: ["Región", "Estructuras principales", "Cuadrante"],
+      filas: [
+        ["<b>Hipocondrio derecho</b>", "Lóbulo hepático derecho, vesícula biliar, flexura hepática del colon, riñón derecho (polo superior)", "CSD"],
+        ["<b>Epigastrio</b>", "Estómago, duodeno, páncreas (cabeza y cuerpo), lóbulo hepático izquierdo, aorta, suprarrenales", "CSD / CSI"],
+        ["<b>Hipocondrio izquierdo</b>", "Bazo, fondo gástrico, cola del páncreas, flexura esplénica del colon, riñón izquierdo (polo superior)", "CSI"],
+        ["<b>Flanco derecho</b>", "Colon ascendente, riñón derecho, uréter", "CSD / CID"],
+        ["<b>Mesogastrio (umbilical)</b>", "Yeyuno e íleon, colon transverso, 3ª porción del duodeno, aorta y bifurcación, vena cava inferior", "Los 4"],
+        ["<b>Flanco izquierdo</b>", "Colon descendente, riñón izquierdo, uréter", "CSI / CII"],
+        ["<b>Fosa iliaca derecha</b>", "Ciego, <b>apéndice</b>, íleon terminal, ovario y trompa derechos", "CID"],
+        ["<b>Hipogastrio</b>", "Vejiga, útero, colon sigmoides, recto", "CID / CII"],
+        ["<b>Fosa iliaca izquierda</b>", "Colon sigmoides, ovario y trompa izquierdos", "CII"],
+      ],
+      nota: "Orden de la exploración abdominal: <b>inspección → auscultación → percusión → palpación</b> (se ausculta antes de percutir y palpar para no alterar la peristalsis).",
+    },
+    {
       tipo: "texto",
       titulo: "Preparación",
       html: `<ul>

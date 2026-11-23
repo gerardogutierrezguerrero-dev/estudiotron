@@ -1,11 +1,21 @@
 /* Caso clínico simulado. Sigue la plantilla de los casos de clase:
    ficha → interrogatorio → signos vitales → exploración guiada → síndromes → estudios → diagnóstico → cierre.
-   La exploración se puntúa por maniobras relevantes realizadas; el orden IPPA se vigila por región. */
+   La exploración se puntúa por maniobras relevantes realizadas; el orden IPPA se vigila por región.
+
+   Modo estación (ECOE de Media Trayectoria): si el caso trae `estacion`, se añaden las etapas
+   que pide la rúbrica (entrada, razonamiento, cierre con el paciente), un cronómetro de 10 min
+   y la calificación se hace con los 20 ítems de ECOE.mt.dominios. */
 window.Caso = (() => {
-  const ETAPAS = ["Paciente", "Interrogatorio", "Signos vitales", "Exploración", "Síndromes", "Estudios", "Diagnóstico", "Resultado"];
   const ORDEN_IPPA = ["I", "P", "Pe", "A"];
+  const LIMITE = 10 * 60; // segundos por estación
 
   function mount(el, caso) {
+    const est = caso.estacion || null;
+    const ETAPAS = est
+      ? ["Puerta", "Entrada", "Interrogatorio", "Signos vitales", "Exploración", "Razonamiento", "Síndromes", "Etiología y diferenciales", "Estudios", "Cierre con el paciente", "Resultado"]
+      : ["Paciente", "Interrogatorio", "Signos vitales", "Exploración", "Síndromes", "Estudios", "Diagnóstico", "Resultado"];
+    const ULTIMA = ETAPAS.length - 1;
+
     const st = {
       etapa: 0,
       preguntado: new Set(),
@@ -13,43 +23,71 @@ window.Caso = (() => {
       log: [],
       region: caso.exploracion.regiones[0].id,
       sx: null, est: null, dx: null,
+      // solo modo estación
+      entrada: null, signos: null, razon: {}, dif: null, interp: null, cierre: null,
+      t0: Date.now(),
     };
+
+    // Cronómetro: uno por contenedor; al remontar se limpia el anterior.
+    if (el._timer) clearInterval(el._timer);
+    if (est) el._timer = setInterval(() => {
+      const t = el.querySelector("[data-timer]");
+      if (!t || !document.body.contains(el)) return clearInterval(el._timer);
+      t.outerHTML = timer();
+    }, 1000);
+
+    function timer() {
+      const s = Math.floor((Date.now() - st.t0) / 1000);
+      const cls = s >= LIMITE ? "bad" : s >= LIMITE - 120 ? "warn" : "";
+      const mm = String(Math.floor(s / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+      return `<span class="timer ${cls}" data-timer title="Tiempo de la estación">⏱ ${mm}:${ss} / 10:00</span>`;
+    }
 
     const go = n => { st.etapa = n; render(); window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" }); };
 
     function stages() {
       return `<div class="case-stages">${ETAPAS.map((e, k) =>
-        `<span class="${k < st.etapa ? "done" : k === st.etapa ? "now" : ""}">${k + 1}. ${e}</span>`).join("")}</div>`;
+        `<span class="${k < st.etapa ? "done" : k === st.etapa ? "now" : ""}">${k + 1}. ${e}</span>`).join("")}
+        ${est && st.etapa < ULTIMA ? timer() : ""}</div>`;
     }
 
     function nav(next = true, label = "Continuar →") {
-      return `<div class="btn-row">${st.etapa > 0 && st.etapa < 7 ? `<button class="btn ghost" data-prev>← Atrás</button>` : ""}
+      return `<div class="btn-row">${st.etapa > 0 && st.etapa < ULTIMA ? `<button class="btn ghost" data-prev>← Atrás</button>` : ""}
         ${next ? `<button class="btn" data-next>${label}</button>` : ""}</div>`;
     }
+    const revisar = (name, label = "Revisar") =>
+      `<div class="btn-row"><button class="btn ghost" data-prev>← Atrás</button><button class="btn" data-check="${name}">${label}</button></div>`;
 
-    /* ---------- etapas ---------- */
+    /* ---------- etapas comunes ---------- */
     function ePaciente() {
       const p = caso.paciente;
       return `<div class="box"><div class="patient"><div class="avatar">${p.avatar || "🧑"}</div><div>
           <h3>${p.nombre}</h3><dl class="kv">${p.ficha.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div></div>
         <div class="callout" style="margin-top:14px"><b>Motivo de consulta</b>${p.motivo}</div>
-        ${p.escenario ? `<p class="muted small">${p.escenario}</p>` : ""}</div>${nav()}`;
+        ${p.escenario ? `<p class="muted small">${p.escenario}</p>` : ""}</div>
+        ${est && est.puerta ? `<div class="callout warn"><b>📋 Instrucción en la puerta</b>${est.puerta}</div>
+          <p class="muted small">El cronómetro ya corre: tienes 10 minutos, como en la estación real.</p>` : ""}${nav(true, est ? "Entrar al cubículo →" : "Continuar →")}`;
     }
 
     function eInterrogatorio() {
-      return `<p>Elige qué interrogar. Las preguntas marcadas con ⭐ al revelarse eran las que más orientaban.</p>
+      const tag = { sem: "Semiología", alarma: "Alarma", riesgo: "Riesgo" };
+      return `<p>Elige qué interrogar. Las preguntas marcadas con ⭐ al revelarse eran las que más orientaban.
+          ${est ? "La rúbrica revisa que hagas la <b>semiología del síntoma</b>, busques <b>datos de alarma</b> y <b>factores de riesgo</b>." : ""}</p>
         <div class="ask-list">${caso.interrogatorio.map((q, k) => {
           const open = st.preguntado.has(k);
           return `<div class="ask ${open ? "open" : ""}"><button data-ask="${k}"><span>${q.q}</span><span>${open ? (q.clave ? "⭐" : "✓") : "＋"}</span></button>
-            ${open ? `<div class="ans">${q.a}</div>` : ""}</div>`;
+            ${open ? `<div class="ans">${q.a}${est && q.cat ? ` <span class="chip">${tag[q.cat]}</span>` : ""}</div>` : ""}</div>`;
         }).join("")}</div>${nav()}`;
     }
 
     function eSignos() {
-      return `<div class="vitals">${caso.signos.map(s => `<div class="vital ${s.estado || ""}"><div class="v">${s.v}</div><div class="l">${s.l}</div></div>`).join("")}</div>
-        ${caso.signosNota ? `<div class="callout warn"><b>¿Qué te dicen los signos?</b>${caso.signosNota}</div>` : ""}
-        ${caso.inspeccionGeneral ? `<div class="box" style="margin-top:12px"><b>Inspección general (al entrar al cubículo):</b> ${caso.inspeccionGeneral}</div>` : ""}
-        ${nav()}`;
+      const base = `<div class="vitals">${caso.signos.map(s => `<div class="vital ${s.estado || ""}"><div class="v">${s.v}</div><div class="l">${s.l}</div></div>`).join("")}</div>
+        ${caso.inspeccionGeneral ? `<div class="box" style="margin-top:12px"><b>Inspección general (al entrar al cubículo):</b> ${caso.inspeccionGeneral}</div>` : ""}`;
+      if (!est) return `${base}${caso.signosNota ? `<div class="callout warn"><b>¿Qué te dicen los signos?</b>${caso.signosNota}</div>` : ""}${nav()}`;
+      const rev = st.signos != null;
+      return `${base}<h3 style="margin-top:16px">Interprétalos en voz alta</h3>
+        ${checks(est.signosInterp, rev ? new Set([st.signos]) : new Set(), rev, "signos", false)}
+        ${rev ? `${caso.signosNota ? `<div class="callout warn"><b>¿Qué te dicen los signos?</b>${caso.signosNota}</div>` : ""}${nav()}` : revisar("signos")}`;
     }
 
     function eExploracion() {
@@ -77,29 +115,79 @@ window.Caso = (() => {
           <span>${o.t}${revisado && (sel.has(k) || o.ok) && o.exp ? `<span class="exp">${o.exp}</span>` : ""}</span></label>`;
       }).join("")}</div>`;
     }
+    const leyenda = `<div class="small muted" style="margin-top:8px">Verde = correcto · Rojo = no corresponde · Amarillo = te faltó</div>`;
 
     function eSindromes() {
       const rev = !!st.sx;
       return `<p>Con lo que interrogaste y exploraste, ¿qué <b>síndromes</b> integras? (elige todos los que apliquen)</p>
         ${checks(caso.sindromes, st.sx || new Set(), rev, "sx")}
-        ${rev ? `<div class="small muted" style="margin-top:8px">Verde = correcto · Rojo = no corresponde · Amarillo = te faltó</div>${nav()}`
-              : `<div class="btn-row"><button class="btn ghost" data-prev>← Atrás</button><button class="btn" data-check="sx">Revisar</button></div>`}`;
+        ${rev ? `${leyenda}${nav()}` : revisar("sx")}`;
     }
 
     function eEstudios() {
       const rev = !!st.est;
-      return `<p>¿Qué <b>estudios iniciales</b> solicitarías?</p>
+      const resultados = rev ? `<h3 style="margin-top:18px">Resultados</h3>${caso.estudios.filter((o, k) => o.resultado && (o.ok || st.est.has(k)))
+        .map(o => `<div class="box lab"><b>${o.t}</b><div>${o.resultado}</div></div>`).join("")}` : "";
+      if (!est || !rev) return `<p>¿Qué <b>estudios iniciales</b> solicitarías?</p>
         ${checks(caso.estudios, st.est || new Set(), rev, "est")}
-        ${rev ? `<h3 style="margin-top:18px">Resultados</h3>${caso.estudios.filter((o, k) => o.resultado && (o.ok || st.est.has(k)))
-            .map(o => `<div class="box lab"><b>${o.t}</b><div>${o.resultado}</div></div>`).join("")}${nav()}`
-              : `<div class="btn-row"><button class="btn ghost" data-prev>← Atrás</button><button class="btn" data-check="est">Pedir estudios</button></div>`}`;
+        ${rev ? `${resultados}${nav()}` : revisar("est", "Pedir estudios")}`;
+      const revI = st.interp != null;
+      return `<p>¿Qué <b>estudios iniciales</b> solicitarías?</p>${checks(caso.estudios, st.est, true, "est")}${resultados}
+        <h3 style="margin-top:18px">¿Cómo interpretas los resultados?</h3>
+        ${checks(est.interpretacion, revI ? new Set([st.interp]) : new Set(), revI, "interp", false)}
+        ${revI ? nav() : revisar("interp", "Confirmar interpretación")}`;
     }
 
     function eDiagnostico() {
       const rev = st.dx != null;
       return `<p>¿Cuál es el <b>diagnóstico nosológico</b> más probable?</p>
         ${checks(caso.diagnostico, rev ? new Set([st.dx]) : new Set(), rev, "dx", false)}
-        ${rev ? nav(true, "Ver resultado →") : `<div class="btn-row"><button class="btn ghost" data-prev>← Atrás</button><button class="btn" data-check="dx">Confirmar</button></div>`}`;
+        ${rev ? nav(true, "Ver resultado →") : revisar("dx", "Confirmar")}`;
+    }
+
+    /* ---------- etapas del modo estación ---------- */
+    function eEntrada() {
+      const rev = !!st.entrada;
+      return `<p>Acabas de entrar al cubículo. ¿Qué haces <b>antes de empezar el interrogatorio</b>? (elige todo lo que harías)</p>
+        ${checks(est.entrada, st.entrada || new Set(), rev, "entrada")}
+        ${rev ? `${leyenda}${nav()}` : revisar("entrada")}`;
+    }
+
+    function eRazonamiento() {
+      const listo = est.razonamiento.every((_, i) => st.razon[i] != null);
+      return `<p>Verbaliza tu razonamiento. El evaluador califica <b>cómo llegas</b> al diagnóstico sindrómico, no solo a cuál llegas.</p>
+        ${est.razonamiento.map((r, i) => {
+          const rev = st.razon[i] != null;
+          return `<div class="box razon"><div class="small muted">${r.item} · ${itemTexto(r.item)}</div><h3>${r.q}</h3>
+            ${checks(r.ops, rev ? new Set([st.razon[i]]) : new Set(), rev, "razon" + i, false)}
+            ${rev ? "" : `<div class="btn-row"><button class="btn" data-razon="${i}">Responder</button></div>`}</div>`;
+        }).join("")}
+        ${listo ? nav() : `<div class="btn-row"><button class="btn ghost" data-prev>← Atrás</button></div>`}`;
+    }
+
+    function eEtiologia() {
+      const rev = st.dx != null, revD = !!st.dif;
+      return `<p>Ya tienes los síndromes. ¿Cuál es la <b>etiología más probable</b>?</p>
+        ${checks(caso.diagnostico, rev ? new Set([st.dx]) : new Set(), rev, "dx", false)}
+        ${!rev ? revisar("dx", "Confirmar etiología") : `
+          <h3 style="margin-top:18px">¿Qué <b>diagnósticos diferenciales</b> debes descartar?</h3>
+          ${checks(est.diferenciales, st.dif || new Set(), revD, "dif")}
+          ${revD ? `${leyenda}${nav()}` : revisar("dif", "Revisar diferenciales")}`}`;
+    }
+
+    function eCierre() {
+      const rev = !!st.cierre;
+      return `<p>Explícale al paciente. ¿Qué <b>incluyes</b> en tu cierre? (elige todo lo que dirías)</p>
+        ${checks(est.cierrePaciente, st.cierre || new Set(), rev, "cierre")}
+        ${rev ? `${leyenda}${nav(true, "Ver calificación →")}` : revisar("cierre")}`;
+    }
+
+    /* ---------- puntaje ---------- */
+    function frac(lista, sel) {
+      const buenas = lista.filter(o => o.ok).length;
+      let pts = 0;
+      lista.forEach((o, k) => { if (sel.has(k)) pts += o.ok ? 1 : -0.5; });
+      return buenas ? Math.max(0, pts / buenas) : 1;
     }
 
     function puntaje() {
@@ -107,12 +195,6 @@ window.Caso = (() => {
       caso.exploracion.regiones.forEach(r => r.maniobras.forEach((m, k) => m.rel && rel.push({ r, m, k })));
       const hechas = rel.filter(x => st.hecho.has(x.r.id + "|" + x.k));
       const pExp = rel.length ? hechas.length / rel.length : 1;
-      const frac = (lista, sel) => {
-        const buenas = lista.filter(o => o.ok).length;
-        let pts = 0;
-        lista.forEach((o, k) => { if (sel.has(k)) pts += o.ok ? 1 : -0.5; });
-        return Math.max(0, pts / buenas);
-      };
       const pSx = frac(caso.sindromes, st.sx || new Set());
       const pEst = frac(caso.estudios, st.est || new Set());
       const pDx = st.dx != null && caso.diagnostico[st.dx].ok ? 1 : 0;
@@ -121,27 +203,111 @@ window.Caso = (() => {
       return { pExp, pSx, pEst, pDx, total, faltantes };
     }
 
-    function eResultado() {
+    // Un ítem etiquetado en una lista de opciones se cumple si eliges todas sus opciones correctas y ninguna incorrecta.
+    function cumpleEtiqueta(lista, sel, item) {
+      const suyas = lista.map((o, k) => ({ o, k })).filter(x => (x.o.items || []).includes(item));
+      if (!suyas.length || !sel) return false;
+      return suyas.every(x => (x.o.ok ? sel.has(x.k) : !sel.has(x.k)));
+    }
+    // Las preguntas de una categoría se cumplen si las hiciste todas.
+    const preguntoTodas = cat => {
+      const idx = caso.interrogatorio.map((q, k) => (q.cat === cat ? k : -1)).filter(k => k > -1);
+      return idx.length > 0 && idx.every(k => st.preguntado.has(k));
+    };
+    const radioOk = (lista, i) => i != null && !!lista[i] && lista[i].ok;
+
+    function rubrica() {
       const s = puntaje();
-      const best = U.load("caso." + caso.id, null);
-      if (!best || s.total > best.pct) U.save("caso." + caso.id, { pct: s.total, fecha: Date.now() });
-      const bar = (l, v) => `<div style="margin:6px 0"><div class="small">${l} · ${Math.round(v * 100)}%</div><div class="progress"><div style="width:${v * 100}%"></div></div></div>`;
+      const ok = {
+        A1: cumpleEtiqueta(est.entrada, st.entrada, "A1"),
+        A2: radioOk(est.signosInterp, st.signos),
+        A3: preguntoTodas("sem"),
+        A4: preguntoTodas("alarma"),
+        A5: preguntoTodas("riesgo"),
+        A6: s.pExp >= 0.8,
+        A7: s.pExp > 0 && st.log.length === 0,
+        C1: s.pSx >= 0.75,
+        C2: s.pDx === 1,
+        C3: frac(est.diferenciales, st.dif || new Set()) >= 0.75,
+        C4: s.pEst >= 0.75,
+        C5: radioOk(est.interpretacion, st.interp),
+        D1: cumpleEtiqueta(est.entrada, st.entrada, "D1"),
+      };
+      est.razonamiento.forEach((r, i) => { ok[r.item] = radioOk(r.ops, st.razon[i]); });
+      ["D2", "D3", "D4"].forEach(it => {
+        // D2/D3 son transversales: pueden aparecer en la entrada y en el cierre; deben cumplirse donde aparezcan.
+        const enE = est.entrada.some(o => (o.items || []).includes(it));
+        const enC = est.cierrePaciente.some(o => (o.items || []).includes(it));
+        ok[it] = (enE || enC) && (!enE || cumpleEtiqueta(est.entrada, st.entrada, it)) && (!enC || cumpleEtiqueta(est.cierrePaciente, st.cierre, it));
+      });
+      const todos = ECOE.mt.dominios.flatMap(d => d.items.map(i => i.id));
+      const n = todos.filter(id => ok[id]).length;
+      return { ok, n, total: Math.round((n / todos.length) * 100), s };
+    }
+
+    function itemTexto(id) {
+      for (const d of ECOE.mt.dominios) { const i = d.items.find(x => x.id === id); if (i) return i.t; }
+      return "";
+    }
+    // Paso de la secuencia donde se cumple el ítem (el primero que lo menciona).
+    function pasoDe(id) {
+      const k = ECOE.mt.secuencia.findIndex(p => p.items.includes(id));
+      return k > -1 ? `Paso ${k + 1}: ${ECOE.mt.secuencia[k].titulo}` : "Durante toda la estación";
+    }
+
+    function cierreCaso() {
       const c = caso.cierre;
-      return `<div class="box" style="text-align:center"><div class="score-big">${s.total}%</div><p>Puntaje global del caso</p></div>
-        <div class="box" style="margin-top:12px">${bar("Exploración física (40%)", s.pExp)}${bar("Síndromes (25%)", s.pSx)}${bar("Estudios (10%)", s.pEst)}${bar("Diagnóstico (25%)", s.pDx)}</div>
-        ${s.faltantes.length ? `<div class="callout warn"><b>Maniobras clave que no realizaste</b>${s.faltantes.map(x => `${x.r.nombre}: ${x.m.n}`).join("<br>")}</div>`
-                              : `<div class="callout ok"><b>¡Exploración completa!</b>Realizaste todas las maniobras relevantes.</div>`}
-        <h2>Cierre del caso</h2>
+      return `<h2>Cierre del caso</h2>
         <div class="box">${c.resumen}</div>
         ${c.hallazgos ? `<h3 style="margin-top:16px">Hallazgos que debías encontrar</h3>${C.tabla(c.hallazgos)}` : ""}
-        ${c.perlas ? `<div class="callout ok"><b>Perlas ECOE</b>${C.list(c.perlas)}</div>` : ""}
-        ${c.tratamiento ? `<h3>Manejo inicial</h3><div class="box">${c.tratamiento}</div>` : ""}
-        <div class="btn-row"><button class="btn" data-restart>↻ Repetir caso</button><a class="btn ghost" href="#/ecoe/casos">Otros casos</a></div>`;
+        ${c.perlas ? `<div class="callout ok"><b>Perlas ECOE</b>${C.list(c.perlas)}</div>` : ""}`;
+    }
+
+    function eResultado() {
+      const bar = (l, v) => `<div style="margin:6px 0"><div class="small">${l} · ${Math.round(v * 100)}%</div><div class="progress"><div style="width:${v * 100}%"></div></div></div>`;
+      const fin = `<div class="btn-row"><button class="btn" data-restart>↻ Repetir caso</button><a class="btn ghost" href="${est ? "#/ecoe/mt" : "#/ecoe/casos"}">${est ? "Volver a ECOE-MT" : "Otros casos"}</a></div>`;
+
+      if (!est) {
+        const s = puntaje();
+        guardar(s.total);
+        const c = caso.cierre;
+        return `<div class="box" style="text-align:center"><div class="score-big">${s.total}%</div><p>Puntaje global del caso</p></div>
+          <div class="box" style="margin-top:12px">${bar("Exploración física (40%)", s.pExp)}${bar("Síndromes (25%)", s.pSx)}${bar("Estudios (10%)", s.pEst)}${bar("Diagnóstico (25%)", s.pDx)}</div>
+          ${faltan(s)}${cierreCaso()}
+          ${c.tratamiento ? `<h3>Manejo inicial</h3><div class="box">${c.tratamiento}</div>` : ""}${fin}`;
+      }
+
+      if (el._timer) clearInterval(el._timer);
+      const r = rubrica();
+      guardar(r.total);
+      const seg = Math.floor((Date.now() - st.t0) / 1000);
+      const tiempo = `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, "0")}`;
+      return `<div class="box" style="text-align:center"><div class="score-big">${r.total}%</div>
+          <p><b>${r.n} de 20</b> ítems de la rúbrica del ECOE-MT · tiempo ${tiempo} ${seg > LIMITE ? `<span class="chip warn">te pasaste de 10 min</span>` : ""}</p></div>
+        ${ECOE.mt.dominios.map(d => `<div class="box rub-dom"><h3>Dominio ${d.id}: ${d.titulo}</h3>
+          <ul class="rub-list">${d.items.map(i => `<li class="${r.ok[i.id] ? "ok" : "no"}"><span class="rub-mark">${r.ok[i.id] ? "✓" : "✗"}</span>
+            <span><b>${i.id}</b> ${i.t}${r.ok[i.id] ? "" : `<span class="exp">Dónde se gana: ${pasoDe(i.id)}</span>`}</span></li>`).join("")}</ul></div>`).join("")}
+        ${faltan(r.s)}
+        ${est.verbaliza ? `<div class="callout"><b>🗣️ Lo que debiste decir en voz alta</b>${C.list(est.verbaliza)}</div>` : ""}
+        ${cierreCaso()}
+        ${caso.cierre.tratamiento ? `<details class="nota-tx"><summary>Anotación: manejo (no se evalúa en el ECOE-MT)</summary><div>${caso.cierre.tratamiento}</div></details>` : ""}
+        ${fin}`;
+    }
+
+    const faltan = s => (s.faltantes.length
+      ? `<div class="callout warn"><b>Maniobras clave que no realizaste</b>${s.faltantes.map(x => `${x.r.nombre}: ${x.m.n}`).join("<br>")}</div>`
+      : `<div class="callout ok"><b>¡Exploración completa!</b>Realizaste todas las maniobras relevantes.</div>`);
+
+    function guardar(pct) {
+      const best = U.load("caso." + caso.id, null);
+      if (!best || pct > best.pct) U.save("caso." + caso.id, { pct, fecha: Date.now() });
     }
 
     /* ---------- render + eventos ---------- */
     function render() {
-      const vistas = [ePaciente, eInterrogatorio, eSignos, eExploracion, eSindromes, eEstudios, eDiagnostico, eResultado];
+      const vistas = est
+        ? [ePaciente, eEntrada, eInterrogatorio, eSignos, eExploracion, eRazonamiento, eSindromes, eEtiologia, eEstudios, eCierre, eResultado]
+        : [ePaciente, eInterrogatorio, eSignos, eExploracion, eSindromes, eEstudios, eDiagnostico, eResultado];
       el.innerHTML = stages() + `<h2 style="margin-top:4px">${ETAPAS[st.etapa]}</h2>` + vistas[st.etapa]();
       wire();
     }
@@ -164,11 +330,17 @@ window.Caso = (() => {
         st.hecho.add(reg.id + "|" + k);
         render();
       });
+      const marcadas = name => new Set([...el.querySelectorAll(`input[name=${name}]:checked`)].map(i => +i.value));
       el.querySelectorAll("[data-check]").forEach(b => b.onclick = () => {
-        const name = b.dataset.check;
-        const sel = new Set([...el.querySelectorAll(`input[name=${name}]:checked`)].map(i => +i.value));
-        if (name === "dx") { if (!sel.size) return; st.dx = [...sel][0]; }
+        const name = b.dataset.check, sel = marcadas(name);
+        if (["dx", "signos", "interp"].includes(name)) { if (!sel.size) return; st[name] = [...sel][0]; }
         else st[name] = sel;
+        render();
+      });
+      el.querySelectorAll("[data-razon]").forEach(b => b.onclick = () => {
+        const i = +b.dataset.razon, sel = marcadas("razon" + i);
+        if (!sel.size) return;
+        st.razon[i] = [...sel][0];
         render();
       });
     }

@@ -281,3 +281,39 @@ ECOE.register("sindromes", {
     { tipo: "vf", p: "La displasia ectodérmica afecta piel, pelo, uñas, dientes y glándulas sudoríparas.", r: true, exp: "" },
   ],
 });
+
+/* Añadido para el ECOE-MT (guía: cuadernillo del taller, módulo de hematología; rúbrica de piel y tegumentos). */
+ECOE.register("sindromes", {
+  id: "anemico",
+  sistema: "piel",
+  orden: 11,
+  emoji: "🩸",
+  titulo: "Síndrome anémico",
+  resumen: "Palidez de piel y mucosas, fatiga, taquicardia y soplo funcional: la hemoglobina baja; el VCM orienta la causa.",
+  definicion: "Manifestaciones por <b>disminución de la hemoglobina</b> y de la capacidad de transporte de oxígeno. OMS: Hb <b>&lt; 13 g/dL en hombres</b>, <b>&lt; 12 g/dL en mujeres</b> no embarazadas (&lt; 11 en embarazadas). Puede ser asintomática si es leve o de instalación lenta, porque el organismo compensa.",
+  causas: ["<b>Pérdida</b>: sangrado crónico (menstrual, digestivo: úlcera, cáncer de colon) → ferropenia", "<b>Producción ↓</b>: deficiencia de hierro, B12 o folatos; enfermedad crónica, ERC; infiltración de médula (<b>leucemia</b>), aplasia", "<b>Destrucción ↑</b>: hemólisis (autoinmune, esferocitosis, G6PD)", "Fármacos: AINEs (sangrado), metotrexato y quimioterapia (mielosupresión), fenitoína (folatos), metformina (B12)"],
+  sintomas: ["<b>Leve</b>: asintomático o fatiga leve", "<b>Moderada</b>: fatiga, disnea de esfuerzo, palpitaciones, cefalea, irritabilidad", "<b>Grave</b>: disnea en reposo, mareo, síncope, angina, IC", "Específicos: pica y pagofagia (hierro), parestesias y alteraciones de la marcha (B12), ictericia y orina oscura (hemólisis)"],
+  inspeccionGeneral: "Taquicardia, presión de pulso amplia; en la anemia aguda grave, hipotensión e hipotensión ortostática.",
+  ippa: [
+    { fase: "I", clave: "<b>Palidez</b> de conjuntivas, lechos ungueales, palmas y mucosa oral", detalle: "Las <b>conjuntivas palpebrales</b> y los pliegues palmares son los sitios más fiables. Coiloniquia, queilitis angular y glositis (ferropenia); ictericia (hemólisis)." },
+    { fase: "P", clave: "Taquicardia; esplenomegalia o adenopatías", detalle: "Esplenomegalia → hemólisis o neoplasia hematológica. Adenopatías → linfoma o leucemia." },
+    { fase: "Pe", clave: "Esplenomegalia (Traube mate)", detalle: "" },
+    { fase: "A", clave: "<b>Soplo sistólico funcional</b> (eyectivo)", detalle: "Por estado hiperdinámico; desaparece al corregir la anemia." },
+  ],
+  pista: "Palidez de conjuntivas + taquicardia + soplo funcional = síndrome anémico. Después pregunta “¿por qué?”: busca sangrado (melena, menstruación abundante), fármacos y signos de médula infiltrada (petequias, fiebre, adenopatías).",
+  diferenciales: {
+    cols: ["VCM", "Tipo", "Causas"],
+    filas: [
+      ["&lt; 80 fL", "<b>Microcítica</b>", "Deficiencia de hierro (sangrado crónico), talasemia, enfermedad crónica"],
+      ["80–100 fL", "<b>Normocítica</b>", "Sangrado agudo, enfermedad crónica, ERC, hemólisis, infiltración de médula (leucemia)"],
+      ["&gt; 100 fL", "<b>Macrocítica</b>", "Deficiencia de B12 o folatos, alcoholismo, hipotiroidismo, hepatopatía, fármacos"],
+    ],
+  },
+  estudios: ["<b>BH completa</b> con índices (VCM, HCM, ADE) y <b>reticulocitos</b>", "<b>Frotis de sangre periférica</b>", "Perfil de hierro (ferritina), B12 y folatos", "Si hay sangrado: sangre oculta en heces, endoscopia y colonoscopia", "Si hay citopenias múltiples o blastos: aspirado de médula ósea (hematología)"],
+  quiz: [
+    { tipo: "mc", p: "Sitio más fiable para buscar palidez:", ops: ["Piel de la cara", "Conjuntivas palpebrales", "Esclera", "Lengua"], r: 1, exp: "También pliegues palmares y lechos ungueales." },
+    { tipo: "mc", p: "Uñas en cuchara, queilitis angular y pica sugieren deficiencia de:", ops: ["B12", "Folatos", "Hierro", "Vitamina K"], r: 2, exp: "" },
+    { tipo: "vf", p: "Un paciente puede tener anemia sin manifestaciones clínicas.", r: true, exp: "Si es leve o de instalación lenta, el organismo compensa." },
+    { tipo: "mc", p: "Anemia con petequias, fiebre y adenopatías:", ops: ["Ferropenia", "Infiltración de médula (leucemia)", "Talasemia", "Deficiencia de B12"], r: 1, exp: "Citopenias de varias líneas: refiere a hematología." },
+  ],
+});

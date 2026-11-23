@@ -240,3 +240,42 @@ ECOE.register("sindromes", {
     { tipo: "mc", p: "Una PaO₂/FiO₂ de 276 indica:", ops: ["Normal", "Alteración del intercambio (≤ 300)", "Hipercapnia", "Alcalosis metabólica"], r: 1, exp: "&gt; 300 es normal; ≤ 300 indica lesión pulmonar." },
   ],
 });
+
+/* Añadido para el ECOE-MT (guía: rúbrica del taller “síndromes restrictivos y obstructivos”). */
+ECOE.register("sindromes", {
+  id: "restrictivo",
+  sistema: "torax",
+  orden: 7,
+  emoji: "🫁",
+  titulo: "Síndrome pleuropulmonar restrictivo",
+  resumen: "El pulmón no se expande: volúmenes pequeños, expansión ↓, estertores tipo velcro (fibrosis) o pared que no se mueve.",
+  definicion: "Disminución de los <b>volúmenes pulmonares</b> (capacidad pulmonar total) por rigidez del parénquima o por limitación de la pared torácica, la pleura o los músculos respiratorios. Es el contrario del <b>obstructivo</b>, donde el problema es la salida del aire (atrapamiento).",
+  causas: ["<b>Parenquimatosas</b>: fibrosis pulmonar idiopática, neumoconiosis, enfermedades del tejido conectivo, fármacos (amiodarona, metotrexato), sarcoidosis", "<b>Extraparenquimatosas</b>: obesidad, cifoescoliosis, fibrotórax, derrame pleural crónico", "<b>Neuromusculares</b>: Guillain-Barré, miastenia, ELA, parálisis diafragmática"],
+  sintomas: ["Disnea de esfuerzo progresiva", "Tos seca", "Fatiga", "Antecedentes ocupacionales o de fármacos"],
+  inspeccionGeneral: "Taquipnea superficial (respiraciones rápidas y cortas), cianosis, <b>acropaquia</b> (fibrosis), obesidad o deformidad torácica.",
+  ippa: [
+    { fase: "I", clave: "Respiración rápida y superficial; expansión ↓", detalle: "Bilateral en las difusas. Cifoescoliosis u obesidad visibles. Uso de accesorios." },
+    { fase: "P", clave: "<b>Expansión ↓</b> bilateral; vibraciones vocales normales o ↑", detalle: "↑ si hay fibrosis densa; ↓ si la causa es pleural o de pared." },
+    { fase: "Pe", clave: "Sonoridad normal o submatidez basal", detalle: "Diafragmas elevados (pulmones pequeños)." },
+    { fase: "A", clave: "<b>Estertores finos “tipo velcro”</b> basales", detalle: "Teleinspiratorios en la fibrosis. Murmullo ↓ si es de pared o neuromuscular." },
+  ],
+  pista: "Disnea progresiva + acropaquia + estertores secos tipo velcro en bases = fibrosis pulmonar (restrictivo). Espiración prolongada + sibilancias + hiperinsuflación = obstructivo.",
+  diferenciales: {
+    cols: ["", "Obstructivo", "Restrictivo"],
+    filas: [
+      ["Ejemplos", "Asma, EPOC, bronquiectasias", "Fibrosis, obesidad, cifoescoliosis, neuromuscular"],
+      ["Inspección", "<b>Tórax en tonel</b>, espiración prolongada, labios fruncidos", "Respiración rápida y superficial, acropaquia"],
+      ["Palpación", "Expansión ↓, vibraciones ↓", "Expansión ↓, vibraciones normales o ↑"],
+      ["Percusión", "<b>Hipersonoridad</b>, diafragmas bajos", "Normal o submate, diafragmas altos"],
+      ["Auscultación", "<b>Sibilancias</b>, murmullo ↓, espiración prolongada", "<b>Estertores tipo velcro</b>"],
+      ["Espirometría", "FEV₁/FVC <b>&lt; 0.70</b>", "FVC ↓ con FEV₁/FVC normal o ↑; CPT ↓"],
+    ],
+  },
+  estudios: ["<b>Espirometría</b> (y pletismografía: CPT ↓ confirma)", "Radiografía de tórax: volúmenes pequeños, patrón reticular", "<b>TC de alta resolución</b>: panal de abejas en fibrosis", "Gasometría / oximetría con ejercicio; DLCO"],
+  quiz: [
+    { tipo: "mc", p: "Hallazgo auscultatorio típico de la fibrosis pulmonar:", ops: ["Sibilancias espiratorias", "Estertores finos tipo velcro", "Frote pleural", "Soplo tubario"], r: 1, exp: "" },
+    { tipo: "mc", p: "Espirometría del síndrome restrictivo:", ops: ["FEV₁/FVC &lt; 0.70", "FVC ↓ con FEV₁/FVC normal o alto", "Todo normal", "FEV₁ ↑"], r: 1, exp: "" },
+    { tipo: "mc", p: "Hipersonoridad bilateral con tórax en tonel:", ops: ["Restrictivo", "Obstructivo", "Condensación", "Derrame"], r: 1, exp: "" },
+    { tipo: "vf", p: "La obesidad y la cifoescoliosis causan un patrón restrictivo.", r: true, exp: "Son causas extraparenquimatosas." },
+  ],
+});
