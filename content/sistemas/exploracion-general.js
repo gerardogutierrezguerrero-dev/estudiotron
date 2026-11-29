@@ -155,7 +155,7 @@ ECOE.register("sistemas", {
         ["Frecuencia respiratoria", "12–20 rpm", "&gt; 20 taquipnea (neumonía, acidosis, ansiedad, sepsis) · &lt; 12 bradipnea (opioides, depresión del SNC)"],
         ["Temperatura", "36–37.5 °C (axilar)", "≥ 38 °C fiebre · &lt; 35 °C hipotermia (sepsis grave, hipotiroidismo)"],
         ["SpO₂", "≥ 94 % al aire ambiente", "&lt; 90 % hipoxemia → insuficiencia respiratoria"],
-        ["Glucosa capilar", "70–100 mg/dL en ayuno", "&lt; 70 hipoglucemia (siempre en alteración de conciencia) · &gt; 250 piensa en cetoacidosis"],
+        ["Glucosa capilar", "70–100 mg/dL en ayuno", "&lt; 70 hipoglucemia (siempre en alteración de conciencia) · ≥ 200 con síntomas: busca cetonas (cetoacidosis) · ≥ 600: estado hiperosmolar"],
         ["IMC", "18.5–24.9 kg/m²", "25–29.9 sobrepeso · ≥ 30 obesidad · &lt; 18.5 bajo peso"],
         ["<b>Índice de choque</b>", "FC / TAS &lt; 0.7", "&gt; 0.9–1 sugiere choque aunque la TA aún sea “normal”"],
         ["Presión de pulso", "30–50 mmHg", "Amplia: insuficiencia aórtica, hipertiroidismo, fiebre · estrecha: choque, taponamiento, estenosis aórtica"],

@@ -5,6 +5,7 @@ window.ECOE = {
   sistemas: {},
   sindromes: {},
   casos: {},
+  diferenciales: {},
   register(tipo, obj) {
     this[tipo][obj.id] = obj;
   },

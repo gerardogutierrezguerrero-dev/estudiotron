@@ -47,6 +47,11 @@
       ${Icon.tile("patient")}<h3>${c.titulo}</h3><p class="muted small">${c.resumen}</p>
       ${c.estacion ? `<span class="chip accent">ECOE-MT</span>` : ""}<span class="chip">${ECOE.sistemas[c.sistema]?.titulo || ""}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
 
+  const cardDiferencial = d => `<a class="card card-dif" href="#/ecoe/diferencial/${d.id}">
+      ${Icon.tile("target")}<h3>${d.titulo}</h3><p class="muted small">${d.resumen}</p>
+      <span class="chip accent">Examen diferencial</span>${bestChip("quiz.dif-" + d.id)}</a>`;
+  const difDe = sisId => Object.values(ECOE.diferenciales).find(d => d.sistema === sisId);
+
   /* ---------- Vistas ---------- */
   function home() {
     const secs = [
@@ -70,7 +75,9 @@
   // Cada examen o caso es un "pendiente" con su clave de localStorage.
   function pendientes() {
     return ECOE.list("sistemas").map(sis => {
+      const dif = difDe(sis.id);
       const items = [{ tipo: "Examen del sistema", titulo: sis.titulo, ico: "edit", href: `#/ecoe/sistema/${sis.id}#examen-rapido`, key: "quiz.sis-" + sis.id }]
+        .concat(dif ? [{ tipo: "Examen diferencial", titulo: dif.titulo, ico: "target", href: `#/ecoe/diferencial/${dif.id}#examen`, key: "quiz.dif-" + dif.id }] : [])
         .concat(ECOE.list("sindromes").filter(s => s.sistema === sis.id)
           .map(s => ({ tipo: "Síndrome", titulo: s.titulo, ico: Icon.sistema(s.sistema), href: `#/ecoe/sindrome/${s.id}`, key: "quiz.sx-" + s.id })))
         .concat(ECOE.list("casos").filter(c => c.sistema === sis.id)
@@ -251,7 +258,9 @@
       // Agrupados por sistema
       lista = ECOE.list("sistemas").map(sis => {
         const sx = ECOE.list("sindromes").filter(s => s.sistema === sis.id);
-        return sx.length ? `<h2 class="h-ico">${Icon.svg(Icon.sistema(sis.id))} ${sis.titulo}</h2><div class="grid">${sx.map(cardSindrome).join("")}</div>` : "";
+        const dif = difDe(sis.id);
+        return sx.length ? `<h2 class="h-ico">${Icon.svg(Icon.sistema(sis.id))} ${sis.titulo}</h2>
+          ${dif ? `<div class="grid grid-dif">${cardDiferencial(dif)}</div>` : ""}<div class="grid">${sx.map(cardSindrome).join("")}</div>` : "";
       }).join("");
     }
     if (tab === "casos") lista = ECOE.list("casos").map(cardCaso).join("");
@@ -297,7 +306,7 @@
       <p>${s.intro}</p>${C.toc(titulos)}
       <section class="section" id="mapa-mental"><h2>Mapa mental</h2>${C.mapa(s.mapa)}</section>
       ${s.secciones.map(C.seccion).join("")}
-      <section class="section" id="sindromes"><h2>Síndromes de este sistema</h2><div class="grid">${sx.map(cardSindrome).join("")}</div></section>
+      <section class="section" id="sindromes"><h2>Síndromes de este sistema</h2><div class="grid">${difDe(id) ? cardDiferencial(difDe(id)) : ""}${sx.map(cardSindrome).join("")}</div></section>
       <section class="section" id="examen-rapido"><h2>Examen rápido</h2><div id="quiz"></div></section>
       <p class="foot-src">Fuente principal: Bickley LS. <i>Bates’ Guide to Physical Examination and History Taking</i>, 12ª ed., ${s.capitulo}. Figuras y tablas reproducidas para estudio personal.</p>`;
     Q.mount(document.getElementById("quiz"), "sis-" + id, s.quiz, "Examen rápido · " + s.titulo);
@@ -322,7 +331,9 @@
         ${s.pista ? `<div class="callout ok"><b>Pista ECOE</b>${s.pista}</div>` : ""}
       </section>
       ${(s.secciones || []).map(C.seccion).join("")}
-      ${s.diferenciales ? `<section class="section" id="dif"><h2>Diagnóstico diferencial</h2>${C.tabla(s.diferenciales)}</section>` : ""}
+      ${s.diferenciales ? `<section class="section" id="dif"><h2>Diagnóstico diferencial</h2>${C.tabla(s.diferenciales)}
+        ${difDe(s.sistema) ? `<div class="callout"><b>¿Lo confundes con otro?</b>Compáralo con todos los síndromes de ${sis.titulo} en el
+          <a href="#/ecoe/diferencial/${difDe(s.sistema).id}">examen diferencial</a>: tabla comparativa, algoritmo y estudio confirmatorio.</div>` : ""}</section>` : ""}
       ${s.estudios ? `<section class="section"><h2>Estudios iniciales</h2><div class="box">${C.list(s.estudios)}</div></section>` : ""}
       ${s.figs ? `<section class="section"><h2>Imágenes de apoyo</h2><div class="figs">${s.figs.map(f => C.fig(f)).join("")}</div></section>` : ""}
       ${s.mapa ? `<section class="section"><h2>Mapa mental</h2>${C.mapa(s.mapa)}</section>` : ""}
@@ -330,6 +341,61 @@
       ${hermanos.length ? `<section class="section"><h2>Otros síndromes de ${sis.titulo}</h2><div class="grid">${hermanos.map(cardSindrome).join("")}</div></section>` : ""}
       <p class="foot-src">Fuentes: Bates 12ª ed. (${sis.capitulo}) y resúmenes colaborativos de clase (Dr. Yépiz).</p>`;
     Q.mount(document.getElementById("quiz"), "sx-" + id, s.quiz, "Examen rápido · " + s.titulo);
+  }
+
+  /* Examen diferencial de un sistema: tabla maestra, algoritmo, estudio confirmatorio y examen por secciones. */
+  function diferencial(id) {
+    const d = ECOE.diferenciales[id];
+    if (!d) return pronto("No encontrado");
+    const sis = ECOE.sistemas[d.sistema];
+    const nombre = sxId => {
+      const n = ECOE.sindromes[sxId]?.titulo.replace(/^Síndrome (de |pleuropulmonar )?/, "") || sxId;
+      return n[0].toUpperCase() + n.slice(1);
+    };
+    const todas = d.examen.flatMap(s => s.preguntas);
+    const titulos = ["Tabla comparativa", "Algoritmo", "Estudio confirmatorio", "Errores frecuentes", "Examen"];
+    app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE", "#/ecoe"], ["Síndromes", "#/ecoe/sindromes"], ["Examen diferencial"]])}
+      <div class="page-head">${Icon.tile("target", "lg")}<div><h1>${d.titulo}</h1>
+        <a class="chip accent" href="#/ecoe/sistema/${sis.id}">${Icon.svg(Icon.sistema(sis.id))} ${sis.titulo}</a></div></div>
+      <p>${d.intro}</p>${C.toc(titulos)}
+
+      <section class="section" id="tabla-comparativa"><h2>Tabla comparativa</h2>
+        <p class="muted small">Lee cada columna de arriba abajo: el dato que cambia entre dos renglones es el que los separa.</p>
+        <div class="dif-maestra">${C.tabla(d.maestra)}</div></section>
+
+      <section class="section" id="algoritmo"><h2>Algoritmo a la cabecera</h2>
+        <ol class="dif-algo">${d.algoritmo.map(n => `<li><div class="dif-q">${n.p}</div>
+          <ul>${n.salidas.map(([si, va]) => `<li><span>${si}</span><span class="dif-arrow">${Icon.svg("arrow")}</span><b>${va}</b></li>`).join("")}</ul></li>`).join("")}</ol>
+      </section>
+
+      <section class="section" id="estudio-confirmatorio"><h2>Estudio confirmatorio y lo que debe mostrar</h2>
+        <div class="dif-conf">${d.confirmatorio.map(c => `<div class="box">
+          <h3><a href="#/ecoe/sindrome/${c.sx}">${nombre(c.sx)}</a></h3>
+          <div class="dif-estudio">${Icon.svg("microscope")} ${c.estudio}</div>
+          <h4>Se espera encontrar</h4>${C.list(c.espera)}
+          ${c.apoyo ? `<p class="muted small">${c.apoyo}</p>` : ""}</div>`).join("")}</div>
+      </section>
+
+      <section class="section" id="errores-frecuentes"><h2 class="h-ico">${Icon.svg("alert")} Errores frecuentes</h2>
+        <div class="callout warn">${C.list(d.trampas)}</div></section>
+
+      <section class="section" id="examen"><h2>Examen</h2>
+        <p>Hazlo por secciones o completo (${todas.length} preguntas). El examen completo es el que cuenta en <a href="#/ecoe/progreso">Mi progreso</a>.</p>
+        <div class="tabs dif-tabs">
+          <a href="javascript:void(0)" data-sec="todo" class="active">${Icon.svg("target")} Completo</a>
+          ${d.examen.map(s => `<a href="javascript:void(0)" data-sec="${s.id}">${s.titulo} <span class="muted small">${s.preguntas.length}</span>${bestChip(`quiz.dif-${d.id}-${s.id}`)}</a>`).join("")}
+        </div>
+        <div id="quiz"></div></section>
+      <p class="foot-src">Fuentes: ${d.fuentes}</p>`;
+    const qEl = document.getElementById("quiz");
+    const montar = sec => {
+      document.querySelectorAll(".dif-tabs a").forEach(a => a.classList.toggle("active", a.dataset.sec === sec));
+      if (sec === "todo") return Q.mount(qEl, "dif-" + d.id, todas, "Examen diferencial completo");
+      const s = d.examen.find(x => x.id === sec);
+      Q.mount(qEl, `dif-${d.id}-${s.id}`, s.preguntas, s.titulo);
+    };
+    document.querySelectorAll(".dif-tabs a").forEach(a => a.onclick = () => montar(a.dataset.sec));
+    montar("todo");
   }
 
   function caso(id) {
@@ -358,6 +424,7 @@
       if (a === "sistema") return sistema(b);
       if (a === "sindrome") return sindrome(b);
       if (a === "caso") return caso(b);
+      if (a === "diferencial") return diferencial(b);
     }
     const nombres = { materias: "Materias", semestre: "Semestre", steps: "STEPS" };
     pronto(nombres[sec] || "No encontrado");

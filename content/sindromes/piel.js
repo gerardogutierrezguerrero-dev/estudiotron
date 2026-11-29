@@ -10,7 +10,7 @@ ECOE.register("sindromes", {
   titulo: "Melanoma",
   resumen: "Lesión pigmentada con criterios ABCDE, sobre todo evolución; biopsia escisional y Breslow.",
   definicion: "Tumor maligno de los <b>melanocitos</b>; puede aparecer en piel, mucosas, úvea o meninges. Es el cáncer de piel más letal, y su pronóstico depende del <b>grosor (Breslow)</b>.",
-  causas: ["<b>Radiación UV</b> (quemaduras solares, cámaras de bronceado)", "Hereditario en 10–15 % (CDKN2A)", "Muchos nevos (≥ 50) o nevos atípicos", "Piel clara, pelo rojo, antecedente personal o familiar", "La mitad aparece <b>de novo</b>, no sobre un lunar previo"],
+  causas: ["<b>Radiación UV</b> (quemaduras solares, cámaras de bronceado)", "Familiar en 5–10 % (CDKN2A)", "Muchos nevos (≥ 50) o nevos atípicos", "Piel clara, pelo rojo, antecedente personal o familiar", "La mayoría (≈ 70–80 %) aparece <b>de novo</b>, no sobre un lunar previo"],
   sintomas: ["Lunar nuevo o que <b>cambia</b> de tamaño, forma o color", "Prurito, sangrado o ulceración", "Muchas veces lo detecta el paciente o su pareja"],
   inspeccionGeneral: "Busca adenopatías regionales (metástasis ganglionares).",
   ippa: [

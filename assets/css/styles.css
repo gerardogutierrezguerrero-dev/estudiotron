@@ -390,3 +390,38 @@ table.t tr:last-child td { border-bottom: none; }
 .lav-bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
 .lav-bar > div { height: 100%; width: 0; background: var(--accent); transition: width .9s linear; }
 .lav-reloj { font-variant-numeric: tabular-nums; align-self: center; }
+
+/* ===== Examen diferencial ===== */
+.grid-dif { margin-bottom: 14px; }
+.card-dif { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.dif-maestra td:first-child, .dif-maestra th:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; min-width: 130px; }
+.dif-maestra th:first-child { background: var(--surface-2); }
+.dif-maestra td { min-width: 120px; font-size: .9rem; }
+.dif-algo { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.dif-algo > li { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow); }
+.dif-q { font-weight: 600; margin-bottom: 8px; }
+.dif-algo ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.dif-algo ul li { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); }
+.dif-arrow .ico { width: 18px; height: 18px; color: var(--accent); }
+.dif-conf { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.dif-conf h3 { margin: 0 0 6px; }
+.dif-conf h4 { margin: 10px 0 2px; font-size: .9rem; color: var(--muted); }
+.dif-estudio { display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--accent); }
+.dif-estudio .ico { width: 18px; height: 18px; flex: none; }
+.dif-tabs .chip { margin: 0; }
+@media (max-width: 640px) {
+  .dif-algo ul li { grid-template-columns: 1fr; gap: 2px; }
+  .dif-arrow { display: none; }
+  .dif-conf { grid-template-columns: 1fr; }
+}
+
+/* ===== Razonamiento por opción en el examen ===== */
+.razones { margin-top: 10px; background: var(--surface-2); border-radius: 10px; padding: 10px 14px; }
+.razones h4 { margin: 0 0 6px; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.razones ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.razones li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; }
+.razones li .rz-mark { font-weight: 800; }
+.razones li.ok .rz-mark { color: var(--ok); }
+.razones li.bad .rz-mark { color: var(--bad); }
+.razones li.elegida { background: var(--surface); border-radius: 8px; padding: 6px; margin: -2px -6px; }
+.repasa li { margin-bottom: 8px; }
