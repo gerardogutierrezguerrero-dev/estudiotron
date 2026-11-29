@@ -3,6 +3,7 @@
 
 ECOE.register("sindromes", {
   id: "hipertiroidismo",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 1,
   emoji: "🔥",
@@ -32,6 +33,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "hipotiroidismo",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 2,
   emoji: "🧊",
@@ -59,6 +61,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "cushing",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 3,
   emoji: "🌕",
@@ -87,6 +90,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "addison",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 4,
   emoji: "🟤",
@@ -160,6 +164,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "sindrome-metabolico",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 6,
   emoji: "⚖️",
@@ -186,6 +191,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "sop",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 7,
   emoji: "🌸",
@@ -264,6 +270,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "hipogonadismo",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 10,
   emoji: "♂️",
@@ -290,6 +297,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "climaterico",
+  esSindrome: true,
   sistema: "endocrino",
   orden: 11,
   emoji: "🌡️",

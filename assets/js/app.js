@@ -40,8 +40,8 @@
   const cardSistema = s => `<a class="card" href="#/ecoe/sistema/${s.id}">
       ${Icon.tile(Icon.sistema(s.id))}<h3>${s.titulo}</h3><p class="muted small">${s.resumen}</p>
       <span class="chip accent">${s.capitulo}</span>${bestChip("quiz.sis-" + s.id)}</a>`;
-  const cardSindrome = s => `<a class="card" href="#/ecoe/sindrome/${s.id}">
-      ${Icon.tile(Icon.sistema(s.sistema))}<h3>${s.titulo}</h3><p class="muted small">${s.resumen}</p>
+  const cardSindrome = s => `<a class="card${s.esSindrome ? " card-sx" : ""}" href="#/ecoe/sindrome/${s.id}">
+      ${s.esSindrome ? `<span class="sx-tag">Síndrome</span>` : ""}${Icon.tile(Icon.sistema(s.sistema))}<h3>${s.titulo}</h3><p class="muted small">${s.resumen}</p>
       <span class="chip">${ECOE.sistemas[s.sistema]?.titulo || ""}</span>${bestChip("quiz.sx-" + s.id)}</a>`;
   const cardCaso = c => `<a class="card" href="#/ecoe/caso/${c.id}">
       ${Icon.tile("patient")}<h3>${c.titulo}</h3><p class="muted small">${c.resumen}</p>
@@ -261,8 +261,8 @@
     let lista;
     if (tab === "sistemas") lista = ECOE.list("sistemas").map(cardSistema).join("");
     if (tab === "sindromes") {
-      // Agrupados por sistema
-      lista = ECOE.list("sistemas").map(sis => {
+      // Agrupados por sistema; los síndromes verdaderos van resaltados.
+      lista = `<p class="sx-leyenda"><span class="sx-muestra"></span> Resaltados: síndromes propiamente dichos (conjunto de signos y síntomas con varias causas posibles). El resto son enfermedades o temas relacionados.</p>` + ECOE.list("sistemas").map(sis => {
         const sx = ECOE.list("sindromes").filter(s => s.sistema === sis.id);
         const dif = difDe(sis.id);
         return sx.length ? `<h2 class="h-ico">${Icon.svg(Icon.sistema(sis.id))} ${sis.titulo}</h2>

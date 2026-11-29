@@ -2,6 +2,7 @@
 
 ECOE.register("sindromes", {
   id: "condensacion",
+  esSindrome: true,
   sistema: "torax",
   orden: 1,
   emoji: "🧱",
@@ -41,6 +42,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "derrame-pleural",
+  esSindrome: true,
   sistema: "torax",
   orden: 2,
   emoji: "💧",
@@ -81,6 +83,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "neumotorax",
+  esSindrome: true,
   sistema: "torax",
   orden: 3,
   emoji: "🎈",
@@ -117,6 +120,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "atelectasia",
+  esSindrome: true,
   sistema: "torax",
   orden: 4,
   emoji: "🫗",
@@ -151,6 +155,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "broncoespasmo",
+  esSindrome: true,
   sistema: "torax",
   orden: 5,
   emoji: "🌬️",
@@ -206,6 +211,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "insuficiencia-respiratoria",
+  esSindrome: true,
   sistema: "torax",
   orden: 6,
   emoji: "🆘",
@@ -244,6 +250,7 @@ ECOE.register("sindromes", {
 /* Añadido para el ECOE-MT (guía: rúbrica del taller “síndromes restrictivos y obstructivos”). */
 ECOE.register("sindromes", {
   id: "restrictivo",
+  esSindrome: true,
   sistema: "torax",
   orden: 7,
   emoji: "🫁",

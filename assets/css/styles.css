@@ -428,3 +428,12 @@ table.t tr:last-child td { border-bottom: none; }
 
 .tiempo-total { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 6px 0 0; }
 .tiempo-total .ico { width: 18px; height: 18px; color: var(--accent); }
+
+/* Síndromes verdaderos en "Por síndrome" (solo estético) */
+.card.card-sx { position: relative; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); border-left: 5px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+.card.card-sx h3 { color: var(--accent); }
+.sx-tag { position: absolute; top: 12px; right: 12px; font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+.sx-leyenda { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+.sx-muestra { flex: none; width: 22px; height: 14px; border-radius: 4px; border-left: 4px solid var(--accent); background: var(--accent-soft); }

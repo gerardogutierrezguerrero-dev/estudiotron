@@ -285,6 +285,7 @@ ECOE.register("sindromes", {
 /* Añadido para el ECOE-MT (guía: cuadernillo del taller, módulo de hematología; rúbrica de piel y tegumentos). */
 ECOE.register("sindromes", {
   id: "anemico",
+  esSindrome: true,
   sistema: "piel",
   orden: 11,
   emoji: "🩸",

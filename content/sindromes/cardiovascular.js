@@ -2,6 +2,7 @@
 
 ECOE.register("sindromes", {
   id: "insuficiencia-cardiaca",
+  esSindrome: true,
   sistema: "cardiovascular",
   orden: 1,
   emoji: "💔",
@@ -117,6 +118,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "cardiopatia-isquemica",
+  esSindrome: true,
   sistema: "cardiovascular",
   orden: 3,
   emoji: "⚡",
@@ -169,6 +171,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "choque",
+  esSindrome: true,
   sistema: "cardiovascular",
   orden: 4,
   emoji: "🚨",

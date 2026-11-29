@@ -133,6 +133,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "monoartritis",
+  esSindrome: true,
   sistema: "musculoesqueletico",
   orden: 5,
   emoji: "🔥",

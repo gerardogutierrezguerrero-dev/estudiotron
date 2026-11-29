@@ -2,6 +2,7 @@
 
 ECOE.register("sindromes", {
   id: "nefrotico",
+  esSindrome: true,
   sistema: "genitourinario",
   orden: 1,
   emoji: "🫧",
@@ -43,6 +44,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "nefritico",
+  esSindrome: true,
   sistema: "genitourinario",
   orden: 2,
   emoji: "🥤",
@@ -70,6 +72,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "insuficiencia-renal",
+  esSindrome: true,
   sistema: "genitourinario",
   orden: 3,
   emoji: "🧪",
@@ -168,6 +171,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "infeccion-urinaria",
+  esSindrome: true,
   sistema: "genitourinario",
   orden: 5,
   emoji: "🦠",
@@ -206,6 +210,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "obstructivo-urinario",
+  esSindrome: true,
   sistema: "genitourinario",
   orden: 6,
   emoji: "🚿",

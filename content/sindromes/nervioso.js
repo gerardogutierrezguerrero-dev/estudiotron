@@ -59,6 +59,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "craneohipertensivo",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 2,
   emoji: "🎯",
@@ -89,6 +90,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "meningeo",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 3,
   emoji: "🧢",
@@ -117,6 +119,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "convulsivo",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 4,
   emoji: "🌩️",
@@ -157,6 +160,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "comatoso",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 5,
   emoji: "💤",
@@ -202,6 +206,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "radicular",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 6,
   emoji: "🌿",
@@ -246,6 +251,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "neuropatico",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 7,
   emoji: "🧦",
@@ -275,6 +281,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "miopatico",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 8,
   emoji: "💪",
@@ -341,6 +348,7 @@ ECOE.register("sindromes", {
 /* Añadidos para el ECOE-MT (guía: cuadernillo del Taller de Propedéutica, módulo neurológico). */
 ECOE.register("sindromes", {
   id: "encefalico",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 10,
   emoji: "🧠",
@@ -383,6 +391,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "confusional-agudo",
+  esSindrome: true,
   sistema: "nervioso",
   orden: 11,
   emoji: "🌀",

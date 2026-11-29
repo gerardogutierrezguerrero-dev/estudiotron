@@ -3,6 +3,7 @@
 
 ECOE.register("sindromes", {
   id: "abdomen-agudo",
+  esSindrome: true,
   sistema: "abdomen",
   orden: 1,
   emoji: "🚑",
@@ -43,6 +44,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "oclusion-intestinal",
+  esSindrome: true,
   sistema: "abdomen",
   orden: 2,
   emoji: "🚧",
@@ -96,6 +98,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "stda",
+  esSindrome: true,
   sistema: "abdomen",
   orden: 3,
   emoji: "🩸",
@@ -144,6 +147,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "hipertension-portal",
+  esSindrome: true,
   sistema: "abdomen",
   orden: 4,
   emoji: "🍺",
@@ -197,6 +201,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "ictericia",
+  esSindrome: true,
   sistema: "abdomen",
   orden: 5,
   emoji: "🟡",
@@ -237,6 +242,7 @@ ECOE.register("sindromes", {
 
 ECOE.register("sindromes", {
   id: "diarreico-disenterico",
+  esSindrome: true,
   sistema: "abdomen",
   orden: 6,
   emoji: "💩",
