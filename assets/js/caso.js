@@ -40,7 +40,7 @@ window.Caso = (() => {
       const s = Math.floor((Date.now() - st.t0) / 1000);
       const cls = s >= LIMITE ? "bad" : s >= LIMITE - 120 ? "warn" : "";
       const mm = String(Math.floor(s / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
-      return `<span class="timer ${cls}" data-timer title="Tiempo de la estación">⏱ ${mm}:${ss} / 10:00</span>`;
+      return `<span class="timer ${cls}" data-timer title="Tiempo de la estación">${Icon.svg("timer")} ${mm}:${ss} / 10:00</span>`;
     }
 
     const go = n => { st.etapa = n; render(); window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" }); };
@@ -61,21 +61,21 @@ window.Caso = (() => {
     /* ---------- etapas comunes ---------- */
     function ePaciente() {
       const p = caso.paciente;
-      return `<div class="box"><div class="patient"><div class="avatar">${p.avatar || "🧑"}</div><div>
+      return `<div class="box"><div class="patient"><div class="avatar">${Icon.svg("user")}</div><div>
           <h3>${p.nombre}</h3><dl class="kv">${p.ficha.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div></div>
         <div class="callout" style="margin-top:14px"><b>Motivo de consulta</b>${p.motivo}</div>
         ${p.escenario ? `<p class="muted small">${p.escenario}</p>` : ""}</div>
-        ${est && est.puerta ? `<div class="callout warn"><b>📋 Instrucción en la puerta</b>${est.puerta}</div>
+        ${est && est.puerta ? `<div class="callout warn"><b>Instrucción en la puerta</b>${est.puerta}</div>
           <p class="muted small">El cronómetro ya corre: tienes 10 minutos, como en la estación real.</p>` : ""}${nav(true, est ? "Entrar al cubículo →" : "Continuar →")}`;
     }
 
     function eInterrogatorio() {
       const tag = { sem: "Semiología", alarma: "Alarma", riesgo: "Riesgo" };
-      return `<p>Elige qué interrogar. Las preguntas marcadas con ⭐ al revelarse eran las que más orientaban.
+      return `<p>Elige qué interrogar. Las preguntas marcadas con ${Icon.svg("star", "star")} al revelarse eran las que más orientaban.
           ${est ? "La rúbrica revisa que hagas la <b>semiología del síntoma</b>, busques <b>datos de alarma</b> y <b>factores de riesgo</b>." : ""}</p>
         <div class="ask-list">${caso.interrogatorio.map((q, k) => {
           const open = st.preguntado.has(k);
-          return `<div class="ask ${open ? "open" : ""}"><button data-ask="${k}"><span>${q.q}</span><span>${open ? (q.clave ? "⭐" : "✓") : "＋"}</span></button>
+          return `<div class="ask ${open ? "open" : ""}"><button data-ask="${k}"><span>${q.q}</span><span>${open ? (q.clave ? Icon.svg("star", "star") : "✓") : "＋"}</span></button>
             ${open ? `<div class="ans">${q.a}${est && q.cat ? ` <span class="chip">${tag[q.cat]}</span>` : ""}</div>` : ""}</div>`;
         }).join("")}</div>${nav()}`;
     }
@@ -288,7 +288,7 @@ window.Caso = (() => {
           <ul class="rub-list">${d.items.map(i => `<li class="${r.ok[i.id] ? "ok" : "no"}"><span class="rub-mark">${r.ok[i.id] ? "✓" : "✗"}</span>
             <span><b>${i.id}</b> ${i.t}${r.ok[i.id] ? "" : `<span class="exp">Dónde se gana: ${pasoDe(i.id)}</span>`}</span></li>`).join("")}</ul></div>`).join("")}
         ${faltan(r.s)}
-        ${est.verbaliza ? `<div class="callout"><b>🗣️ Lo que debiste decir en voz alta</b>${C.list(est.verbaliza)}</div>` : ""}
+        ${est.verbaliza ? `<div class="callout"><b>Lo que debiste decir en voz alta</b>${C.list(est.verbaliza)}</div>` : ""}
         ${cierreCaso()}
         ${caso.cierre.tratamiento ? `<details class="nota-tx"><summary>Anotación: manejo (no se evalúa en el ECOE-MT)</summary><div>${caso.cierre.tratamiento}</div></details>` : ""}
         ${fin}`;

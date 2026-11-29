@@ -9,7 +9,7 @@ ECOE.register("sistemas", {
   intro: "Es una exploración que genera ansiedad: <b>explica cada paso antes de hacerlo</b>, pide consentimiento, ofrece <b>acompañante</b>, mantén contacto visual y avisa antes de tocar. Orden: <b>genitales externos → espéculo → bimanual → piso pélvico → rectovaginal</b>. Pide que vacíe la vejiga antes.",
 
   mapa: {
-    centro: "🌸 Exploración ginecológica",
+    centro: "Exploración ginecológica",
     ramas: [
       { t: "Preparación", hijos: ["Consentimiento y acompañante", "Vejiga vacía", "Posición de litotomía", "Luz, espéculo tibio, lubricante, guantes"] },
       { t: "Genitales externos", hijos: ["Vello, labios, clítoris, uretra, introito", "Glándulas de Bartholin y de Skene", "Prolapso con Valsalva"] },

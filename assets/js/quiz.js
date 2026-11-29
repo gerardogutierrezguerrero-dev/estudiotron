@@ -17,7 +17,7 @@ window.Q = (() => {
 
     function header() {
       const b = best();
-      return `<div class="quiz-top"><h3 style="margin:0">📝 ${titulo}</h3>
+      return `<div class="quiz-top"><h3 style="margin:0" class="h-ico">${Icon.svg("edit")} ${titulo}</h3>
         <span class="best">${b ? `Mejor: ${b.pct}%` : "Sin intentos"} · ${preguntas.length} preguntas</span></div>
         <div class="progress"><div style="width:${(i / orden.length) * 100}%"></div></div>`;
     }
@@ -93,7 +93,7 @@ window.Q = (() => {
       const pct = Math.round((aciertos / orden.length) * 100);
       const b = best();
       if (!b || pct > b.pct) U.save("quiz." + id, { pct, fecha: Date.now() });
-      const msg = pct >= 90 ? "¡Dominado! 🏆" : pct >= 70 ? "Bien, repasa los fallos 👍" : "Vuelve a la guía y reintenta 📚";
+      const msg = pct >= 90 ? "¡Dominado!" : pct >= 70 ? "Bien, repasa los fallos." : "Vuelve a la guía y reintenta.";
       el.innerHTML = `<div class="quiz">${header()}
         <div style="text-align:center"><div class="score-big">${pct}%</div>
           <p>${aciertos} de ${orden.length} correctas · ${msg}</p></div>

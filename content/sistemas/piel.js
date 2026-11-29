@@ -9,7 +9,7 @@ ECOE.register("sistemas", {
   intro: "La piel se explora <b>con buena luz, de cabeza a pies y con el paciente en bata</b>; puedes integrarla al resto de la exploración (al auscultar la espalda, revisa la espalda). El reto no es solo ver, sino <b>describir con el vocabulario correcto</b>: con una buena descripción (lesión primaria, número, tamaño, color, forma, textura, localización y configuración) ya tienes la mitad del diagnóstico.",
 
   mapa: {
-    centro: "🧴 Piel, cabello y uñas",
+    centro: "Piel, cabello y uñas",
     ramas: [
       { t: "Describe cada lesión", hijos: ["Lesión primaria", "Número y tamaño (regla)", "Color (¿desaparece a la presión?)", "Forma y configuración", "Textura (palpa)", "Localización y distribución"] },
       { t: "Lesiones primarias", hijos: ["Planas: mácula (&lt; 1 cm), mancha/parche (&gt; 1 cm)", "Elevadas: pápula (&lt; 1 cm), placa (&gt; 1 cm), nódulo", "Con líquido: vesícula (&lt; 1 cm), ampolla (&gt; 1 cm), pústula", "Roncha, quiste, surco"] },

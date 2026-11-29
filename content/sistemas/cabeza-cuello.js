@@ -9,7 +9,7 @@ ECOE.register("sistemas", {
   intro: "Cabeza y cuello es un examen de <b>muchas regiones pequeñas</b>: ve de arriba abajo y de fuera hacia dentro (cráneo → cara → ojos → oídos → nariz → boca → cuello). Aquí se ven muchas enfermedades sistémicas: <b>facies</b> (Cushing, mixedema, acromegalia), <b>ictericia</b> en escleras, <b>retinopatía</b> hipertensiva o diabética, <b>ganglios</b> y <b>tiroides</b>.",
 
   mapa: {
-    centro: "👁️ Cabeza y cuello",
+    centro: "Cabeza y cuello",
     ramas: [
       { t: "Cabeza y cara", hijos: ["Cráneo, cuero cabelludo, cabello", "Facies: Cushing, mixedema, acromegalia, Parkinson", "Simetría (parálisis facial)", "Parótidas"] },
       { t: "Ojos", hijos: ["Agudeza visual (Snellen 20/20)", "Campos por confrontación", "Pupilas: fotomotor, consensual, acomodación", "Motilidad en H, reflejo corneal de luz", "Escleras (ictericia), conjuntivas (palidez)", "Fondo de ojo: papila, vasos, retina"] },

@@ -8,7 +8,7 @@ ECOE.register("sistemas", {
   intro: "El examen neurológico responde dos preguntas: <b>¿hay lesión?</b> y <b>¿dónde está?</b> Para localizarla compara siempre <b>derecha vs izquierda</b>, <b>proximal vs distal</b> y decide si el patrón es de <b>neurona motora superior</b> (cerebro, tallo, médula) o de <b>neurona motora inferior</b> (asta anterior, raíz, nervio). Sigue un orden fijo: <b>estado mental → pares craneales → motor → sensibilidad → reflejos</b>.",
 
   mapa: {
-    centro: "🧠 Examen neurológico",
+    centro: "Examen neurológico",
     ramas: [
       { t: "Estado mental", hijos: ["Conciencia (Glasgow)", "Orientación: persona, lugar, tiempo", "Atención y memoria", "Lenguaje: afasia vs disartria"] },
       { t: "Pares craneales", hijos: ["I olfato · II agudeza, campos, fondo", "III, IV, VI movimientos oculares, pupilas", "V sensibilidad facial, maseteros, corneal", "VII mímica (central vs periférica)", "VIII audición · IX–X paladar · XI ECM/trapecio · XII lengua"] },

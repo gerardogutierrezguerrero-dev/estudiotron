@@ -10,7 +10,7 @@ ECOE.register("sistemas", {
   intro: "Las glándulas casi no se palpan (salvo tiroides y testículos): las enfermedades endocrinas se diagnostican por sus <b>efectos en todo el cuerpo</b>. Por eso la exploración es <b>de cabeza a pies buscando patrones</b>: dónde se acumula la grasa, cómo está la piel, el vello, los ojos, el pulso, los reflejos. Piensa siempre en <b>exceso vs déficit</b> de cada hormona.",
 
   mapa: {
-    centro: "🦋 Exploración endocrina",
+    centro: "Exploración endocrina",
     ramas: [
       { t: "Antropometría y signos", hijos: ["Peso, talla, IMC", "Cintura (♂ ≥ 102, ♀ ≥ 88 cm) e ICC", "TA, FC, temperatura", "Presión de pulso"] },
       { t: "Facies y distribución de grasa", hijos: ["Luna llena, giba dorsal (Cushing)", "Mixedema (hipotiroidismo)", "Acromegalia", "Obesidad central"] },

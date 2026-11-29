@@ -8,7 +8,7 @@ ECOE.register("sistemas", {
   intro: "El riñón casi no se ve ni se palpa: su exploración es sobre todo <b>indirecta</b>. Buscas <b>dolor</b> (fosa lumbar, puntos ureterales), <b>retención</b> (globo vesical, próstata), <b>repercusión sistémica</b> (HAS, edema, datos de uremia) y la <b>orina</b> misma (color, espuma, sangre).",
 
   mapa: {
-    centro: "🫘 Renal y vías urinarias",
+    centro: "Renal y vías urinarias",
     ramas: [
       { t: "Inspección general", hijos: ["TA (HAS en nefrítico y ERC)", "Edema: palpebral matutino vs MI vespertino", "Palidez terrosa, escarcha urémica", "Aliento urémico, Kussmaul", "Aspecto de la orina"] },
       { t: "Fosa lumbar", hijos: ["Giordano (puñopercusión)", "Guyon (bimanual)", "Masa renal / riñón palpable"] },

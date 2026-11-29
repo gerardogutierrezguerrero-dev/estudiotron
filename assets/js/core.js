@@ -9,7 +9,7 @@ window.ECOE = {
     this[tipo][obj.id] = obj;
   },
   list(tipo) {
-    return Object.values(this[tipo]).sort((a, b) => (a.orden || 99) - (b.orden || 99));
+    return Object.values(this[tipo]).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
   },
 };
 

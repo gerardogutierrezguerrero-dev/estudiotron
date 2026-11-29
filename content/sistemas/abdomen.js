@@ -8,7 +8,7 @@ ECOE.register("sistemas", {
   intro: "En el abdomen el orden cambia: <b>Inspección → Auscultación → Percusión → Palpación</b>. Auscultas antes de tocar porque la percusión y la palpación pueden alterar los ruidos intestinales. La meta: saber <b>dónde duele</b>, <b>qué órgano está grande</b>, si hay <b>líquido</b>, <b>gas</b> o <b>peritoneo irritado</b>.",
 
   mapa: {
-    centro: "🫃 Exploración de abdomen",
+    centro: "Exploración de abdomen",
     ramas: [
       { t: "Referencias", hijos: ["4 cuadrantes: CSD, CSI, CID, CII", "9 regiones: epigastrio, mesogastrio, hipogastrio…", "Ángulo costovertebral (riñón)", "Punto de McBurney", "Ligamento inguinal y tubérculo del pubis"] },
       { t: "Inspección", hijos: ["Forma: plano, globoso, excavado", "Cicatrices, estrías, red venosa", "Hernias (pide toser)", "Peristaltismo visible", "Pulsaciones (aorta)"] },

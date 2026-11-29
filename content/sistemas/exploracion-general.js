@@ -13,7 +13,7 @@ ECOE.register("sistemas", {
   intro: "Antes de explorar un aparato hay una parte que se repite en <b>todas</b> las estaciones y que la rúbrica califica siempre: higiene de manos, presentarte, interrogar el síntoma con orden, <b>interpretar</b> los signos vitales y describir al paciente desde que entra (habitus exterior y estado mental). Si dominas esta página, tienes asegurados varios ítems del dominio A y del D en cualquier caso.",
 
   mapa: {
-    centro: "🩺 Exploración general",
+    centro: "Exploración general",
     ramas: [
       { t: "Protocolo", hijos: ["Antes: material, higiene, presentarte", "Durante: consentimiento, privacidad, orden", "Después: cubrir, higiene, informar, redactar", "5 momentos de higiene de manos"] },
       { t: "Semiología del síntoma", hijos: ["Motivo de consulta vs padecimiento actual", "ALICIA para el dolor", "Visceral, somático, referido", "Síntomas asociados y alarma"] },
@@ -44,7 +44,7 @@ ECOE.register("sistemas", {
         ["<b>Después</b>", "Redacta los hallazgos con terminología médica.", "D"],
         ["<b>Siempre</b>", "Conducta profesional, lenguaje claro, escucha activa.", "D2, D3"],
       ],
-      nota: "La secuencia completa de la estación, minuto a minuto, está en la pestaña 🎯 ECOE-MT.",
+      nota: "La secuencia completa de la estación, minuto a minuto, está en la pestaña ECOE-MT.",
     },
     {
       tipo: "tabla",

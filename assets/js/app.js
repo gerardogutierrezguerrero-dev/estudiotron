@@ -2,6 +2,8 @@
 (() => {
   const app = document.getElementById("app");
 
+  document.querySelector(".brand-ico").innerHTML = Icon.svg("stethoscope");
+
   /* ---------- Tema ---------- */
   const root = document.documentElement;
   const tema = U.load("tema", null);
@@ -36,30 +38,30 @@
   };
 
   const cardSistema = s => `<a class="card" href="#/ecoe/sistema/${s.id}">
-      <div class="emoji">${s.emoji}</div><h3>${s.titulo}</h3><p class="muted small">${s.resumen}</p>
+      ${Icon.tile(Icon.sistema(s.id))}<h3>${s.titulo}</h3><p class="muted small">${s.resumen}</p>
       <span class="chip accent">${s.capitulo}</span>${bestChip("quiz.sis-" + s.id)}</a>`;
   const cardSindrome = s => `<a class="card" href="#/ecoe/sindrome/${s.id}">
-      <div class="emoji">${s.emoji || "🔎"}</div><h3>${s.titulo}</h3><p class="muted small">${s.resumen}</p>
+      ${Icon.tile(Icon.sistema(s.sistema))}<h3>${s.titulo}</h3><p class="muted small">${s.resumen}</p>
       <span class="chip">${ECOE.sistemas[s.sistema]?.titulo || ""}</span>${bestChip("quiz.sx-" + s.id)}</a>`;
   const cardCaso = c => `<a class="card" href="#/ecoe/caso/${c.id}">
-      <div class="emoji">${c.paciente.avatar}</div><h3>${c.titulo}</h3><p class="muted small">${c.resumen}</p>
-      ${c.estacion ? `<span class="chip accent">🎯 ECOE-MT</span>` : ""}<span class="chip">${ECOE.sistemas[c.sistema]?.titulo || ""}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
+      ${Icon.tile("patient")}<h3>${c.titulo}</h3><p class="muted small">${c.resumen}</p>
+      ${c.estacion ? `<span class="chip accent">ECOE-MT</span>` : ""}<span class="chip">${ECOE.sistemas[c.sistema]?.titulo || ""}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
 
   /* ---------- Vistas ---------- */
   function home() {
     const secs = [
-      ["📚", "Materias", "Contenido por materia.", "#/materias", false],
-      ["🗓️", "Semestre", "Organización por semestre.", "#/semestre", false],
-      ["🩺", "ECOE", "Exploración física orientada al diagnóstico: por sistema, por síndrome y casos simulados.", "#/ecoe", true],
-      ["🌎", "STEPS", "Preparación USMLE.", "#/steps", false],
+      ["book", "Materias", "Contenido por materia.", "#/materias", false],
+      ["calendar", "Semestre", "Organización por semestre.", "#/semestre", false],
+      ["stethoscope", "ECOE", "Exploración física orientada al diagnóstico: por sistema, por síndrome y casos simulados.", "#/ecoe", true],
+      ["globe", "STEPS", "Preparación USMLE.", "#/steps", false],
     ];
     app.innerHTML = `<div class="hero"><h1>Estudiotron</h1><p class="muted">Tu plataforma de estudio. Empieza por ECOE.</p></div>
       <div class="grid">${secs.map(([e, t, d, h, on]) => `<a class="card ${on ? "" : "disabled"}" href="${h}">
-        <div class="emoji">${e}</div><h3>${t}</h3><p class="muted small">${d}</p>${on ? `<span class="chip accent">Disponible</span>` : `<span class="chip">Próximamente</span>`}</a>`).join("")}</div>`;
+        ${Icon.tile(e)}<h3>${t}</h3><p class="muted small">${d}</p>${on ? `<span class="chip accent">Disponible</span>` : `<span class="chip">Próximamente</span>`}</a>`).join("")}</div>`;
   }
 
   function pronto(nombre) {
-    app.innerHTML = `<div class="empty"><div class="emoji">🚧</div><h1>${nombre}</h1><p class="muted">Esta sección está en construcción.</p>
+    app.innerHTML = `<div class="empty">${Icon.tile("alert", "big")}<h1>${nombre}</h1><p class="muted">Esta sección está en construcción.</p>
       <a class="btn" href="#/ecoe">Ir a ECOE</a></div>`;
   }
 
@@ -68,11 +70,11 @@
   // Cada examen o caso es un "pendiente" con su clave de localStorage.
   function pendientes() {
     return ECOE.list("sistemas").map(sis => {
-      const items = [{ tipo: "Examen del sistema", titulo: sis.titulo, emoji: "📝", href: `#/ecoe/sistema/${sis.id}#examen-rapido`, key: "quiz.sis-" + sis.id }]
+      const items = [{ tipo: "Examen del sistema", titulo: sis.titulo, ico: "edit", href: `#/ecoe/sistema/${sis.id}#examen-rapido`, key: "quiz.sis-" + sis.id }]
         .concat(ECOE.list("sindromes").filter(s => s.sistema === sis.id)
-          .map(s => ({ tipo: "Síndrome", titulo: s.titulo, emoji: s.emoji || "🔎", href: `#/ecoe/sindrome/${s.id}`, key: "quiz.sx-" + s.id })))
+          .map(s => ({ tipo: "Síndrome", titulo: s.titulo, ico: Icon.sistema(s.sistema), href: `#/ecoe/sindrome/${s.id}`, key: "quiz.sx-" + s.id })))
         .concat(ECOE.list("casos").filter(c => c.sistema === sis.id)
-          .map(c => ({ tipo: "Caso simulado", titulo: c.titulo, emoji: c.paciente.avatar, href: `#/ecoe/caso/${c.id}`, key: "caso." + c.id })));
+          .map(c => ({ tipo: "Caso simulado", titulo: c.titulo, ico: "patient", href: `#/ecoe/caso/${c.id}`, key: "caso." + c.id })));
       items.forEach(it => { it.best = U.load(it.key, null); });
       return { sis, items };
     });
@@ -84,7 +86,7 @@
     return `<span class="chip ${e === "ok" ? "ok" : "warn"}">${it.best.pct}%</span>`;
   };
   const fecha = ms => new Date(ms).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
-  const fila = it => `<a class="prog-row" href="${it.href}"><span class="prog-ico">${it.emoji}</span>
+  const fila = it => `<a class="prog-row" href="${it.href}"><span class="prog-ico">${Icon.svg(it.ico)}</span>
       <span class="prog-txt"><b>${it.titulo}</b><span class="muted small">${it.tipo}${it.best ? " · " + fecha(it.best.fecha) : ""}</span></span>${pctChip(it)}</a>`;
   const barra = (v, cls = "") => `<div class="progress ${cls}"><div style="width:${v}%"></div></div>`;
 
@@ -101,7 +103,7 @@
       const t = todos.filter(it => it.tipo === tipo);
       return { n: t.length, hechos: t.filter(it => it.best).length, ok: t.filter(it => estado(it) === "ok").length };
     };
-    const tile = (emoji, titulo, d) => `<div class="box stat"><div class="stat-top"><span>${emoji} ${titulo}</span><b>${d.hechos}/${d.n}</b></div>
+    const tile = (emoji, titulo, d) => `<div class="box stat"><div class="stat-top"><span class="ico-inline">${Icon.svg(emoji)} ${titulo}</span><b>${d.hechos}/${d.n}</b></div>
         ${barra(d.n ? (d.hechos / d.n) * 100 : 0)}<div class="muted small">${d.ok} dominados</div></div>`;
 
     return `
@@ -114,20 +116,20 @@
           ${ultimo ? ` · Última actividad: ${fecha(ultimo.best.fecha)}, ${ultimo.titulo}` : ""}</p>
         </div>
       </div>
-      <div class="grid stats">${tile("📝", "Exámenes de sistema", porTipo("Examen del sistema"))}${tile("🔎", "Síndromes", porTipo("Síndrome"))}${tile("🧑‍⚕️", "Casos simulados", porTipo("Caso simulado"))}</div>
+      <div class="grid stats">${tile("edit", "Exámenes de sistema", porTipo("Examen del sistema"))}${tile("search", "Síndromes", porTipo("Síndrome"))}${tile("patient", "Casos simulados", porTipo("Caso simulado"))}</div>
       <div class="cols2">
-        <section class="section"><h2>🔁 Repasa primero</h2>
+        <section class="section"><h2 class="h-ico">${Icon.svg("repeat")} Repasa primero</h2>
           ${repasar.length ? `<div class="prog-list">${repasar.slice(0, 8).map(fila).join("")}</div>`
-            : `<p class="muted">${hechos.length ? "Todo lo que has intentado está dominado. 🏆" : "Aquí aparecerá lo que saques con menos de " + DOMINADO + "%."}</p>`}
+            : `<p class="muted">${hechos.length ? "Todo lo que has intentado está dominado." : "Aquí aparecerá lo que saques con menos de " + DOMINADO + "%."}</p>`}
         </section>
-        <section class="section"><h2>➡️ Te falta empezar</h2>
-          ${siguientes.length ? `<div class="prog-list">${siguientes.map(fila).join("")}</div>` : `<p class="muted">Ya intentaste todo. 🎉</p>`}
+        <section class="section"><h2 class="h-ico">${Icon.svg("arrow")} Te falta empezar</h2>
+          ${siguientes.length ? `<div class="prog-list">${siguientes.map(fila).join("")}</div>` : `<p class="muted">Ya intentaste todo.</p>`}
         </section>
       </div>
       <section class="section"><h2>Por sistema</h2>
         ${grupos.map(({ sis, items }) => {
           const h = items.filter(it => it.best).length, d = items.filter(it => estado(it) === "ok").length;
-          return `<details class="box prog-sis"><summary><span class="prog-ico">${sis.emoji}</span>
+          return `<details class="box prog-sis"><summary><span class="prog-ico">${Icon.svg(Icon.sistema(sis.id))}</span>
             <span class="prog-txt"><b>${sis.titulo}</b><span class="muted small">${h}/${items.length} intentados · ${d} dominados</span>${barra((d / items.length) * 100, "thin")}</span></summary>
             <div class="prog-list">${items.map(fila).join("")}</div></details>`;
         }).join("")}
@@ -148,14 +150,14 @@
       return k > -1 ? `<a href="#/ecoe/mt#paso-${k + 1}" class="small">Paso ${k + 1}</a>` : "";
     };
     return `
-      <div class="callout warn"><b>📅 30 de noviembre · 8:00 am · CLAMPS</b>Llega 30 minutos antes. Estaciones de 10 minutos, sin dispositivos electrónicos.</div>
+      <div class="callout warn"><b>30 de noviembre · 8:00 am · CLAMPS</b>Llega 30 minutos antes. Estaciones de 10 minutos, sin dispositivos electrónicos.</div>
       <div class="cols2">
         <div class="box"><h3>¿Qué es?</h3><p>${L.queEs}</p>${C.list(L.formato)}</div>
         <div class="box"><h3>Lo que esperan de ti</h3>${C.list(L.esperan)}
           <h3>Solo puedes llevar</h3>${C.list(L.materiales)}<p class="muted small">Si el escenario requiere equipo especial, lo proporciona la Facultad.</p></div>
       </div>
 
-      <section class="section" id="secuencia"><h2>⏱️ La rúbrica, en el orden en que se hace</h2>
+      <section class="section" id="secuencia"><h2 class="h-ico">${Icon.svg("timer")} La rúbrica, en el orden en que se hace</h2>
         <p>La rúbrica oficial agrupa los 20 ítems por dominio, no por el orden en que ocurren. Aquí están en <b>secuencia de estación</b>,
         con el minuto aproximado de 10. Los chips indican qué ítem cumples en cada paso.
         ${mt.transversales.map(itemChip).join(" ")} se evalúan <b>durante toda la estación</b>.</p>
@@ -163,16 +165,16 @@
           <div class="tl-time">${p.min}<span>${p.fase}</span></div>
           <div class="tl-body"><h3>${k + 1}. ${p.titulo} ${p.items.map(itemChip).join(" ")}</h3>
             ${C.list(p.haz)}
-            ${p.di ? `<div class="tl-say">🗣️ ${p.di}</div>` : ""}
+            ${p.di ? `<div class="tl-say">${Icon.svg("message")} <span>${p.di}</span></div>` : ""}
             ${p.cuaderno ? `<div class="small muted">Criterio del taller: ${p.cuaderno}</div>` : ""}</div></li>`).join("")}</ol>
       </section>
 
-      <section class="section" id="rubrica"><h2>📋 Rúbrica oficial (20 ítems)</h2>
+      <section class="section" id="rubrica"><h2 class="h-ico">${Icon.svg("clipboard")} Rúbrica oficial (20 ítems)</h2>
         <div class="cols2">${mt.dominios.map(d => `<div class="box rub-dom"><h3><span class="item-chip d-${d.id}">${d.id}</span> ${d.titulo}</h3>
           <ul class="rub-list">${d.items.map(i => `<li><span><b>${i.id}</b> ${i.t} ${mt.transversales.includes(i.id) ? `<span class="small muted">Toda la estación</span>` : paso(i.id)}</span></li>`).join("")}</ul></div>`).join("")}</div>
       </section>
 
-      <section class="section" id="practica"><h2>🧑‍⚕️ Practica una estación</h2>
+      <section class="section" id="practica"><h2 class="h-ico">${Icon.svg("patient")} Practica una estación</h2>
         <p>Casos con cronómetro de 10 minutos que se califican con los 20 ítems de la rúbrica. Antes, repasa
         <a href="#/ecoe/sistema/exploracion-general">Exploración general</a>: protocolo, signos vitales, habitus exterior y estado mental.</p>
         <div class="grid">${casos.map(cardCaso).join("")}</div>
@@ -190,26 +192,26 @@
   }
 
   function ecoe(tab = "sistemas") {
-    const tabs = [["mt", "🎯 ECOE-MT"], ["sistemas", "🫀 Por sistema"], ["sindromes", "🔎 Por síndrome"], ["casos", "🧑‍⚕️ Casos simulados"], ["progreso", "📊 Mi progreso"]];
+    const tabs = [["mt", "target", "ECOE-MT"], ["sistemas", "grid", "Por sistema"], ["sindromes", "search", "Por síndrome"], ["casos", "patient", "Casos simulados"], ["progreso", "chart", "Mi progreso"]];
     let lista;
     if (tab === "sistemas") lista = ECOE.list("sistemas").map(cardSistema).join("");
     if (tab === "sindromes") {
       // Agrupados por sistema
       lista = ECOE.list("sistemas").map(sis => {
         const sx = ECOE.list("sindromes").filter(s => s.sistema === sis.id);
-        return sx.length ? `<h2>${sis.emoji} ${sis.titulo}</h2><div class="grid">${sx.map(cardSindrome).join("")}</div>` : "";
+        return sx.length ? `<h2 class="h-ico">${Icon.svg(Icon.sistema(sis.id))} ${sis.titulo}</h2><div class="grid">${sx.map(cardSindrome).join("")}</div>` : "";
       }).join("");
     }
     if (tab === "casos") lista = ECOE.list("casos").map(cardCaso).join("");
     if (tab === "progreso") lista = progreso();
     if (tab === "mt") lista = mediaTrayectoria();
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE"]])}
-      <div class="hero"><h1>🩺 ECOE · Exploración física</h1>
+      <div class="hero"><h1 class="h-ico">${Icon.svg("stethoscope")} ECOE · Exploración física</h1>
         <p class="muted">Guía paso a paso basada en <i>Bates. Guía de exploración física</i> (12ª ed.) y los resúmenes de clase.
         Cada tema termina con un examen rápido; los casos simulados te guían por la consulta completa.</p></div>
       <input class="search" id="q" placeholder="Buscar sistema, síndrome, signo o maniobra…">
       <div id="res"></div>
-      <div id="body"><div class="tabs">${tabs.map(([k, t]) => `<a class="${k === tab ? "active" : ""}" href="#/ecoe/${k}">${t}</a>`).join("")}</div>
+      <div id="body"><div class="tabs">${tabs.map(([k, ic, t]) => `<a class="${k === tab ? "active" : ""}" href="#/ecoe/${k}">${Icon.svg(ic)} ${t}</a>`).join("")}</div>
       ${["sindromes", "progreso", "mt"].includes(tab) ? lista : `<div class="grid">${lista}</div>`}</div>`;
     const rb = document.getElementById("resetProg");
     if (rb) rb.onclick = resetProgreso;
@@ -237,7 +239,7 @@
       .concat((s.relacionados || []).map(r => ECOE.sindromes[r]).filter(Boolean));
     const titulos = ["Mapa mental", ...s.secciones.map(x => x.titulo), "Síndromes", "Examen rápido"];
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE", "#/ecoe"], ["Sistemas", "#/ecoe/sistemas"], [s.titulo]])}
-      <div class="page-head"><div class="emoji">${s.emoji}</div><div><h1>${s.titulo}</h1>
+      <div class="page-head">${Icon.tile(Icon.sistema(s.id), "lg")}<div><h1>${s.titulo}</h1>
         <span class="chip accent">${s.capitulo}</span></div></div>
       <p>${s.intro}</p>${C.toc(titulos)}
       <section class="section" id="mapa-mental"><h2>Mapa mental</h2>${C.mapa(s.mapa)}</section>
@@ -254,17 +256,17 @@
     const sis = ECOE.sistemas[s.sistema];
     const hermanos = ECOE.list("sindromes").filter(x => x.sistema === s.sistema && x.id !== id);
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE", "#/ecoe"], ["Síndromes", "#/ecoe/sindromes"], [s.titulo]])}
-      <div class="page-head"><div class="emoji">${s.emoji || "🔎"}</div><div><h1>${s.titulo}</h1>
-        <a class="chip accent" href="#/ecoe/sistema/${sis.id}">${sis.emoji} ${sis.titulo}</a></div></div>
+      <div class="page-head">${Icon.tile(Icon.sistema(s.sistema), "lg")}<div><h1>${s.titulo}</h1>
+        <a class="chip accent" href="#/ecoe/sistema/${sis.id}">${Icon.svg(Icon.sistema(sis.id))} ${sis.titulo}</a></div></div>
       <div class="callout"><b>Definición</b>${s.definicion}</div>
       <div class="cols2">
-        <div class="box"><h3>🧬 Causas principales</h3>${C.list(s.causas)}</div>
-        <div class="box"><h3>🗣️ Síntomas (interrogatorio)</h3>${C.list(s.sintomas)}</div>
+        <div class="box"><h3 class="h-ico">${Icon.svg("microscope")} Causas principales</h3>${C.list(s.causas)}</div>
+        <div class="box"><h3 class="h-ico">${Icon.svg("message")} Síntomas (interrogatorio)</h3>${C.list(s.sintomas)}</div>
       </div>
       <section class="section" id="exploracion"><h2>Exploración física (IPPA)</h2>
         ${s.inspeccionGeneral ? `<p><b>Inspección general / signos vitales:</b> ${s.inspeccionGeneral}</p>` : ""}
         ${C.ippa(s.ippa)}
-        ${s.pista ? `<div class="callout ok"><b>🎯 Pista ECOE</b>${s.pista}</div>` : ""}
+        ${s.pista ? `<div class="callout ok"><b>Pista ECOE</b>${s.pista}</div>` : ""}
       </section>
       ${(s.secciones || []).map(C.seccion).join("")}
       ${s.diferenciales ? `<section class="section" id="dif"><h2>Diagnóstico diferencial</h2>${C.tabla(s.diferenciales)}</section>` : ""}
@@ -281,7 +283,7 @@
     const c = ECOE.casos[id];
     if (!c) return pronto("No encontrado");
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE", "#/ecoe"], ["Casos", "#/ecoe/casos"], [c.titulo]])}
-      <div class="page-head"><div class="emoji">🧑‍⚕️</div><div><h1>${c.titulo}</h1><span class="chip">${c.dificultad}</span>
+      <div class="page-head">${Icon.tile("patient", "lg")}<div><h1>${c.titulo}</h1><span class="chip">${c.dificultad}</span>
       <span class="chip">${c.fuente}</span></div></div><div id="caso"></div>`;
     Caso.mount(document.getElementById("caso"), c);
   }

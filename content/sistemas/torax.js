@@ -8,7 +8,7 @@ ECOE.register("sistemas", {
   intro: "La exploración de tórax busca responder una sola pregunta: <b>¿qué hay debajo de la pared torácica: aire, líquido o tejido consolidado?</b> Cada maniobra (vibraciones vocales, percusión, ruidos respiratorios) te da una pista y <b>todas deben cambiar en la misma dirección</b>. Siempre compara lado contra lado.",
 
   mapa: {
-    centro: "🫁 Exploración de tórax",
+    centro: "Exploración de tórax",
     ramas: [
       { t: "Referencias", hijos: ["Ángulo de Louis → 2ª costilla", "Líneas medioclavicular, axilares, escapular", "Apófisis espinosa C7", "Ángulo inferior escapular ≈ 7ª costilla", "Lóbulos: LSD, LMD (anterior), LID; LSI, LII"] },
       { t: "Inspección", hijos: ["FR, ritmo, esfuerzo", "Cianosis, acropaquia", "Músculos accesorios, tiraje", "Forma: índice AP/lateral 0.7–0.9", "Tráquea central"] },

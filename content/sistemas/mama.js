@@ -9,7 +9,7 @@ ECOE.register("sistemas", {
   intro: "La exploración mamaria se hace con <b>consentimiento, explicación de cada paso y acompañante</b>. Tiene dos partes: <b>inspección</b> sentada (buscando asimetría, retracción y cambios de piel) y <b>palpación sistemática</b> en decúbito, cubriendo <b>todo el tejido</b>: de la clavícula al surco inframamario y del esternón a la línea axilar media, incluida la <b>cola de Spence</b>. Termina siempre con la <b>axila</b>.",
 
   mapa: {
-    centro: "🎀 Mama y axila",
+    centro: "Mama y axila",
     ramas: [
       { t: "Anatomía", hijos: ["4 cuadrantes + cola de Spence", "Cuadrante superoexterno: más tejido y más cánceres", "Drenaje linfático: axilar (central, pectoral, subescapular, lateral), infra y supraclavicular"] },
       { t: "Inspección (sentada)", hijos: ["Brazos a los lados", "Brazos arriba", "Manos en la cadera (contrae pectorales)", "Inclinada hacia adelante", "Busca retracción, piel de naranja, asimetría"] },

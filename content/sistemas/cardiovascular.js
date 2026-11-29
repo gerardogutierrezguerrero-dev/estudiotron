@@ -8,7 +8,7 @@ ECOE.register("sistemas", {
   intro: "La exploración cardiovascular tiene una lógica de <b>flujo</b>: primero miras la <b>presión venosa</b> (¿hay congestión?), luego los <b>pulsos</b> (¿llega bien la sangre?), después el <b>ápex</b> (¿el corazón está grande?) y al final <b>escuchas</b> (válvulas, ruidos extra, soplos). Termina en la periferia: edema, llenado capilar y pulsos de las cuatro extremidades.",
 
   mapa: {
-    centro: "🫀 Exploración cardiovascular",
+    centro: "Exploración cardiovascular",
     ramas: [
       { t: "Cuello", hijos: ["PVY a 30–45°: normal ≤ 3 cm sobre el ángulo de Louis", "Ondas a, x, v, y", "Reflujo hepatoyugular", "Pulso carotídeo + soplo"] },
       { t: "Precordio · Inspección/Palpación", hijos: ["Ápex: 5º EIC LMC, &lt; 2.5 cm", "Ápex desplazado/difuso → cardiomegalia", "Impulso paraesternal → VD", "Frémitos (thrill)"] },

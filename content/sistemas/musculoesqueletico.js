@@ -9,7 +9,7 @@ ECOE.register("sistemas", {
   intro: "En cada articulación sigue la misma secuencia: <b>inspección → palpación → arcos de movilidad → maniobras especiales</b>, y <b>compara siempre con el lado sano</b>. Antes de explorar responde dos preguntas: ¿el dolor es <b>articular o periarticular</b> (bursa, tendón, entesis)? y ¿es <b>inflamatorio o mecánico</b>? Con eso y el número de articulaciones (mono, oligo o poliartritis) ya tienes casi el diagnóstico.",
 
   mapa: {
-    centro: "🦴 Exploración musculoesquelética",
+    centro: "Exploración musculoesquelética",
     ramas: [
       { t: "Preguntas clave", hijos: ["¿Articular o periarticular?", "¿Inflamatorio o mecánico?", "¿Mono, oligo o poliarticular?", "¿Simétrico? ¿Axial?", "¿Agudo o crónico?"] },
       { t: "Secuencia por articulación", hijos: ["Inspección: aumento de volumen, eritema, deformidad, atrofia", "Palpación: calor, dolor, derrame, crepitación", "Arcos de movilidad: activo y pasivo", "Fuerza", "Maniobras especiales"] },
