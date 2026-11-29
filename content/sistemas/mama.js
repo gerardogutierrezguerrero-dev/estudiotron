@@ -1,7 +1,7 @@
 /* Fuente: Bates 12ª ed., cap. 10 (The Breasts and Axillae). No hay resumen de clase de este tema. */
 ECOE.register("sistemas", {
   id: "mama",
-  orden: 10,
+  orden: 7,
   emoji: "🎀",
   titulo: "Mama y axila",
   capitulo: "Bates cap. 10",

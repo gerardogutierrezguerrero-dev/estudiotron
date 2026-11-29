@@ -1,7 +1,7 @@
 /* Fuente principal: Bates 12ª ed., cap. 6 (The Skin, Hair, and Nails). Complemento: resumen colaborativo de Piel y anexos. */
 ECOE.register("sistemas", {
   id: "piel",
-  orden: 9,
+  orden: 1,
   emoji: "🧴",
   titulo: "Piel, cabello y uñas",
   capitulo: "Bates cap. 6",

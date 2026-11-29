@@ -1,6 +1,6 @@
 ECOE.register("sistemas", {
   id: "torax",
-  orden: 1,
+  orden: 5,
   emoji: "🫁",
   titulo: "Tórax y pulmones",
   capitulo: "Bates cap. 8",

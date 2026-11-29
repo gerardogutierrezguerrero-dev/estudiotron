@@ -1,7 +1,7 @@
 /* Fuente: Bates 12ª ed., cap. 14 (Female Genitalia). No hay resumen de clase de este tema. */
 ECOE.register("sistemas", {
   id: "genitales-femeninos",
-  orden: 11,
+  orden: 10,
   emoji: "🌸",
   titulo: "Genitales femeninos",
   capitulo: "Bates cap. 14",

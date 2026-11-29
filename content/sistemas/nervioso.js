@@ -1,6 +1,6 @@
 ECOE.register("sistemas", {
   id: "nervioso",
-  orden: 5,
+  orden: 2,
   emoji: "🧠",
   titulo: "Sistema nervioso",
   capitulo: "Bates cap. 17",

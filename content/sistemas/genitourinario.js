@@ -1,6 +1,6 @@
 ECOE.register("sistemas", {
   id: "genitourinario",
-  orden: 4,
+  orden: 9,
   emoji: "🫘",
   titulo: "Renal, vías urinarias y tacto rectal",
   capitulo: "Bates caps. 11, 13 y 15",

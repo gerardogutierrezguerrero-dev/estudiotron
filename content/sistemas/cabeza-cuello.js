@@ -1,6 +1,6 @@
 ECOE.register("sistemas", {
   id: "cabeza-cuello",
-  orden: 6,
+  orden: 3,
   emoji: "👁️",
   titulo: "Cabeza y cuello",
   capitulo: "Bates cap. 7",

@@ -2,7 +2,7 @@
    enfermedades endocrinas a partir de varios capítulos del Bates y del resumen de clase. */
 ECOE.register("sistemas", {
   id: "endocrino",
-  orden: 7,
+  orden: 4,
   emoji: "🦋",
   titulo: "Endocrino y metabólico",
   capitulo: "Bates caps. 4, 6, 7, 17 + resumen de clase",

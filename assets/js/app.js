@@ -198,9 +198,15 @@
     });
   }
 
+  // Casos en orden cefalocaudal: primero por sistema, luego por su propio orden.
+  function casosOrdenados() {
+    const pos = {}; ECOE.list("sistemas").forEach((x, i) => { pos[x.id] = i; });
+    return ECOE.list("casos").slice().sort((a, b) => ((pos[a.sistema] ?? 99) - (pos[b.sistema] ?? 99)) || ((a.orden ?? 0) - (b.orden ?? 0)));
+  }
+
   function mediaTrayectoria() {
     const mt = ECOE.mt, L = mt.logistica;
-    const casos = ECOE.list("casos").filter(c => c.estacion);
+    const casos = casosOrdenados().filter(c => c.estacion);
     // Primer paso de la secuencia donde se cumple cada ítem.
     const paso = id => {
       const k = mt.secuencia.findIndex(p => p.items.includes(id));
@@ -263,7 +269,7 @@
           ${dif ? `<div class="grid grid-dif">${cardDiferencial(dif)}</div>` : ""}<div class="grid">${sx.map(cardSindrome).join("")}</div>` : "";
       }).join("");
     }
-    if (tab === "casos") lista = ECOE.list("casos").map(cardCaso).join("");
+    if (tab === "casos") lista = casosOrdenados().map(cardCaso).join("");
     if (tab === "progreso") lista = progreso();
     if (tab === "mt") lista = mediaTrayectoria();
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE"]])}

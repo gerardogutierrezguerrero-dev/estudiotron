@@ -1,7 +1,7 @@
 /* Fuente principal: Bates 12ª ed., cap. 16 (The Musculoskeletal System). Complemento: resumen colaborativo de clase. */
 ECOE.register("sistemas", {
   id: "musculoesqueletico",
-  orden: 8,
+  orden: 11,
   emoji: "🦴",
   titulo: "Musculoesquelético",
   capitulo: "Bates cap. 16",
