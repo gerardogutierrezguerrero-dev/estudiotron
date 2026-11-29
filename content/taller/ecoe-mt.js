@@ -42,7 +42,7 @@ ECOE.mt = {
       haz: ["Identifica el <b>síntoma cardinal</b> y el escenario (consulta, urgencias).", "Piensa en 2–3 síndromes y en el aparato que vas a explorar.", "Revisa tu material: estetoscopio, lámpara, abatelenguas, martillo, otoscopio si lo tienes."],
       cuaderno: "Revisar previamente la secuencia de exploración (A). Preparar el material y verificar que funcione (A)." },
     { fase: "Entrada", min: "0:00–0:30", titulo: "Higiene de manos", items: ["A1"],
-      haz: ["Lávate o usa gel <b>a la vista del evaluador</b>, antes de tocar al paciente (1.er momento de la OMS)."],
+      haz: ["Lávate o usa gel <b>a la vista del evaluador</b>, antes de tocar al paciente (1.er momento de la OMS).", "Con gel: 20–30 s; con agua y jabón: 40–60 s. Ve la <a href=\"#/ecoe/mt#lavado\">técnica paso a paso</a>."],
       di: "“Antes de empezar me voy a lavar las manos.”" },
     { fase: "Entrada", min: "0:30", titulo: "Preséntate e identifica al paciente", items: ["D1", "D3"],
       haz: ["Saluda, di tu nombre y que eres estudiante de medicina.", "Confirma el <b>nombre completo y la edad</b> del paciente.", "Explica en una frase qué vas a hacer y pide su permiso."],
@@ -82,6 +82,52 @@ ECOE.mt = {
   ],
 
   transversales: ["D2", "D3"],
+
+  /* Técnica de higiene de manos de la OMS. La OMS fija la duración total (40–60 s con agua y jabón,
+     20–30 s con solución alcohólica); el tiempo por movimiento es un reparto orientativo para practicar. */
+  lavado: {
+    agua: {
+      titulo: "Agua y jabón",
+      total: "40–60 s",
+      cuando: "Manos visiblemente sucias, tras contacto con sangre o líquidos corporales, después de ir al baño o ante <i>C. difficile</i> (el alcohol no elimina esporas).",
+      pasos: [
+        { n: 0, t: "Moja las manos con agua", s: 5 },
+        { n: 1, t: "Aplica suficiente jabón para cubrir toda la superficie de las manos", s: 3 },
+        { n: 2, t: "Frota las palmas entre sí", s: 5 },
+        { n: 3, t: "Palma derecha sobre el dorso izquierdo con los dedos entrelazados, y al revés", s: 6 },
+        { n: 4, t: "Palma con palma, con los dedos entrelazados", s: 5 },
+        { n: 5, t: "Dorso de los dedos contra la palma opuesta, con los dedos unidos (“en gancho”)", s: 5 },
+        { n: 6, t: "Rotación del pulgar izquierdo atrapado en la palma derecha, y al revés", s: 6 },
+        { n: 7, t: "Puntas de los dedos de una mano contra la palma de la otra, en rotación hacia atrás y adelante, y al revés", s: 6 },
+        { n: 8, t: "Enjuaga con agua", s: 7 },
+        { n: 9, t: "Seca con una toalla desechable", s: 6 },
+        { n: 10, t: "Usa la toalla para cerrar la llave", s: 2 },
+        { n: 11, t: "Tus manos son seguras", s: 0 },
+      ],
+    },
+    alcohol: {
+      titulo: "Solución alcohólica (gel)",
+      total: "20–30 s",
+      cuando: "Si las manos no están visiblemente sucias: es el método de elección en la atención del paciente y el más rápido en el ECOE.",
+      pasos: [
+        { n: 1, t: "Deposita en la palma una dosis suficiente para cubrir todas las superficies", s: 2 },
+        { n: 2, t: "Frota las palmas entre sí", s: 3 },
+        { n: 3, t: "Palma derecha sobre el dorso izquierdo con los dedos entrelazados, y al revés", s: 4 },
+        { n: 4, t: "Palma con palma, con los dedos entrelazados", s: 3 },
+        { n: 5, t: "Dorso de los dedos contra la palma opuesta, con los dedos unidos", s: 3 },
+        { n: 6, t: "Rotación del pulgar izquierdo atrapado en la palma derecha, y al revés", s: 4 },
+        { n: 7, t: "Puntas de los dedos contra la palma opuesta, en rotación, y al revés", s: 4 },
+        { n: 8, t: "Una vez secas, tus manos son seguras (no te seques con toalla)", s: 2 },
+      ],
+    },
+    notas: [
+      "Retira anillos, reloj y pulseras; uñas cortas y sin esmalte.",
+      "Si un movimiento dice “y al revés”, divide el tiempo entre las dos manos.",
+      "No sustituyas la higiene con guantes: lávate antes de ponértelos y al quitártelos.",
+      "En la estación, hazla <b>a la vista del evaluador</b> y dilo en voz alta.",
+    ],
+    fuente: "OMS, <i>Directrices sobre higiene de manos en la atención sanitaria</i> (2009): técnica y duración total. El tiempo por movimiento es un reparto orientativo para practicar.",
+  },
 
   logistica: {
     queEs: "Evaluación formativa e integradora de las habilidades clínicas de la etapa básica. Se convierte en el <b>examen ordinario de integración clínico básica</b>: si se aprueba, se integra a la calificación semestral según lo pondere tu docente; si es reprobatorio, se recursa la materia. Acredita el requisito para la carga completa de 6.º semestre.",

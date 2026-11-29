@@ -372,3 +372,21 @@ table.t tr:last-child td { border-bottom: none; }
 .tl-say .ico { color: var(--accent); margin-top: 2px; }
 .timer { display: inline-flex; align-items: center; gap: 5px; }
 .item-chip { color: #fff; }
+
+/* ===== Higiene de manos ===== */
+.lav-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lav-head h3 { margin: 0; }
+.lav-pasos { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; }
+.lav-pasos li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent; transition: background .2s; }
+.lav-pasos li:nth-child(odd) { background: var(--surface-2); }
+.lav-n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .8rem; background: var(--accent-soft); color: var(--accent); }
+.lav-t { font-size: .92rem; }
+.lav-s { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lav-s small { display: block; font-weight: 600; color: var(--muted); font-size: .72rem; }
+.lav-pasos li.now { background: var(--accent-soft); border-color: var(--accent); }
+.lav-pasos li.now .lav-n { background: var(--accent); color: var(--on-accent); }
+.lav-pasos li.done { opacity: .55; }
+.lav-pasos li.done .lav-n { background: var(--ok-soft); color: var(--ok); }
+.lav-bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.lav-bar > div { height: 100%; width: 0; background: var(--accent); transition: width .9s linear; }
+.lav-reloj { font-variant-numeric: tabular-nums; align-self: center; }

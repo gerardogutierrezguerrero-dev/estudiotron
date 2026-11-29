@@ -141,6 +141,56 @@
   /* ---------- ECOE de Media Trayectoria ---------- */
   const itemChip = id => `<span class="item-chip d-${id[0]}" title="${(ECOE.mt.dominios.find(d => d.id === id[0])?.items.find(i => i.id === id) || {}).t || ""}">${id}</span>`;
 
+  /* Técnica de higiene de manos con práctica cronometrada. */
+  function lavadoHTML(L) {
+    const metodo = (k, m) => {
+      let acum = 0;
+      return `<div class="box lavado" data-metodo="${k}">
+        <div class="lav-head"><h3>${m.titulo}</h3><span class="chip accent">${m.total}</span></div>
+        <p class="muted small">${m.cuando}</p>
+        <ol class="lav-pasos">${m.pasos.map((p, i) => {
+          acum += p.s;
+          return `<li data-i="${i}"><span class="lav-n">${p.n}</span><span class="lav-t">${p.t}</span>
+            <span class="lav-s">${p.s ? `${p.s} s` : "—"}<small>${p.s ? `${acum} s` : ""}</small></span></li>`;
+        }).join("")}</ol>
+        <div class="lav-bar"><div></div></div>
+        <div class="btn-row"><button class="btn" data-lavar="${k}">${Icon.svg("timer")} Practicar con cronómetro</button>
+          <span class="lav-reloj muted small"></span></div>
+      </div>`;
+    };
+    return `<section class="section" id="lavado"><h2 class="h-ico">${Icon.svg("check")} Técnica de higiene de manos (OMS)</h2>
+      <p>Es el ítem <b>A1</b> de la rúbrica y lo primero que haces al entrar a la estación. La columna derecha muestra el tiempo de cada movimiento
+      y, debajo, el tiempo acumulado.</p>
+      <div class="cols2">${metodo("alcohol", L.alcohol)}${metodo("agua", L.agua)}</div>
+      <div class="callout">${C.list(L.notas)}</div>
+      <p class="foot-src">${L.fuente}</p></section>`;
+  }
+
+  // Recorre los pasos con cuenta regresiva, resaltando el movimiento actual.
+  function wireLavado() {
+    document.querySelectorAll("[data-lavar]").forEach(btn => btn.onclick = () => {
+      const box = btn.closest(".lavado"), m = ECOE.mt.lavado[btn.dataset.lavar];
+      const lis = box.querySelectorAll(".lav-pasos li"), bar = box.querySelector(".lav-bar > div"), reloj = box.querySelector(".lav-reloj");
+      const total = m.pasos.reduce((a, p) => a + p.s, 0);
+      if (box._t) { clearInterval(box._t); box._t = null; }
+      let i = 0, resta = m.pasos[0].s, pasado = 0;
+      const pinta = () => {
+        lis.forEach((li, k) => { li.classList.toggle("now", k === i); li.classList.toggle("done", k < i); });
+        bar.style.width = `${(pasado / total) * 100}%`;
+        reloj.textContent = i < m.pasos.length ? `Paso ${m.pasos[i].n}: ${resta} s · total ${pasado}/${total} s` : `Terminado: ${total} s`;
+      };
+      btn.textContent = "Reiniciar";
+      pinta();
+      box._t = setInterval(() => {
+        if (!document.body.contains(box)) return clearInterval(box._t);
+        resta--; pasado++;
+        while (i < m.pasos.length && resta <= 0) { i++; resta = i < m.pasos.length ? m.pasos[i].s : 0; }
+        if (i >= m.pasos.length) { clearInterval(box._t); box._t = null; lis.forEach(li => { li.classList.remove("now"); li.classList.add("done"); }); }
+        pinta();
+      }, 1000);
+    });
+  }
+
   function mediaTrayectoria() {
     const mt = ECOE.mt, L = mt.logistica;
     const casos = ECOE.list("casos").filter(c => c.estacion);
@@ -156,6 +206,8 @@
         <div class="box"><h3>Lo que esperan de ti</h3>${C.list(L.esperan)}
           <h3>Solo puedes llevar</h3>${C.list(L.materiales)}<p class="muted small">Si el escenario requiere equipo especial, lo proporciona la Facultad.</p></div>
       </div>
+
+      ${lavadoHTML(mt.lavado)}
 
       <section class="section" id="secuencia"><h2 class="h-ico">${Icon.svg("timer")} La rúbrica, en el orden en que se hace</h2>
         <p>La rúbrica oficial agrupa los 20 ítems por dominio, no por el orden en que ocurren. Aquí están en <b>secuencia de estación</b>,
@@ -215,6 +267,7 @@
       ${["sindromes", "progreso", "mt"].includes(tab) ? lista : `<div class="grid">${lista}</div>`}</div>`;
     const rb = document.getElementById("resetProg");
     if (rb) rb.onclick = resetProgreso;
+    if (tab === "mt") wireLavado();
     const q = document.getElementById("q");
     q.oninput = () => buscar(q.value);
   }
