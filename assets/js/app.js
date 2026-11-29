@@ -234,7 +234,7 @@
       </section>
 
       <section class="section" id="practica"><h2 class="h-ico">${Icon.svg("patient")} Practica una estación</h2>
-        <p>Casos con cronómetro de 10 minutos que se califican con los 20 ítems de la rúbrica. Antes, repasa
+        <p>Casos que se califican con los 20 ítems de la rúbrica. El tiempo corre en segundo plano y al final ves cuánto tardaste (la estación real dura 10 minutos). Antes, repasa
         <a href="#/ecoe/sistema/exploracion-general">Exploración general</a>: protocolo, signos vitales, habitus exterior y estado mental.</p>
         <div class="grid">${casos.map(cardCaso).join("")}</div>
       </section>

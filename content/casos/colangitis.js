@@ -1,0 +1,166 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. */
+ECOE.register("casos", {
+  id: "colangitis",
+  sistema: "abdomen",
+  orden: 23,
+  titulo: "Fiebre, ojos amarillos y dolor bajo las costillas",
+  resumen: "Estación ECOE-MT: mujer de 52 años con dolor en el cuadrante superior derecho, fiebre con escalofríos, ictericia y orina oscura.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  paciente: {
+    nombre: "G.E.S., 52 años",
+    ficha: [["Sexo", "Femenino"], ["Ocupación", "Cocinera"], ["Escolaridad", "Primaria"], ["Vive en", "Con su esposo"]],
+    motivo: "“Me duele aquí abajo de las costillas, tengo calentura y me dijeron que estoy amarilla.”",
+    escenario: "Urgencias. La acompaña su esposo.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Dónde le duele, desde cuándo y cómo es?", a: "<b>Cuadrante superior derecho</b> desde hace <b>2 días</b>, constante, 8/10, <b>irradiado a la espalda y al hombro derecho</b>; empezó después de una comida con grasa.", clave: true },
+    { cat: "sem", q: "¿Le había dado antes?", a: "Varios episodios de dolor similar en el último año que cedían solos en unas horas.", clave: true },
+    { cat: "alarma", q: "¿Fiebre, escalofríos, cambio en orina o heces?", a: "<b>Fiebre con escalofríos</b>, <b>orina color té</b> desde ayer y <b>heces claras</b>.", clave: true },
+    { cat: "alarma", q: "¿Confusión, desmayo, vómito con sangre?", a: "Su esposo la nota “un poco lenta” hoy. Sin vómito con sangre.", clave: true },
+    { cat: "riesgo", q: "Peso, embarazos y alimentación", a: "<b>Obesidad</b> (IMC 33), <b>4 embarazos</b>, dieta rica en grasa.", clave: true },
+    { cat: "riesgo", q: "¿Alcohol, hepatitis, transfusiones, medicamentos?", a: "No bebe. Sin hepatitis ni transfusiones. Sin medicamentos." },
+    { q: "¿Comezón en la piel?", a: "Algo de comezón desde ayer." },
+  ],
+  signos: [
+    { l: "TA", v: "96/60", estado: "bajo" },
+    { l: "FC", v: "116 lpm", estado: "alto" },
+    { l: "FR", v: "22 rpm", estado: "alto" },
+    { l: "Temp", v: "39.2 °C", estado: "alto" },
+    { l: "SpO₂", v: "95 %" },
+  ],
+  signosNota: "Fiebre, taquicardia, taquipnea y TA en límite bajo: <b>sepsis</b> probable; con alteración mental leve, vigila choque (pentada de Reynolds).",
+  inspeccionGeneral: "Ictérica, febril, con escalofríos; responde pero lenta. Lesiones de rascado en antebrazos.",
+  exploracion: {
+    regiones: [
+      {
+        id: "piel",
+        nombre: "Piel y mucosas",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Escleras y frenillo sublingual con luz natural", fase: "I", rel: true, r: "<b>Ictericia</b> franca en escleras y frenillo." },
+          { n: "Estigmas de hepatopatía crónica", fase: "I", rel: true, r: "<b>Sin</b> arañas vasculares, eritema palmar ni red venosa colateral." },
+        ],
+      },
+      {
+        id: "abdomen",
+        nombre: "Abdomen",
+        orden: ["I", "A", "Pe", "P"],
+        maniobras: [
+          { n: "Inspección del abdomen", fase: "I", rel: true, r: "Globoso por panículo adiposo, sin cicatrices ni distensión." },
+          { n: "Auscultación", fase: "A", rel: false, r: "Ruidos intestinales presentes, levemente disminuidos." },
+          { n: "Percusión y altura hepática", fase: "Pe", rel: true, r: "Altura hepática 12 cm; puñopercusión en hipocondrio derecho dolorosa." },
+          { n: "Palpación superficial y profunda", fase: "P", rel: true, r: "Dolor en <b>hipocondrio derecho</b> con defensa voluntaria; sin rigidez ni rebote generalizado." },
+          { n: "Signo de Murphy", fase: "P", rel: true, r: "<b>Positivo</b>: detiene la inspiración al palpar el punto cístico." },
+          { n: "Palpación de vesícula (Courvoisier)", fase: "P", rel: true, r: "Vesícula <b>no palpable</b> (va en contra de un tumor)." },
+        ],
+      },
+      {
+        id: "neuro",
+        nombre: "Estado mental",
+        orden: ["M"],
+        maniobras: [
+          { n: "Orientación y atención", fase: "M", rel: true, r: "Orientada en persona y lugar, <b>confusa en tiempo</b>; se distrae." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome ictérico de tipo obstructivo (posthepático)", ok: true, exp: "Ictericia + coluria + acolia + prurito." },
+    { t: "Síndrome doloroso abdominal en hipocondrio derecho", ok: true, exp: "Dolor biliar con Murphy positivo." },
+    { t: "Síndrome de respuesta inflamatoria sistémica / sepsis", ok: true, exp: "Fiebre, taquicardia, taquipnea, TA baja y confusión." },
+    { t: "Síndrome de hipertensión portal", ok: false, exp: "Sin ascitis, esplenomegalia ni colaterales." },
+    { t: "Síndrome de abdomen agudo por peritonitis generalizada", ok: false, exp: "No hay rigidez ni rebote generalizado." },
+  ],
+  diagnostico: [
+    { t: "Colangitis aguda por coledocolitiasis", ok: true, exp: "Tríada de Charcot (fiebre, ictericia, dolor en CSD) con litiasis previa." },
+    { t: "Colecistitis aguda no complicada", ok: false, exp: "No explica la ictericia obstructiva ni la coluria." },
+    { t: "Hepatitis viral aguda", ok: false, exp: "No hay contacto ni factores, el dolor es biliar y hay acolia." },
+    { t: "Cáncer de cabeza de páncreas", ok: false, exp: "La ictericia sería indolora, con vesícula palpable y pérdida de peso." },
+  ],
+  estudios: [
+    { t: "BH, PCR y hemocultivos", ok: true, resultado: "Leucocitos <b>18 900</b> con 15 % bandas. PCR 240 mg/L. Hemocultivos: <i>E. coli</i>." },
+    { t: "Bilirrubinas y pruebas de función hepática", ok: true, resultado: "Bilirrubina total <b>5.8</b> (directa 4.9). <b>FA 420</b>, <b>GGT 610</b>, ALT 160, AST 140. Lipasa normal." },
+    { t: "USG de hígado y vía biliar", ok: true, resultado: "<b>Colelitiasis</b> múltiple; <b>colédoco de 11 mm</b> con imagen ecogénica distal con sombra acústica." },
+    { t: "Creatinina, lactato y tiempos de coagulación", ok: true, resultado: "Creatinina 1.4, lactato 3.1 mmol/L, INR 1.3." },
+    { t: "TC de abdomen como primer estudio", ok: false, exp: "El USG es el inicial para la vía biliar; la TC se reserva para dudas." },
+    { t: "Endoscopia alta", ok: false, exp: "No hay sangrado digestivo." },
+  ],
+  cierre: {
+    resumen: "<p>Mujer con factores de riesgo de litiasis y cólicos biliares previos, ahora con <b>fiebre, ictericia y dolor en el CSD</b> (tríada de Charcot), coluria, acolia y confusión leve con TA baja. El laboratorio muestra <b>patrón colestásico</b> y el USG un <b>colédoco dilatado con lito</b>: <b>colangitis aguda moderada-grave</b> (criterios de Tokio 2018).</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Fiebre + ictericia + dolor en CSD", "Tríada de Charcot"],
+        ["+ hipotensión y confusión", "Pentada de Reynolds: gravedad"],
+        ["Coluria + acolia + prurito", "Ictericia obstructiva"],
+        ["Murphy +, vesícula no palpable", "Origen litiásico, no tumoral"],
+      ],
+    },
+    perlas: [
+      "Murphy + con vesícula no palpable = litiasis; vesícula palpable indolora = <b>Courvoisier</b> (tumor).",
+      "Coluria y acolia localizan la ictericia <b>después del hígado</b>.",
+      "La colangitis no se resuelve sin <b>drenar la vía biliar</b>.",
+    ],
+    tratamiento: "<ul><li>Líquidos IV, hemocultivos y antibiótico de amplio espectro.</li><li><b>CPRE</b> urgente para extraer el lito y drenar la vía biliar.</li><li>Colecistectomía en el mismo internamiento cuando se estabilice.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente femenina de 52 años con dolor abdominal y coloración amarilla de la piel. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle que revisaré sus ojos y su abdomen, pedir permiso y cubrir con una sábana lo que no exploro"),
+    signosInterp: [
+      { t: "Fiebre, taquicardia, taquipnea y TA en límite bajo: sepsis probable con riesgo de choque", ok: true },
+      { t: "Signos normales salvo fiebre", ok: false, exp: "FC 116, FR 22 y TA 96/60 son anormales." },
+      { t: "Choque hipovolémico por sangrado", ok: false, exp: "No hay sangrado y hay fiebre." },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué estructura está obstruida e infectada?", ops: [
+        { t: "El colédoco: un lito impide el paso de bilis al duodeno y la bilis estancada se infecta y asciende", ok: true },
+        { t: "El conducto pancreático", ok: false, exp: "La lipasa es normal." },
+        { t: "Los hepatocitos", ok: false, exp: "Sería hepatitis, con transaminasas más altas que la FA." },
+      ] },
+      { item: "B2", q: "¿Cómo correlacionas el dolor con la exploración?", ops: [
+        { t: "Dolor biliar en CSD con Murphy +; la obstrucción explica la ictericia, coluria y acolia, y la infección la fiebre", ok: true },
+        { t: "Dolor por gastritis; la ictericia es otro problema", ok: false },
+        { t: "Dolor renal; la ictericia es por deshidratación", ok: false },
+      ] },
+      { item: "B3", q: "¿Qué factores de riesgo de litiasis biliar tiene?", ops: [
+        { t: "Mujer, edad media, obesidad, multiparidad y dieta rica en grasa", ok: true },
+        { t: "Ser cocinera", ok: false },
+        { t: "No tiene", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Reconocer la sepsis biliar: líquidos, antibiótico y drenaje urgente de la vía biliar (CPRE); descartar pancreatitis y tumor", ok: true },
+        { t: "Analgésico y cita con cirugía en un mes", ok: false },
+        { t: "Pedir serología de hepatitis y esperar", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Colecistitis aguda", ok: true, exp: "Puede coexistir; no explica sola la ictericia obstructiva." },
+      { t: "Pancreatitis biliar", ok: true, exp: "Se descarta con lipasa normal." },
+      { t: "Hepatitis aguda", ok: true, exp: "Patrón colestásico y vía dilatada van en contra." },
+      { t: "Neoplasia periampular", ok: true, exp: "Ictericia indolora con Courvoisier; aquí hay lito y dolor." },
+      { t: "Apendicitis", ok: false, exp: "Dolor en CID, sin ictericia." },
+      { t: "Cólico renal", ok: false, exp: "Sin ictericia; el dolor es lumbar." },
+    ],
+    interpretacion: [
+      { t: "Leucocitosis con bandas, bilirrubina directa y FA/GGT elevadas con colédoco dilatado y lito: colangitis por coledocolitiasis; creatinina y lactato altos indican disfunción orgánica", ok: true },
+      { t: "Patrón hepatocelular por hepatitis", ok: false, exp: "Predominan FA y GGT; la vía está dilatada." },
+      { t: "Hemólisis", ok: false, exp: "Predomina la bilirrubina directa." },
+      { t: "Estudios normales", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle que una piedra de la vesícula tapó el conducto de la bilis y se infectó",
+      tecnicismo: "Presenta colangitis aguda grado II de Tokio por coledocolitiasis",
+      plan: "Explicar que necesita hospitalizarse, antibiótico y un procedimiento endoscópico urgente para sacar la piedra",
+      alarma: "Señalar signos de alarma: más confusión, mareo al pararse, menos orina",
+      extra: ["Explicar que después le quitarán la vesícula para que no se repita"],
+      falsa: "Decirle que es una infección del hígado que se cura con reposo en casa",
+    }),
+    verbaliza: [
+      "“Busco ictericia en escleras y frenillo con luz natural.”",
+      "“Fiebre, ictericia y dolor en hipocondrio derecho: tríada de Charcot.”",
+      "“Murphy positivo y vesícula no palpable: origen litiásico.”",
+      "“Hay hipotensión y confusión: es grave, necesita drenaje urgente.”",
+    ],
+  },
+});

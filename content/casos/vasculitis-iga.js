@@ -1,0 +1,167 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. */
+ECOE.register("casos", {
+  id: "vasculitis-iga",
+  sistema: "piel",
+  orden: 29,
+  titulo: "Manchas moradas en las piernas de un niño",
+  resumen: "Estación ECOE-MT: niño de 7 años con manchas moradas en piernas y glúteos, dolor de rodillas y dolor abdominal tras una infección respiratoria.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  paciente: {
+    nombre: "S.T.R., 7 años",
+    ficha: [["Sexo", "Masculino"], ["Escolaridad", "Segundo de primaria"], ["Informante", "Su padre (confiable)"], ["Vive en", "Con sus padres"]],
+    motivo: "Padre: “Le salieron unas manchas moradas en las piernas y le duelen las rodillas y la panza.”",
+    escenario: "Consulta de urgencias pediátricas.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Cuándo aparecieron las manchas y dónde?", a: "Hace <b>3 días</b>, primero en tobillos y luego en <b>piernas y glúteos</b>; algunas se sienten como “bolitas”.", clave: true },
+    { cat: "sem", q: "¿Cambian al apretarlas? ¿Pican o duelen?", a: "<b>No se borran</b> al apretar; no pican.", clave: true },
+    { cat: "alarma", q: "¿Fiebre alta, decaimiento, sangrado de encías o nariz?", a: "Sin fiebre actual, juega normal; sin sangrado de mucosas.", clave: true },
+    { cat: "alarma", q: "¿Cómo es el dolor abdominal? ¿Vómito o heces con sangre? ¿Orina oscura?", a: "Dolor cólico periumbilical intermitente; heces normales; orina normal.", clave: true },
+    { cat: "riesgo", q: "¿Ha estado enfermo recientemente? ¿Medicamentos?", a: "<b>Infección de garganta hace 2 semanas</b>; tomó amoxicilina. Sin otros medicamentos.", clave: true },
+    { cat: "riesgo", q: "¿Antecedentes de sangrados o de enfermedades en la familia?", a: "Ninguno." },
+    { q: "¿Le duelen las articulaciones?", a: "<b>Rodillas y tobillos</b> hinchados y dolorosos al caminar." },
+  ],
+  signos: [
+    { l: "TA", v: "98/60" },
+    { l: "FC", v: "96 lpm" },
+    { l: "FR", v: "20 rpm" },
+    { l: "Temp", v: "37.0 °C" },
+    { l: "SpO₂", v: "99 %" },
+  ],
+  signosNota: "Signos normales para la edad, afebril y en buen estado: <b>no</b> hay datos de sepsis (aleja la meningococcemia). La TA normal va en contra de afección renal grave.",
+  inspeccionGeneral: "Niño activo, buen estado general, camina con dolor.",
+  exploracion: {
+    regiones: [
+      {
+        id: "piel",
+        nombre: "Piel",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Inspección y distribución de las lesiones", fase: "I", rel: true, r: "Petequias y púrpura en <b>zonas declives</b>: glúteos y extremidades inferiores, simétricas; respeta tronco y cara." },
+          { n: "Vitropresión (diascopia)", fase: "P", rel: true, r: "<b>No desaparecen</b> con la presión." },
+          { n: "Palpación de las lesiones", fase: "P", rel: true, r: "<b>Púrpura palpable</b> (elevada)." },
+          { n: "Mucosas", fase: "I", rel: true, r: "Sin petequias en paladar ni sangrado gingival." },
+        ],
+      },
+      {
+        id: "msk",
+        nombre: "Articulaciones",
+        orden: ["I", "P", "Ar"],
+        maniobras: [
+          { n: "Inspección de rodillas y tobillos", fase: "I", rel: true, r: "Aumento de volumen periarticular en tobillos." },
+          { n: "Palpación", fase: "P", rel: true, r: "Dolor y calor leve en rodillas y tobillos, sin derrame a tensión." },
+          { n: "Arcos de movilidad", fase: "Ar", rel: false, r: "Completos, dolorosos al final del arco." },
+        ],
+      },
+      {
+        id: "abdomen",
+        nombre: "Abdomen y otros",
+        orden: ["I", "A", "Pe", "P"],
+        maniobras: [
+          { n: "Auscultación abdominal", fase: "A", rel: false, r: "Ruidos normales." },
+          { n: "Palpación abdominal", fase: "P", rel: true, r: "Dolor periumbilical leve, sin masas (descarta invaginación palpable), sin rebote." },
+          { n: "Bazo e hígado", fase: "P", rel: true, r: "No palpables (va en contra de leucemia)." },
+          { n: "Ganglios", fase: "P", rel: true, r: "Sin adenopatías." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome purpúrico (púrpura palpable)", ok: true, exp: "Lesiones que no palidecen y se palpan: inflamación del vaso." },
+    { t: "Síndrome articular (oligoartritis)", ok: true, exp: "Rodillas y tobillos inflamados." },
+    { t: "Síndrome doloroso abdominal", ok: true, exp: "Cólico periumbilical por vasculitis intestinal." },
+    { t: "Síndrome anémico / pancitopénico", ok: false, exp: "Sin palidez, sin visceromegalias ni adenopatías." },
+    { t: "Síndrome febril séptico", ok: false, exp: "Afebril y en buen estado." },
+  ],
+  diagnostico: [
+    { t: "Vasculitis por IgA (púrpura de Henoch-Schönlein)", ok: true, exp: "Púrpura palpable declive + artritis + dolor abdominal tras infección." },
+    { t: "Púrpura trombocitopénica inmune", ok: false, exp: "Da púrpura plana, sangrado de mucosas y plaquetas bajas." },
+    { t: "Meningococcemia", ok: false, exp: "Niño afebril y en buen estado." },
+    { t: "Leucemia aguda", ok: false, exp: "Sin palidez, adenopatías ni visceromegalias." },
+  ],
+  estudios: [
+    { t: "BH con plaquetas y frotis", ok: true, resultado: "Hb 12.8, leucocitos 10 200, <b>plaquetas 310 000</b> (normales)." },
+    { t: "TP y TTPa", ok: true, resultado: "Normales." },
+    { t: "EGO y creatinina", ok: true, resultado: "<b>Microhematuria</b> 5–10 eritrocitos/campo, sin proteinuria; creatinina normal." },
+    { t: "Presión arterial seriada", ok: true, resultado: "Normal." },
+    { t: "Aspirado de médula ósea", ok: false, exp: "Plaquetas y frotis normales; no hay datos de leucemia." },
+    { t: "Hemocultivos y punción lumbar", ok: false, exp: "Afebril y en buen estado: no hay sospecha de sepsis." },
+  ],
+  cierre: {
+    resumen: "<p>Niño en buen estado general con <b>púrpura palpable</b> en zonas declives, <b>artritis</b> de rodillas y tobillos y <b>dolor abdominal</b> 2 semanas después de una infección. Plaquetas y coagulación normales: no es un problema de plaquetas, sino del <b>vaso</b>. <b>Vasculitis por IgA</b> con microhematuria (afección renal leve).</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["No palidece a la vitropresión", "Sangre fuera del vaso (púrpura)"],
+        ["Palpable", "Inflamación de la pared del vaso (vasculitis)"],
+        ["Distribución en glúteos y piernas", "Zonas declives: típico de vasculitis IgA"],
+        ["Plaquetas normales", "No es trombocitopenia"],
+      ],
+    },
+    perlas: [
+      "Púrpura <b>plana</b> = plaquetas o coagulación; <b>palpable</b> = vasculitis.",
+      "En la vasculitis IgA vigila el <b>riñón</b> (EGO y TA) durante 6 meses.",
+      "Petequias <b>con fiebre y mal estado</b> son otra historia: meningococo.",
+    ],
+    tratamiento: "<ul><li>Sintomático: reposo relativo, analgésico (paracetamol; AINE si la función renal es normal).</li><li>Vigilancia de EGO y TA semanal al inicio y por 6 meses.</li><li>Corticoide si el dolor abdominal es intenso.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente masculino de 7 años que acude con su padre por lesiones en la piel. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique al padre su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Presentarme con el niño y con su padre, explicar con palabras sencillas lo que haré y pedir permiso para revisar su piel"),
+    signosInterp: [
+      { t: "Signos vitales normales para un niño de 7 años, afebril y estable: sin datos de sepsis", ok: true },
+      { t: "Choque séptico", ok: false },
+      { t: "Hipertensión", ok: false, exp: "98/60 es normal a esta edad." },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué estructura está inflamada?", ops: [
+        { t: "Los vasos pequeños (vénulas y capilares) de piel, intestino, articulaciones y riñón, por depósito de IgA", ok: true },
+        { t: "La médula ósea", ok: false, exp: "Plaquetas y BH normales." },
+        { t: "Las meninges", ok: false },
+      ] },
+      { item: "B2", q: "¿Cómo correlacionas las manchas con la exploración?", ops: [
+        { t: "No palidecen (sangre fuera del vaso) y se palpan (pared inflamada); su distribución en zonas declives es típica de vasculitis por IgA", ok: true },
+        { t: "Son moretones por golpes al jugar", ok: false },
+        { t: "Es una urticaria", ok: false, exp: "La urticaria sí palidece." },
+      ] },
+      { item: "B3", q: "¿Qué antecedente se relaciona?", ops: [
+        { t: "Una infección respiratoria reciente que estimula la producción de IgA y su depósito en los vasos", ok: true },
+        { t: "La amoxicilina como causa obligada", ok: false, exp: "Los fármacos pueden causar vasculitis, pero la infección previa es el desencadenante típico." },
+        { t: "Ninguno", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Descartar causas graves de púrpura (sepsis, trombocitopenia, leucemia) con BH y coagulación, y vigilar riñón e intestino (invaginación)", ok: true },
+        { t: "Aspirado de médula de inmediato", ok: false },
+        { t: "Antibiótico IV empírico", ok: false, exp: "No hay fiebre ni mal estado." },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Púrpura trombocitopénica inmune", ok: true, exp: "Plaquetas normales la descartan." },
+      { t: "Meningococcemia", ok: true, exp: "Afebril y en buen estado." },
+      { t: "Leucemia aguda", ok: true, exp: "BH normal, sin visceromegalias ni adenopatías." },
+      { t: "Maltrato infantil", ok: true, exp: "Considerar ante equimosis en sitios atípicos; la distribución y la clínica orientan a vasculitis." },
+      { t: "Dermatitis atópica", ok: false, exp: "No produce púrpura." },
+      { t: "Escabiosis", ok: false },
+    ],
+    interpretacion: [
+      { t: "Plaquetas y coagulación normales con microhematuria: púrpura por vasculitis IgA con afección renal leve", ok: true },
+      { t: "Trombocitopenia", ok: false, exp: "Plaquetas 310 000." },
+      { t: "Coagulopatía", ok: false, exp: "TP y TTPa normales." },
+      { t: "Estudios normales: no hay que vigilar el riñón", ok: false, exp: "Hay microhematuria." },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle al padre que los vasos pequeños de la piel, las articulaciones y el intestino se inflamaron después de la infección",
+      tecnicismo: "Cursa con vasculitis leucocitoclástica por depósito de IgA con nefropatía leve",
+      plan: "Explicar que suele mejorar sola en semanas, el manejo del dolor y que necesitará revisiones de orina y presión por varios meses",
+      alarma: "Señalar signos de alarma: dolor abdominal intenso, vómito, sangre en heces u orina, hinchazón o poca orina",
+      extra: ["Recomendar seguimiento con pediatría y valoración por nefrología si la orina empeora"],
+      falsa: "Decirle que son moretones por jugar y que no regrese",
+    }),
+    verbaliza: [
+      "“Hago vitropresión: no desaparecen, es púrpura.”",
+      "“Se palpan: es una vasculitis, no un problema de plaquetas.”",
+      "“Están en zonas declives con artritis y dolor abdominal.”",
+    ],
+  },
+});

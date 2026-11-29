@@ -1,0 +1,165 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. Criterios CDC 2021. */
+ECOE.register("casos", {
+  id: "epi",
+  sistema: "genitales-femeninos",
+  orden: 34,
+  titulo: "Dolor pélvico, fiebre y flujo",
+  resumen: "Estación ECOE-MT: mujer de 20 años con dolor abdominal bajo bilateral de 3 días, fiebre y flujo vaginal amarillento.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  paciente: {
+    nombre: "Y.G.P., 20 años",
+    ficha: [["Sexo", "Femenino"], ["Ocupación", "Estudiante"], ["Escolaridad", "Universidad"], ["Estado civil", "Soltera"]],
+    motivo: "“Me duele la parte baja de la panza, tengo calentura y me está saliendo un flujo amarillo.”",
+    escenario: "Consulta de urgencias. Viene sola.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Dónde le duele, desde cuándo y cómo es?", a: "<b>Abdomen bajo, de ambos lados</b>, desde hace <b>3 días</b>, constante, 7/10; empeora con las relaciones sexuales y al caminar.", clave: true },
+    { cat: "sem", q: "¿Cómo es el flujo? ¿Sangrado?", a: "<b>Amarillo, abundante</b>, sin olor a pescado; <b>sangrado después de las relaciones</b>.", clave: true },
+    { cat: "alarma", q: "¿Fiebre, vómito, dolor en el lado derecho bajo las costillas?", a: "<b>Fiebre de 38.6 °C</b>; náusea sin vómito; molestia leve en el hipocondrio derecho.", clave: true },
+    { cat: "alarma", q: "¿Fecha de la última menstruación? ¿Puede estar embarazada?", a: "Hace 10 días, normal. No usa método anticonceptivo de forma constante.", clave: true },
+    { cat: "riesgo", q: "Vida sexual: parejas, uso de condón, ITS previas", a: "<b>Dos parejas en los últimos 3 meses</b>, <b>no usa condón</b>; nunca se ha hecho pruebas de ITS.", clave: true },
+    { cat: "riesgo", q: "¿DIU, procedimientos ginecológicos recientes?", a: "No." },
+    { q: "¿Dolor al orinar?", a: "Ardor leve." },
+  ],
+  signos: [
+    { l: "TA", v: "114/70" },
+    { l: "FC", v: "102 lpm", estado: "alto" },
+    { l: "FR", v: "18 rpm" },
+    { l: "Temp", v: "38.5 °C", estado: "alto" },
+    { l: "SpO₂", v: "99 %" },
+  ],
+  signosNota: "Fiebre con taquicardia y TA normal: infección con respuesta sistémica, hemodinámicamente estable.",
+  inspeccionGeneral: "Álgica, camina con cuidado; buen estado de hidratación.",
+  exploracion: {
+    regiones: [
+      {
+        id: "abdomen",
+        nombre: "Abdomen",
+        orden: ["I", "A", "Pe", "P"],
+        maniobras: [
+          { n: "Auscultación", fase: "A", rel: false, r: "Ruidos presentes." },
+          { n: "Palpación del hipogastrio y fosas iliacas", fase: "P", rel: true, r: "Dolor bilateral en hipogastrio con defensa leve; sin rebote generalizado." },
+          { n: "Palpación del hipocondrio derecho", fase: "P", rel: true, r: "Dolor leve (posible perihepatitis)." },
+          { n: "Signos apendiculares (McBurney, Rovsing, psoas)", fase: "P", rel: true, r: "Negativos." },
+        ],
+      },
+      {
+        id: "especulo",
+        nombre: "Especuloscopia",
+        orden: ["I"],
+        maniobras: [
+          { n: "Inspección de vulva y vagina", fase: "I", rel: true, r: "Sin lesiones; secreción amarillenta." },
+          { n: "Cérvix y orificio", fase: "I", rel: true, r: "<b>Secreción mucopurulenta</b> por el orificio; <b>cérvix friable</b> que sangra al contacto." },
+        ],
+      },
+      {
+        id: "bimanual",
+        nombre: "Tacto bimanual",
+        orden: ["P"],
+        maniobras: [
+          { n: "Movilización del cérvix", fase: "P", rel: true, r: "<b>Dolor intenso a la movilización cervical</b>." },
+          { n: "Útero", fase: "P", rel: true, r: "Tamaño normal, <b>doloroso</b>." },
+          { n: "Anexos", fase: "P", rel: true, r: "<b>Dolor anexial bilateral</b>; sin masas palpables." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome de dolor pélvico inflamatorio", ok: true, exp: "Dolor a la movilización cervical, uterino y anexial." },
+    { t: "Síndrome de cervicitis mucopurulenta", ok: true, exp: "Secreción mucopurulenta y cérvix friable." },
+    { t: "Síndrome febril", ok: true, exp: "38.5 °C con taquicardia." },
+    { t: "Síndrome de abdomen agudo quirúrgico", ok: false, exp: "Sin rebote generalizado y signos apendiculares negativos." },
+    { t: "Síndrome de vaginosis bacteriana", ok: false, exp: "No hay olor a pescado y el problema es cervical y pélvico." },
+  ],
+  diagnostico: [
+    { t: "Enfermedad pélvica inflamatoria por probable <i>C. trachomatis</i> / <i>N. gonorrhoeae</i>", ok: true, exp: "Mujer joven sexualmente activa con criterios mínimos y cervicitis." },
+    { t: "Embarazo ectópico", ok: false, exp: "Debe descartarse con β-hCG; la fiebre y la cervicitis orientan a EPI." },
+    { t: "Apendicitis", ok: false, exp: "Dolor bilateral, signos apendiculares negativos y cervicitis." },
+    { t: "Pielonefritis", ok: false, exp: "Sin dolor lumbar ni Giordano." },
+  ],
+  estudios: [
+    { t: "Prueba de embarazo (β-hCG)", ok: true, resultado: "<b>Negativa</b>." },
+    { t: "NAAT de clamidia y gonococo (exudado cervical u orina)", ok: true, resultado: "<b><i>N. gonorrhoeae</i> positiva</b>; <i>C. trachomatis</i> positiva." },
+    { t: "BH y PCR", ok: true, resultado: "Leucocitos 14 800, PCR 82 mg/L." },
+    { t: "USG transvaginal", ok: true, resultado: "Trompas levemente engrosadas con escaso líquido; <b>sin absceso tubo-ovárico</b>." },
+    { t: "Serologías de VIH y sífilis", ok: true, resultado: "Negativas." },
+    { t: "TC de abdomen de inicio", ok: false, exp: "El USG transvaginal es el estudio de primera línea." },
+  ],
+  cierre: {
+    resumen: "<p>Mujer de 20 años, sexualmente activa sin condón, con dolor pélvico bilateral, fiebre y cervicitis mucopurulenta. Tiene <b>dolor a la movilización cervical, uterino y anexial</b> (criterios mínimos de EPI). β-hCG negativa; NAAT positiva para gonococo y clamidia; sin absceso: <b>EPI no complicada</b>.</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Dolor a la movilización cervical", "Inflamación del tracto genital superior"],
+        ["Secreción mucopurulenta, cérvix friable", "Cervicitis por clamidia/gonococo"],
+        ["Dolor en hipocondrio derecho", "Posible perihepatitis (Fitz-Hugh-Curtis)"],
+        ["β-hCG negativa", "Descarta embarazo ectópico"],
+      ],
+    },
+    perlas: [
+      "En EPI basta <b>un criterio mínimo</b> (movilización cervical, útero o anexos dolorosos) para tratar.",
+      "<b>Siempre β-hCG</b> en mujer en edad fértil con dolor pélvico.",
+      "Trata también a la(s) pareja(s) y ofrece pruebas de VIH y sífilis.",
+    ],
+    tratamiento: "<ul><li>Ceftriaxona IM + doxiciclina + metronidazol (CDC 2021); revalorar en 72 h.</li><li>Abstinencia hasta terminar el tratamiento; tratar a las parejas; condón.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente femenina de 20 años con dolor abdominal bajo y fiebre. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle que haré preguntas personales sobre su vida sexual de forma confidencial, pedir consentimiento para la exploración ginecológica y ofrecer chaperón"),
+    signosInterp: [
+      { t: "Fiebre con taquicardia y TA normal: infección con respuesta sistémica, estable", ok: true },
+      { t: "Choque hemorrágico por ectópico roto", ok: false, exp: "TA normal con fiebre." },
+      { t: "Signos normales", ok: false },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué estructuras están inflamadas?", ops: [
+        { t: "Cérvix, endometrio y trompas (salpingitis) por infección ascendente desde el cérvix", ok: true },
+        { t: "El apéndice", ok: false },
+        { t: "La vejiga", ok: false },
+      ] },
+      { item: "B2", q: "¿Por qué duele al mover el cérvix?", ops: [
+        { t: "Al mover el cérvix se movilizan útero y trompas inflamados unidos al peritoneo pélvico", ok: true },
+        { t: "Porque la paciente está nerviosa", ok: false },
+        { t: "Es un hallazgo normal", ok: false },
+      ] },
+      { item: "B3", q: "¿Qué factores de riesgo tiene?", ops: [
+        { t: "Edad &lt; 25 años, varias parejas recientes y no usar condón", ok: true },
+        { t: "Ser estudiante", ok: false },
+        { t: "Menstruación hace 10 días", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Descartar embarazo (ectópico) y abdomen quirúrgico, tomar NAAT, iniciar antibiótico empírico y buscar absceso tubo-ovárico", ok: true },
+        { t: "Esperar el cultivo para tratar", ok: false, exp: "Se trata empíricamente para evitar secuelas." },
+        { t: "Solo óvulos vaginales", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Embarazo ectópico", ok: true, exp: "Se descarta con β-hCG negativa." },
+      { t: "Apendicitis", ok: true, exp: "Signos apendiculares negativos y dolor bilateral." },
+      { t: "Torsión ovárica", ok: true, exp: "Dolor súbito unilateral; el USG la descarta." },
+      { t: "Absceso tubo-ovárico", ok: true, exp: "Masa anexial; el USG no la muestra." },
+      { t: "Candidosis vaginal", ok: false, exp: "No da fiebre ni dolor pélvico." },
+      { t: "Cáncer cervicouterino", ok: false, exp: "No explica la fiebre ni el dolor anexial." },
+    ],
+    interpretacion: [
+      { t: "β-hCG negativa, NAAT positiva para gonococo y clamidia, leucocitosis y USG sin absceso: EPI no complicada", ok: true },
+      { t: "Embarazo ectópico", ok: false },
+      { t: "Absceso tubo-ovárico que requiere cirugía", ok: false },
+      { t: "Estudios normales", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle que tiene una infección del útero y las trompas transmitida por relaciones sexuales",
+      tecnicismo: "Presenta EPI por <i>N. gonorrhoeae</i> y <i>C. trachomatis</i> sin absceso tubo-ovárico",
+      plan: "Explicar el tratamiento con antibióticos, la revisión en 72 horas y la importancia de terminarlo",
+      alarma: "Señalar signos de alarma: fiebre que no cede, vómito, dolor que aumenta o desmayo",
+      extra: ["Recomendar que sus parejas reciban tratamiento, usar condón y no tener relaciones hasta terminar el tratamiento"],
+      falsa: "Decirle que es una infección urinaria leve y que tome agua",
+    }),
+    verbaliza: [
+      "“Primero descarto embarazo con β-hCG.”",
+      "“Hay dolor a la movilización cervical: criterio mínimo de EPI.”",
+      "“Secreción mucopurulenta y cérvix friable: cervicitis.”",
+    ],
+  },
+});

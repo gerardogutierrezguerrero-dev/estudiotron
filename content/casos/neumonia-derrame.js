@@ -1,0 +1,167 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. Integra condensación y derrame en el mismo hemitórax. */
+ECOE.register("casos", {
+  id: "neumonia-derrame",
+  sistema: "torax",
+  orden: 19,
+  titulo: "Fiebre, tos y dolor al respirar",
+  resumen: "Estación ECOE-MT: hombre de 58 años con 5 días de fiebre, tos con flema y dolor costal derecho que empeora al inspirar.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  paciente: {
+    nombre: "J.L.P., 58 años",
+    ficha: [["Sexo", "Masculino"], ["Ocupación", "Chofer de transporte público"], ["Escolaridad", "Secundaria"], ["Vive en", "Mexicali, con su esposa"]],
+    motivo: "“Tengo calentura y tos desde hace días, y me duele el costado derecho cuando respiro hondo.”",
+    escenario: "Consulta de urgencias. Llega caminando, con tos frecuente.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Cuándo empezó y cómo ha evolucionado?", a: "Hace <b>5 días</b>: fiebre con escalofríos y tos seca; desde hace 3 días la tos tiene <b>flema amarillo-verdosa</b> y en ocasiones <b>color óxido</b>.", clave: true },
+    { cat: "sem", q: "¿Cómo es el dolor del costado?", a: "Punzante, en la <b>base derecha</b>, <b>empeora al inspirar profundo y al toser</b>, 7/10. Desde ayer duele menos pero le falta más el aire.", clave: true },
+    { cat: "alarma", q: "¿Le falta el aire? ¿Confusión, desmayo?", a: "<b>Disnea</b> al caminar media cuadra (antes caminaba sin problema). Sin confusión.", clave: true },
+    { cat: "alarma", q: "¿Ha tosido sangre? ¿Ha bajado de peso?", a: "No hemoptisis franca. No ha bajado de peso." },
+    { cat: "riesgo", q: "¿Fuma? ¿Toma alcohol?", a: "<b>Fuma 20 cigarrillos al día desde hace 35 años</b> (35 paquetes-año). Alcohol los fines de semana.", clave: true },
+    { cat: "riesgo", q: "Enfermedades, vacunas y hospitalizaciones", a: "<b>Diabetes tipo 2</b> con mal apego. No se ha vacunado contra neumococo ni influenza. Sin hospitalizaciones recientes.", clave: true },
+    { q: "¿Contacto con tuberculosis, viajes?", a: "Niega contactos con TB y viajes." },
+  ],
+  signos: [
+    { l: "TA", v: "118/74" },
+    { l: "FC", v: "108 lpm", estado: "alto" },
+    { l: "FR", v: "26 rpm", estado: "alto" },
+    { l: "Temp", v: "38.9 °C", estado: "alto" },
+    { l: "SpO₂", v: "91 %", estado: "bajo" },
+  ],
+  signosNota: "Fiebre, taquicardia, taquipnea e hipoxemia leve: respuesta inflamatoria sistémica con afección del intercambio. CURB-65: urea pendiente, FR &lt; 30, TA normal, &lt; 65 años, sin confusión.",
+  inspeccionGeneral: "Febril, diaforético, respira rápido y superficial; se sujeta el costado derecho al toser.",
+  exploracion: {
+    regiones: [
+      {
+        id: "torax-post",
+        nombre: "Tórax posterior",
+        maniobras: [
+          { n: "Inspección y expansión visual", fase: "I", rel: true, r: "<b>Movilidad disminuida del hemitórax derecho</b>; respiración superficial por dolor." },
+          { n: "Expansión torácica (palpación)", fase: "P", rel: true, r: "Disminuida en la base derecha." },
+          { n: "Vibraciones vocales", fase: "P", rel: true, r: "<b>Aumentadas</b> en el tercio medio derecho; <b>abolidas</b> en la base derecha." },
+          { n: "Percusión comparativa", fase: "Pe", rel: true, r: "<b>Matidez</b> en tercio medio derecho y <b>mate a plano</b> en la base derecha, con borde superior curvo hacia la axila." },
+          { n: "Ruidos respiratorios", fase: "A", rel: true, r: "Tercio medio: <b>soplo tubario</b> y <b>crepitantes</b> inspiratorios. Base: <b>murmullo abolido</b>." },
+          { n: "Transmisión de la voz (egofonía, pectoriloquia)", fase: "A", rel: true, r: "<b>Egofonía</b> y pectoriloquia áfona en el tercio medio derecho; en la base no se transmite." },
+        ],
+      },
+      {
+        id: "cuello",
+        nombre: "Cuello y tráquea",
+        maniobras: [
+          { n: "Posición de la tráquea", fase: "P", rel: true, r: "<b>Central</b>." },
+          { n: "Ganglios cervicales y supraclaviculares", fase: "P", rel: false, r: "No palpables." },
+        ],
+      },
+      {
+        id: "cardio",
+        nombre: "Corazón y periferia",
+        maniobras: [
+          { n: "PVY y edema", fase: "I", rel: true, r: "PVY normal, sin edema (no orienta a IC)." },
+          { n: "Auscultación cardiaca", fase: "A", rel: true, r: "Taquicardia rítmica, sin R3 ni soplos." },
+          { n: "Acropaquia", fase: "I", rel: false, r: "Ausente." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome de condensación pulmonar (tercio medio derecho)", ok: true, exp: "Matidez con vibraciones ↑, soplo tubario, crepitantes y egofonía." },
+    { t: "Síndrome de derrame pleural (base derecha)", ok: true, exp: "Mate a plano, vibraciones y murmullo abolidos, curva de Damoiseau." },
+    { t: "Síndrome febril / respuesta inflamatoria sistémica", ok: true, exp: "38.9 °C, FC 108, FR 26." },
+    { t: "Síndrome de insuficiencia respiratoria", ok: true, exp: "SpO₂ 91 % con taquipnea; se confirma con gasometría." },
+    { t: "Síndrome de atelectasia", ok: false, exp: "La tráquea está central y hay vibraciones ↑ en el tercio medio." },
+    { t: "Síndrome de neumotórax", ok: false, exp: "Es mate, no hiperresonante." },
+  ],
+  diagnostico: [
+    { t: "Neumonía adquirida en la comunidad del lóbulo inferior derecho con derrame paraneumónico", ok: true, exp: "Fiebre, esputo herrumbroso, condensación y derrame en el mismo lado." },
+    { t: "Tuberculosis pulmonar", ok: false, exp: "Evolución aguda de 5 días, sin pérdida de peso ni contacto; se descarta con estudios si no mejora." },
+    { t: "Cáncer pulmonar con derrame maligno", ok: false, exp: "Es fumador, pero el cuadro es agudo y febril; vigila si el derrame no se resuelve." },
+    { t: "Insuficiencia cardiaca", ok: false, exp: "Sin PVY alta, R3 ni edema; el derrame es unilateral." },
+  ],
+  estudios: [
+    { t: "Radiografía de tórax PA y lateral", ok: true, resultado: "<b>Opacidad con broncograma aéreo</b> en lóbulo inferior derecho y <b>borramiento del ángulo costofrénico derecho con menisco</b>." },
+    { t: "Biometría hemática, PCR, química y urea", ok: true, resultado: "Leucocitos <b>17 800</b> (86 % neutrófilos). PCR 190 mg/L. Glucosa 248. Urea 38 mg/dL (BUN 18)." },
+    { t: "USG pleural y toracocentesis diagnóstica", ok: true, resultado: "Derrame libre moderado. Líquido turbio: <b>proteína LP/S 0.68</b>, <b>DHL LP/S 0.9</b>, pH 7.32, glucosa 70. Gram sin bacterias: <b>exudado paraneumónico no complicado</b>." },
+    { t: "Gasometría arterial", ok: true, resultado: "pH 7.46, PaCO₂ 32, PaO₂ 62 mmHg: hipoxemia con alcalosis respiratoria." },
+    { t: "Hemocultivos y cultivo de esputo", ok: true, resultado: "Gram de esputo: diplococos grampositivos (probable <i>S. pneumoniae</i>)." },
+    { t: "Espirometría", ok: false, exp: "No se hace en un cuadro infeccioso agudo; no confirma neumonía." },
+    { t: "Angiotomografía pulmonar", ok: false, exp: "No hay datos que orienten a TEP; la Rx explica el cuadro." },
+  ],
+  cierre: {
+    resumen: "<p>Hombre fumador y diabético con fiebre, esputo herrumbroso y dolor pleurítico. En el mismo hemitórax encuentras <b>dos síndromes</b>: <b>condensación</b> en el tercio medio (vibraciones ↑, soplo tubario, egofonía) y <b>derrame</b> en la base (mate a plano, todo abolido). La Rx y la toracocentesis confirman <b>neumonía neumocócica con derrame paraneumónico</b> (exudado por Light, sin datos de empiema).</p>",
+    hallazgos: {
+      cols: ["Zona", "Hallazgo", "Qué significa"],
+      filas: [
+        ["Tercio medio derecho", "Mate, vibraciones ↑, soplo tubario, egofonía", "Condensación"],
+        ["Base derecha", "Mate a plano, vibraciones y murmullo abolidos", "Derrame"],
+        ["Tráquea", "Central", "Derrame no masivo"],
+        ["Signos vitales", "Fiebre, FC 108, FR 26, SpO₂ 91 %", "Respuesta sistémica e hipoxemia"],
+      ],
+    },
+    perlas: [
+      "Explora <b>de arriba abajo</b>: el cambio de vibraciones ↑ a abolidas en el mismo lado marca dónde empieza el líquido.",
+      "La egofonía aparece en la condensación y en el borde superior del derrame.",
+      "Todo derrame paraneumónico con volumen suficiente se punciona: pH &lt; 7.2, glucosa &lt; 60 o pus = drenaje.",
+    ],
+    tratamiento: "<ul><li>Hospitalización: antibiótico (ceftriaxona + macrólido), oxígeno para SpO₂ ≥ 92 %, control glucémico.</li><li>Vigilar el derrame; drenaje con sonda si se complica.</li><li>Al alta: suspender tabaco, vacunas neumocócica e influenza.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente masculino de 58 años con fiebre y tos. <b>Realice la anamnesis y la exploración física dirigida de tórax, establezca su diagnóstico sindromático y comunique al paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle que voy a preguntarle y a revisar su pecho y espalda, pedir permiso y ofrecerle sentarse cómodo"),
+    signosInterp: [
+      { t: "Fiebre con taquicardia y taquipnea (respuesta inflamatoria sistémica) e hipoxemia leve; TA normal", ok: true },
+      { t: "Signos vitales normales para su edad", ok: false, exp: "Hay fiebre, FC 108, FR 26 y SpO₂ 91 %." },
+      { t: "Choque séptico", ok: false, exp: "La TA es normal; no hay hipoperfusión." },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué estructuras están afectadas en el hemitórax derecho?", ops: [
+        { t: "El parénquima del lóbulo inferior (alvéolos ocupados por exudado) y el espacio pleural de la base (líquido)", ok: true },
+        { t: "Solo la pleura", ok: false, exp: "No explica las vibraciones aumentadas ni el soplo tubario del tercio medio." },
+        { t: "El bronquio principal derecho obstruido", ok: false, exp: "Sería atelectasia: tráquea desviada y vibraciones ↓." },
+      ] },
+      { item: "B2", q: "¿Cómo explicas que el dolor haya disminuido pero la disnea aumentado?", ops: [
+        { t: "Al acumularse líquido, las hojas pleurales se separan (menos roce = menos dolor), pero el pulmón se comprime (más disnea); por eso la base está mate y abolida", ok: true },
+        { t: "El antibiótico casero ya hizo efecto", ok: false },
+        { t: "Es ansiedad", ok: false, exp: "Hay hipoxemia y hallazgos objetivos." },
+      ] },
+      { item: "B3", q: "¿Qué factores de riesgo favorecen la neumonía en este paciente?", ops: [
+        { t: "Tabaquismo (daña el aclaramiento mucociliar), diabetes mal controlada (altera la inmunidad) y falta de vacunación neumocócica", ok: true },
+        { t: "Ser chofer", ok: false },
+        { t: "Ninguno, es mala suerte", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Confirmar neumonía con derrame, valorar gravedad (hipoxemia), puncionar el derrame para descartar empiema y descartar TB o cáncer si no evoluciona bien", ok: true },
+        { t: "Dar jarabe para la tos y revalorar en una semana", ok: false },
+        { t: "Pedir espirometría", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Empiema", ok: true, exp: "Se descarta con la toracocentesis (pH, glucosa, Gram)." },
+      { t: "Tuberculosis pleuropulmonar", ok: true, exp: "Considerar si el derrame es linfocítico o no hay respuesta (ADA)." },
+      { t: "Derrame maligno por cáncer pulmonar", ok: true, exp: "Fumador de 35 paquetes-año: citología y control radiológico." },
+      { t: "Tromboembolia pulmonar", ok: true, exp: "Da dolor pleurítico y derrame; el cuadro febril con esputo purulento la hace menos probable." },
+      { t: "Asma", ok: false, exp: "No hay sibilancias ni hiperresonancia." },
+      { t: "Neumotórax", ok: false, exp: "La percusión es mate." },
+    ],
+    interpretacion: [
+      { t: "Rx con consolidación y derrame; líquido exudado por Light con pH &gt; 7.2 y sin bacterias: derrame paraneumónico no complicado; hipoxemia en la gasometría", ok: true },
+      { t: "El líquido es un trasudado por IC", ok: false, exp: "Proteína y DHL cumplen criterios de exudado." },
+      { t: "El líquido es un empiema que requiere sonda", ok: false, exp: "pH 7.32 y glucosa 70, Gram negativo: no complicado." },
+      { t: "Los estudios son normales", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle con palabras sencillas que tiene una infección del pulmón derecho con líquido alrededor del pulmón",
+      tecnicismo: "Tiene un síndrome de condensación con derrame paraneumónico exudativo",
+      plan: "Explicar que necesita hospitalizarse para antibiótico y oxígeno y vigilar el líquido",
+      alarma: "Señalar signos de alarma: más falta de aire, confusión, labios morados, fiebre que no cede",
+      extra: ["Recomendar dejar de fumar y vacunarse contra neumococo e influenza"],
+      falsa: "Decirle que es una gripa y que tome jarabe en casa",
+    }),
+    verbaliza: [
+      "“Comparo ambos hemitórax de arriba abajo.”",
+      "“En el tercio medio hay vibraciones aumentadas y soplo tubario: condensación.”",
+      "“En la base todo está abolido y mate a plano: derrame.”",
+      "“La tráquea está central: el derrame no es masivo.”",
+    ],
+  },
+});

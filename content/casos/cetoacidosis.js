@@ -1,0 +1,166 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. Criterios del consenso de crisis hiperglucémicas 2024. */
+ECOE.register("casos", {
+  id: "cetoacidosis",
+  sistema: "endocrino",
+  orden: 27,
+  titulo: "Vómito, dolor abdominal y respiración profunda",
+  resumen: "Estación ECOE-MT: joven de 17 años con diabetes tipo 1 que dejó la insulina; vómito, dolor abdominal y respiración rápida y profunda.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  paciente: {
+    nombre: "V.A.M., 17 años",
+    ficha: [["Sexo", "Femenino"], ["Escolaridad", "Preparatoria"], ["Informante", "Ella y su madre"], ["Vive en", "Con sus padres"]],
+    motivo: "“Llevo dos días vomitando, me duele la panza y siento que me falta el aire.”",
+    escenario: "Urgencias. Llega acompañada de su madre.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Desde cuándo y cómo empezó?", a: "Hace <b>2 días</b>: <b>mucha sed, orina mucho</b>; desde ayer <b>vómito</b> 6 veces y <b>dolor abdominal difuso</b>.", clave: true },
+    { cat: "sem", q: "¿Cómo es el dolor?", a: "Difuso, tipo cólico, 6/10, sin irradiación; no empeora al moverse.", clave: true },
+    { cat: "alarma", q: "¿Somnolencia, confusión, desmayo?", a: "Su madre la nota <b>más dormida</b> hoy.", clave: true },
+    { cat: "alarma", q: "¿Fiebre, dolor al orinar, tos?", a: "Disuria leve desde hace 4 días; sin tos. Sin fiebre medida." },
+    { cat: "riesgo", q: "¿Cómo está su tratamiento de la diabetes?", a: "<b>Diabetes tipo 1</b> desde los 10 años. <b>Dejó de aplicarse la insulina</b> hace 3 días porque “se le acabó y estaba comiendo poco”.", clave: true },
+    { cat: "riesgo", q: "¿Ha tenido episodios así antes? ¿Embarazo posible?", a: "Un episodio similar hace 2 años. Última menstruación hace 2 semanas; prueba de embarazo negativa en casa.", clave: true },
+    { q: "¿Ha bajado de peso?", a: "Unos 3 kg en el último mes." },
+  ],
+  signos: [
+    { l: "TA", v: "100/62", estado: "bajo" },
+    { l: "FC", v: "124 lpm", estado: "alto" },
+    { l: "FR", v: "30 rpm (profunda)", estado: "alto" },
+    { l: "Temp", v: "37.6 °C" },
+    { l: "SpO₂", v: "99 %" },
+    { l: "Glucosa capilar", v: "“HI” (&gt; 500 mg/dL)", estado: "alto" },
+  ],
+  signosNota: "Taquicardia y TA baja por <b>deshidratación</b>; respiración rápida y <b>profunda</b> con SpO₂ normal: es <b>Kussmaul</b> (compensación de una acidosis metabólica), no un problema pulmonar.",
+  inspeccionGeneral: "Somnolienta pero responde, mucosas muy secas, ojos hundidos, <b>aliento afrutado</b>, respiración amplia y regular.",
+  exploracion: {
+    regiones: [
+      {
+        id: "general",
+        nombre: "Hidratación y estado mental",
+        orden: ["M", "I", "P"],
+        maniobras: [
+          { n: "Estado de alerta (Glasgow)", fase: "M", rel: true, r: "Glasgow 14 (confusa)." },
+          { n: "Mucosas, ojos y pliegue cutáneo", fase: "I", rel: true, r: "<b>Mucosas secas</b>, ojos hundidos, pliegue que tarda en regresar." },
+          { n: "Llenado capilar", fase: "P", rel: true, r: "3 segundos." },
+        ],
+      },
+      {
+        id: "torax",
+        nombre: "Tórax",
+        maniobras: [
+          { n: "Patrón respiratorio", fase: "I", rel: true, r: "<b>Respiración de Kussmaul</b>: profunda, rápida y regular." },
+          { n: "Auscultación pulmonar", fase: "A", rel: true, r: "Murmullo vesicular normal: <b>sin foco pulmonar</b>." },
+        ],
+      },
+      {
+        id: "abdomen",
+        nombre: "Abdomen",
+        orden: ["I", "A", "Pe", "P"],
+        maniobras: [
+          { n: "Inspección", fase: "I", rel: false, r: "Plano." },
+          { n: "Auscultación", fase: "A", rel: true, r: "Ruidos disminuidos." },
+          { n: "Palpación y signos peritoneales", fase: "P", rel: true, r: "Dolor difuso leve, <b>sin rigidez ni rebote</b>." },
+          { n: "Puñopercusión lumbar", fase: "P", rel: true, r: "Negativa." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome hiperglucémico con cetoacidosis", ok: true, exp: "Poliuria, polidipsia, Kussmaul, aliento afrutado, glucosa muy alta." },
+    { t: "Síndrome de deshidratación / hipovolemia", ok: true, exp: "Mucosas secas, taquicardia, TA baja, llenado lento." },
+    { t: "Síndrome doloroso abdominal no quirúrgico", ok: true, exp: "Dolor difuso sin irritación peritoneal (por la cetosis)." },
+    { t: "Síndrome de abdomen agudo quirúrgico", ok: false, exp: "Sin rigidez ni rebote; mejora con el tratamiento de la cetoacidosis." },
+    { t: "Síndrome de insuficiencia respiratoria", ok: false, exp: "SpO₂ 99 %, pulmones normales: la taquipnea es compensadora." },
+  ],
+  diagnostico: [
+    { t: "Cetoacidosis diabética moderada-grave por suspensión de insulina (± IVU como desencadenante)", ok: true, exp: "DM1 sin insulina + hiperglucemia + cetonas + acidosis." },
+    { t: "Estado hiperglucémico hiperosmolar", ok: false, exp: "Es de DM2 mayores, con glucosa ≥ 600 y sin acidosis importante." },
+    { t: "Apendicitis aguda", ok: false, exp: "Dolor difuso sin irritación peritoneal." },
+    { t: "Gastroenteritis aguda", ok: false, exp: "No explica la glucosa ni el Kussmaul." },
+  ],
+  estudios: [
+    { t: "Gasometría venosa o arterial", ok: true, resultado: "<b>pH 7.12</b>, <b>HCO₃⁻ 8 mmol/L</b>, PaCO₂ 22 mmHg." },
+    { t: "β-hidroxibutirato sérico (o cetonas en orina)", ok: true, resultado: "<b>β-hidroxibutirato 6.2 mmol/L</b>." },
+    { t: "Glucosa sérica, electrolitos y creatinina", ok: true, resultado: "Glucosa <b>486 mg/dL</b>, Na 131, <b>K 5.6</b>, Cl 96, creatinina 1.3." },
+    { t: "EGO y urocultivo", ok: true, resultado: "Glucosuria, cetonuria, <b>leucocituria y nitritos positivos</b>." },
+    { t: "BH", ok: true, resultado: "Leucocitos 15 400 (puede elevarse por la cetosis)." },
+    { t: "TC de abdomen", ok: false, exp: "El dolor se explica por la cetoacidosis; reconsiderar si persiste tras corregirla." },
+  ],
+  cierre: {
+    resumen: "<p>Adolescente con DM1 que suspendió la insulina: poliuria, polidipsia, vómito, dolor abdominal, <b>Kussmaul</b>, aliento afrutado y deshidratación. Glucosa 486, β-hidroxibutirato 6.2 y pH 7.12 cumplen criterios de <b>cetoacidosis diabética</b> (consenso 2024); la IVU es un desencadenante probable.</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Respiración profunda con SpO₂ normal", "Kussmaul: compensación de acidosis"],
+        ["Aliento afrutado", "Cetonas (acetona)"],
+        ["Mucosas secas, taquicardia, TA baja", "Diuresis osmótica e hipovolemia"],
+        ["Dolor abdominal sin peritonismo", "Cetosis, no abdomen quirúrgico"],
+      ],
+    },
+    perlas: [
+      "Taquipnea con <b>pulmones limpios</b> y SpO₂ normal: piensa en <b>acidosis metabólica</b>.",
+      "El potasio puede estar alto al inicio aunque el corporal total esté bajo: la insulina lo mete a la célula.",
+      "Busca siempre el <b>desencadenante</b>: infección, omisión de insulina, infarto, embarazo.",
+    ],
+    tratamiento: "<ul><li>Líquidos IV (solución salina), después insulina en infusión cuando el K ≥ 3.5.</li><li>Reponer potasio según niveles; glucosa IV cuando baje a ~250.</li><li>Tratar la IVU; educación sobre insulina en días de enfermedad.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente femenina de 17 años con vómito y dolor abdominal. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Presentarme con ella y con su madre, explicar lo que haré y pedir permiso; ofrecer privacidad para preguntas personales"),
+    signosInterp: [
+      { t: "Taquicardia y TA baja por deshidratación; taquipnea profunda con SpO₂ normal (Kussmaul) y glucosa capilar muy alta", ok: true },
+      { t: "Insuficiencia respiratoria por neumonía", ok: false, exp: "SpO₂ 99 % y pulmones limpios." },
+      { t: "Signos normales salvo la glucosa", ok: false },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué órgano falla y qué consecuencia metabólica produce?", ops: [
+        { t: "El páncreas endocrino no produce insulina: el hígado oxida grasas y forma cetoácidos que acidifican la sangre", ok: true },
+        { t: "El riñón no elimina glucosa", ok: false },
+        { t: "El pulmón retiene CO₂", ok: false, exp: "La PaCO₂ está baja, no alta." },
+      ] },
+      { item: "B2", q: "¿Cómo explicas la respiración y el dolor abdominal?", ops: [
+        { t: "Respira profundo para eliminar CO₂ y compensar la acidosis; la cetosis irrita el peritoneo visceral y da dolor sin rigidez", ok: true },
+        { t: "Tiene una apendicitis que causa la taquipnea", ok: false },
+        { t: "Es ansiedad", ok: false },
+      ] },
+      { item: "B3", q: "¿Qué desencadenó la crisis?", ops: [
+        { t: "Suspender la insulina y una probable infección urinaria (aumenta las hormonas contrarreguladoras)", ok: true },
+        { t: "Comer muchos dulces únicamente", ok: false },
+        { t: "El ejercicio", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Rehidratar, medir potasio antes de la insulina, corregir la acidosis y tratar el desencadenante; descartar abdomen agudo si el dolor persiste", ok: true },
+        { t: "Insulina subcutánea y alta", ok: false },
+        { t: "Cirugía por el dolor abdominal", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Estado hiperglucémico hiperosmolar", ok: true, exp: "Pueden superponerse; aquí la acidosis y las cetonas predominan." },
+      { t: "Abdomen agudo (apendicitis, pancreatitis)", ok: true, exp: "Reevaluar si el dolor no mejora con la corrección." },
+      { t: "Acidosis láctica por sepsis", ok: true, exp: "Considerar si hay choque; las cetonas confirman CAD." },
+      { t: "Cetosis por ayuno", ok: true, exp: "Da cetonas con glucosa normal y acidosis leve." },
+      { t: "Crisis asmática", ok: false, exp: "No hay sibilancias y la SpO₂ es normal." },
+      { t: "Hipoglucemia", ok: false, exp: "La glucosa está muy alta." },
+    ],
+    interpretacion: [
+      { t: "Glucosa 486, β-hidroxibutirato 6.2, pH 7.12 y HCO₃⁻ 8: cetoacidosis diabética grave; K alto por desplazamiento; EGO con IVU como desencadenante", ok: true },
+      { t: "Estado hiperosmolar", ok: false, exp: "Glucosa &lt; 600 y acidosis grave con cetonas." },
+      { t: "Acidosis respiratoria", ok: false, exp: "La PaCO₂ está baja." },
+      { t: "Hiperglucemia sin cetoacidosis", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle que sin insulina su cuerpo empezó a usar grasa y eso volvió ácida su sangre, por eso vomita y respira así",
+      tecnicismo: "Presenta CAD grave con anión gap elevado secundaria a omisión de insulina",
+      plan: "Explicar que se hospitalizará para sueros, insulina en la vena y vigilancia del potasio",
+      alarma: "Explicar a ella y a su madre los signos de alarma para el futuro: vómito persistente, respiración rápida, somnolencia",
+      extra: ["Recomendar nunca suspender la insulina aunque coma poco y revisar con su equipo cómo ajustarla en días de enfermedad"],
+      falsa: "Decirle que es una infección del estómago y que tome suero oral en casa",
+    }),
+    verbaliza: [
+      "“Respira profundo con SpO₂ normal y pulmones limpios: respiración de Kussmaul.”",
+      "“Aliento afrutado: cetonas.”",
+      "“El dolor abdominal no tiene rigidez ni rebote: es por la cetosis.”",
+      "“Busco el desencadenante: omisión de insulina e infección urinaria.”",
+    ],
+  },
+});

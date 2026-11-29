@@ -3,8 +3,9 @@
    La exploración se puntúa por maniobras relevantes realizadas; el orden IPPA se vigila por región.
 
    Modo estación (ECOE de Media Trayectoria): si el caso trae `estacion`, se añaden las etapas
-   que pide la rúbrica (entrada, razonamiento, cierre con el paciente), un cronómetro de 10 min
-   y la calificación se hace con los 20 ítems de ECOE.mt.dominios. */
+   que pide la rúbrica (entrada, razonamiento, cierre con el paciente) y la calificación se hace con
+   los 20 ítems de ECOE.mt.dominios. El tiempo se mide en segundo plano desde que se abre el caso
+   y solo se muestra al final (sin cronómetro visible). */
 window.Caso = (() => {
   const ORDEN_IPPA = ["I", "P", "Pe", "A"];
   const LIMITE = 10 * 60; // segundos por estación
@@ -28,19 +29,14 @@ window.Caso = (() => {
       t0: Date.now(),
     };
 
-    // Cronómetro: uno por contenedor; al remontar se limpia el anterior.
-    if (el._timer) clearInterval(el._timer);
-    if (est) el._timer = setInterval(() => {
-      const t = el.querySelector("[data-timer]");
-      if (!t || !document.body.contains(el)) return clearInterval(el._timer);
-      t.outerHTML = timer();
-    }, 1000);
-
-    function timer() {
-      const s = Math.floor((Date.now() - st.t0) / 1000);
-      const cls = s >= LIMITE ? "bad" : s >= LIMITE - 120 ? "warn" : "";
-      const mm = String(Math.floor(s / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
-      return `<span class="timer ${cls}" data-timer title="Tiempo de la estación">${Icon.svg("timer")} ${mm}:${ss} / 10:00</span>`;
+    // Tiempo total: se congela al llegar al resultado para que no cambie al re-renderizar.
+    const segundos = () => Math.floor(((st.t1 || Date.now()) - st.t0) / 1000);
+    const reloj = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    function tiempoTotal() {
+      if (!st.t1) st.t1 = Date.now();
+      const s = segundos();
+      return `<p class="tiempo-total">${Icon.svg("timer")} Tiempo total: <b>${reloj(s)}</b>
+        ${est ? (s > LIMITE ? `<span class="chip warn">más de los 10 min de la estación real</span>` : `<span class="chip ok">dentro de los 10 min</span>`) : ""}</p>`;
     }
 
     const go = n => { st.etapa = n; render(); window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" }); };
@@ -48,7 +44,7 @@ window.Caso = (() => {
     function stages() {
       return `<div class="case-stages">${ETAPAS.map((e, k) =>
         `<span class="${k < st.etapa ? "done" : k === st.etapa ? "now" : ""}">${k + 1}. ${e}</span>`).join("")}
-        ${est && st.etapa < ULTIMA ? timer() : ""}</div>`;
+</div>`;
     }
 
     function nav(next = true, label = "Continuar →") {
@@ -66,7 +62,7 @@ window.Caso = (() => {
         <div class="callout" style="margin-top:14px"><b>Motivo de consulta</b>${p.motivo}</div>
         ${p.escenario ? `<p class="muted small">${p.escenario}</p>` : ""}</div>
         ${est && est.puerta ? `<div class="callout warn"><b>Instrucción en la puerta</b>${est.puerta}</div>
-          <p class="muted small">El cronómetro ya corre: tienes 10 minutos, como en la estación real.</p>` : ""}${nav(true, est ? "Entrar al cubículo →" : "Continuar →")}`;
+          <p class="muted small">Tu tiempo se registra en segundo plano desde ahora; al final verás el total (la estación real dura 10 minutos).</p>` : ""}${nav(true, est ? "Entrar al cubículo →" : "Continuar →")}`;
     }
 
     function eInterrogatorio() {
@@ -271,19 +267,16 @@ window.Caso = (() => {
         const s = puntaje();
         guardar(s.total);
         const c = caso.cierre;
-        return `<div class="box" style="text-align:center"><div class="score-big">${s.total}%</div><p>Puntaje global del caso</p></div>
+        return `<div class="box" style="text-align:center"><div class="score-big">${s.total}%</div><p>Puntaje global del caso</p>${tiempoTotal()}</div>
           <div class="box" style="margin-top:12px">${bar("Exploración física (40%)", s.pExp)}${bar("Síndromes (25%)", s.pSx)}${bar("Estudios (10%)", s.pEst)}${bar("Diagnóstico (25%)", s.pDx)}</div>
           ${faltan(s)}${cierreCaso()}
           ${c.tratamiento ? `<h3>Manejo inicial</h3><div class="box">${c.tratamiento}</div>` : ""}${fin}`;
       }
 
-      if (el._timer) clearInterval(el._timer);
       const r = rubrica();
       guardar(r.total);
-      const seg = Math.floor((Date.now() - st.t0) / 1000);
-      const tiempo = `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, "0")}`;
       return `<div class="box" style="text-align:center"><div class="score-big">${r.total}%</div>
-          <p><b>${r.n} de 20</b> ítems de la rúbrica del ECOE-MT · tiempo ${tiempo} ${seg > LIMITE ? `<span class="chip warn">te pasaste de 10 min</span>` : ""}</p></div>
+          <p><b>${r.n} de 20</b> ítems de la rúbrica del ECOE-MT</p>${tiempoTotal()}</div>
         ${ECOE.mt.dominios.map(d => `<div class="box rub-dom"><h3>Dominio ${d.id}: ${d.titulo}</h3>
           <ul class="rub-list">${d.items.map(i => `<li class="${r.ok[i.id] ? "ok" : "no"}"><span class="rub-mark">${r.ok[i.id] ? "✓" : "✗"}</span>
             <span><b>${i.id}</b> ${i.t}${r.ok[i.id] ? "" : `<span class="exp">Dónde se gana: ${pasoDe(i.id)}</span>`}</span></li>`).join("")}</ul></div>`).join("")}

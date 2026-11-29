@@ -425,3 +425,6 @@ table.t tr:last-child td { border-bottom: none; }
 .razones li.bad .rz-mark { color: var(--bad); }
 .razones li.elegida { background: var(--surface); border-radius: 8px; padding: 6px; margin: -2px -6px; }
 .repasa li { margin-bottom: 8px; }
+
+.tiempo-total { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 6px 0 0; }
+.tiempo-total .ico { width: 18px; height: 18px; color: var(--accent); }

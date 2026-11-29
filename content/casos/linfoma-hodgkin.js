@@ -1,0 +1,165 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. */
+ECOE.register("casos", {
+  id: "linfoma-hodgkin",
+  sistema: "cabeza-cuello",
+  orden: 37,
+  titulo: "Bolita en el cuello que no se quita",
+  resumen: "Estación ECOE-MT: mujer de 24 años con un ganglio en el cuello de 2 meses, sudoración nocturna, fiebre intermitente y pérdida de peso.",
+  dificultad: "Avanzado",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  paciente: {
+    nombre: "P.A.Z., 24 años",
+    ficha: [["Sexo", "Femenino"], ["Ocupación", "Diseñadora"], ["Escolaridad", "Licenciatura"], ["Vive en", "Sola"]],
+    motivo: "“Tengo una bolita en el cuello desde hace dos meses que no se quita y estoy bajando de peso.”",
+    escenario: "Consulta externa.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Desde cuándo tiene la bolita y cómo ha cambiado?", a: "Hace <b>2 meses</b>, en el lado derecho del cuello, por arriba de la clavícula; <b>ha crecido</b> poco a poco.", clave: true },
+    { cat: "sem", q: "¿Duele? ¿Se relaciona con alguna infección de garganta o dientes?", a: "<b>No duele</b>. No tuvo infecciones de garganta, dientes ni oídos antes.", clave: true },
+    { cat: "alarma", q: "¿Fiebre, sudoración nocturna, pérdida de peso?", a: "<b>Fiebre</b> por las tardes (38 °C) que va y viene; <b>empapa las sábanas en la noche</b>; bajó <b>7 kg en 3 meses</b> (de 62 a 55 kg).", clave: true },
+    { cat: "alarma", q: "¿Tos, falta de aire o dolor en el pecho? ¿Comezón?", a: "Tos seca leve; <b>comezón</b> generalizada; dolor en el cuello cuando toma alcohol.", clave: true },
+    { cat: "riesgo", q: "¿Contacto con tuberculosis, gatos, conductas de riesgo para VIH?", a: "Sin contacto con TB; no tiene gatos; pareja estable, prueba de VIH negativa hace 6 meses.", clave: true },
+    { cat: "riesgo", q: "¿Antecedentes familiares de cáncer? ¿Mononucleosis previa?", a: "Mononucleosis en la adolescencia; sin cáncer en la familia." },
+    { q: "¿Medicamentos?", a: "Ninguno." },
+  ],
+  signos: [
+    { l: "TA", v: "108/68" },
+    { l: "FC", v: "92 lpm" },
+    { l: "FR", v: "16 rpm" },
+    { l: "Temp", v: "37.9 °C", estado: "alto" },
+    { l: "Peso", v: "55 kg (−11 % en 3 meses)", estado: "bajo" },
+  ],
+  signosNota: "Febrícula y pérdida de peso &gt; 10 %: junto con la sudoración nocturna son <b>síntomas B</b>.",
+  inspeccionGeneral: "Delgada, pálida, lesiones de rascado en antebrazos.",
+  exploracion: {
+    regiones: [
+      {
+        id: "cuello",
+        nombre: "Ganglios de cabeza y cuello",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Inspección del cuello", fase: "I", rel: true, r: "Aumento de volumen visible en la fosa supraclavicular derecha." },
+          { n: "Palpación ordenada de cadenas (preauricular → supraclavicular)", fase: "P", rel: true, r: "<b>Ganglio supraclavicular derecho de 3 cm</b> y dos cervicales posteriores de 2 cm: <b>firmes, ahulados, indoloros, móviles</b>, algunos agrupados." },
+          { n: "Orofaringe, dientes y oídos (búsqueda de foco)", fase: "I", rel: true, r: "Sin infección local que explique la adenopatía." },
+          { n: "Tiroides", fase: "P", rel: false, r: "Normal." },
+        ],
+      },
+      {
+        id: "otras",
+        nombre: "Otras regiones ganglionares",
+        orden: ["P"],
+        maniobras: [
+          { n: "Axilares", fase: "P", rel: true, r: "Ganglio axilar derecho de 1.5 cm, ahulado." },
+          { n: "Inguinales", fase: "P", rel: true, r: "No palpables." },
+        ],
+      },
+      {
+        id: "abdomen",
+        nombre: "Abdomen y tórax",
+        orden: ["I", "A", "Pe", "P"],
+        maniobras: [
+          { n: "Percusión del espacio de Traube", fase: "Pe", rel: true, r: "Mate: sugiere esplenomegalia." },
+          { n: "Palpación de hígado y bazo", fase: "P", rel: true, r: "<b>Bazo palpable</b> a 2 cm del reborde costal; hígado no palpable." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome adenopático (adenopatía supraclavicular persistente)", ok: true, exp: "Ganglio &gt; 2 cm, supraclavicular, de más de 4 semanas." },
+    { t: "Síndrome consuntivo con síntomas B", ok: true, exp: "Fiebre, diaforesis nocturna y pérdida &gt; 10 % del peso." },
+    { t: "Síndrome de esplenomegalia", ok: true, exp: "Traube mate, bazo palpable." },
+    { t: "Síndrome faringoamigdalino", ok: false, exp: "Sin foco faríngeo." },
+    { t: "Síndrome tiroideo", ok: false, exp: "Tiroides normal." },
+  ],
+  diagnostico: [
+    { t: "Linfoma de Hodgkin (probable, con síntomas B)", ok: true, exp: "Mujer joven, adenopatía supraclavicular indolora ahulada, síntomas B, prurito y dolor con alcohol." },
+    { t: "Tuberculosis ganglionar", ok: false, exp: "Diferencial importante: ganglios que se reblandecen y fistulizan; la biopsia distingue." },
+    { t: "Adenitis reactiva", ok: false, exp: "No hay foco infeccioso y el ganglio persiste y crece." },
+    { t: "Metástasis de carcinoma", ok: false, exp: "Ganglio pétreo y fijo en mayores; aquí es ahulado." },
+  ],
+  estudios: [
+    { t: "Biopsia escisional del ganglio", ok: true, resultado: "<b>Células de Reed-Sternberg</b> (CD15+, CD30+) en fondo inflamatorio: linfoma de Hodgkin clásico, esclerosis nodular." },
+    { t: "BH, VSG, DHL, función hepática y renal", ok: true, resultado: "Hb 10.9, leucocitos 12 300 con linfopenia, <b>VSG 68</b>, DHL elevada." },
+    { t: "PET-TC", ok: true, resultado: "Captación en ganglios supraclaviculares, cervicales, axilares y mediastínicos y en bazo: estadio III B." },
+    { t: "Prueba de VIH", ok: true, resultado: "Negativa." },
+    { t: "Aspiración con aguja fina como único estudio", ok: false, exp: "No da la arquitectura del ganglio necesaria para diagnosticar linfoma." },
+    { t: "Antibiótico y revalorar en 2 semanas", ok: false, exp: "Retrasa el diagnóstico de un ganglio de alarma." },
+  ],
+  cierre: {
+    resumen: "<p>Mujer joven con <b>adenopatía supraclavicular persistente</b>, firme, ahulada e indolora, con <b>síntomas B</b> (fiebre, sudoración nocturna y pérdida de peso &gt; 10 %), prurito y dolor con el alcohol, además de esplenomegalia. La biopsia escisional muestra <b>células de Reed-Sternberg</b>: <b>linfoma de Hodgkin</b>.</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Ganglio supraclavicular &gt; 2 cm, &gt; 4 semanas", "Adenopatía de alarma (siempre biopsia)"],
+        ["Firme, ahulado, indoloro, móvil", "Linfoma (vs pétreo y fijo en metástasis)"],
+        ["Fiebre, diaforesis nocturna, pérdida &gt; 10 %", "Síntomas B"],
+        ["Bazo palpable", "Afección extraganglionar/esplénica"],
+      ],
+    },
+    perlas: [
+      "Describe cada ganglio: <b>sitio, tamaño, consistencia, dolor, movilidad y si están agrupados</b>.",
+      "Una adenopatía <b>supraclavicular</b> nunca es normal.",
+      "El diagnóstico de linfoma requiere <b>biopsia escisional</b>, no aspiración.",
+    ],
+    tratamiento: "<ul><li>Referencia a hematología; quimioterapia (± radioterapia) según estadio; preservación de fertilidad antes del tratamiento.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente femenina de 24 años con aumento de volumen en el cuello. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle que revisaré los ganglios de su cuello, axilas, ingles y abdomen, pedir permiso y cuidar su privacidad"),
+    signosInterp: [
+      { t: "Febrícula con pérdida de peso &gt; 10 %: síntomas B; resto estable", ok: true },
+      { t: "Signos normales", ok: false, exp: "Hay febrícula y pérdida de peso importante." },
+      { t: "Sepsis", ok: false },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué estructura está afectada y qué drena la región supraclavicular derecha?", ops: [
+        { t: "Los ganglios linfáticos; la cadena supraclavicular derecha drena mediastino, pulmones y esófago, por eso es una adenopatía de alarma", ok: true },
+        { t: "La glándula tiroides", ok: false },
+        { t: "La parótida", ok: false },
+      ] },
+      { item: "B2", q: "¿Cómo correlacionas la historia con la exploración?", ops: [
+        { t: "Ganglio indoloro que crece sin foco infeccioso, con síntomas B y bazo palpable: proceso linfoproliferativo", ok: true },
+        { t: "Adenitis reactiva por una infección dental", ok: false, exp: "No hay foco y el ganglio persiste." },
+        { t: "Es un lipoma", ok: false },
+      ] },
+      { item: "B3", q: "¿Qué antecedente se asocia al linfoma de Hodgkin?", ops: [
+        { t: "Infección previa por virus de Epstein-Barr (mononucleosis) en un adulto joven", ok: true },
+        { t: "Tener gatos", ok: false, exp: "Se asocia a enfermedad por arañazo de gato." },
+        { t: "Ninguno", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Biopsia escisional del ganglio y estadificación; descartar TB ganglionar y VIH", ok: true },
+        { t: "Antibiótico y revalorar en un mes", ok: false },
+        { t: "Solo USG de cuello", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Tuberculosis ganglionar", ok: true, exp: "La biopsia (granulomas caseosos) y cultivo la distinguen." },
+      { t: "Linfoma no Hodgkin", ok: true, exp: "La inmunohistoquímica los separa." },
+      { t: "Metástasis de carcinoma", ok: true, exp: "Ganglio pétreo, fijo, en mayores." },
+      { t: "Mononucleosis infecciosa", ok: true, exp: "Adenopatía aguda bilateral dolorosa con faringitis." },
+      { t: "Bocio nodular", ok: false, exp: "La tiroides es normal." },
+      { t: "Absceso periamigdalino", ok: false },
+    ],
+    interpretacion: [
+      { t: "Células de Reed-Sternberg CD15+ CD30+: linfoma de Hodgkin clásico; VSG alta y PET con enfermedad a ambos lados del diafragma con bazo: estadio III B", ok: true },
+      { t: "Hiperplasia reactiva", ok: false },
+      { t: "Granulomas caseosos: TB", ok: false },
+      { t: "Linfoma limitado al cuello", ok: false, exp: "Hay enfermedad infra y supradiafragmática." },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle con calma que la biopsia mostró un tipo de cáncer de los ganglios que suele responder muy bien al tratamiento",
+      tecnicismo: "Presenta linfoma de Hodgkin clásico variedad esclerosis nodular estadio III B",
+      plan: "Explicar que se le referirá a hematología para estudios y tratamiento, y que antes se puede hablar de preservar la fertilidad",
+      alarma: "Señalar signos de alarma: falta de aire, hinchazón de cara y cuello, fiebre alta",
+      extra: ["Ofrecer apoyo y preguntar con quién cuenta para acompañarla"],
+      falsa: "Decirle que es una infección y que tome antibiótico",
+    }),
+    verbaliza: [
+      "“Palpo todas las cadenas ganglionares en orden.”",
+      "“Ganglio supraclavicular de 3 cm, firme, ahulado e indoloro: es de alarma.”",
+      "“Tiene fiebre, sudoración nocturna y pérdida de peso: síntomas B.”",
+      "“El bazo es palpable.”",
+    ],
+  },
+});

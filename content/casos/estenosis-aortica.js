@@ -1,0 +1,165 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. */
+ECOE.register("casos", {
+  id: "estenosis-aortica",
+  sistema: "cardiovascular",
+  orden: 22,
+  titulo: "Desmayo al subir escaleras",
+  resumen: "Estación ECOE-MT: mujer de 76 años con dos episodios de síncope de esfuerzo y opresión torácica al caminar.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  paciente: {
+    nombre: "C.H.V., 76 años",
+    ficha: [["Sexo", "Femenino"], ["Ocupación", "Jubilada (maestra)"], ["Escolaridad", "Normal superior"], ["Vive en", "Con su hija"]],
+    motivo: "“Me he desmayado dos veces subiendo las escaleras de mi casa.”",
+    escenario: "Consulta externa. Llega acompañada de su hija.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Cómo fueron los desmayos?", a: "Dos episodios en 3 semanas, <b>siempre al subir escaleras</b>; pérdida de conciencia de segundos, recuperación completa sin confusión. Sin movimientos ni mordedura de lengua.", clave: true },
+    { cat: "sem", q: "¿Siente algo antes? ¿Algún otro síntoma con el esfuerzo?", a: "Mareo justo antes. Desde hace 6 meses <b>opresión en el pecho</b> y <b>falta de aire al caminar una cuadra</b>, que ceden al descansar.", clave: true },
+    { cat: "alarma", q: "¿Falta de aire acostada o en la noche? ¿Hinchazón de piernas?", a: "Usa <b>dos almohadas</b> desde hace un mes. Sin edema.", clave: true },
+    { cat: "alarma", q: "¿Palpitaciones antes del desmayo? ¿Se golpeó?", a: "Sin palpitaciones. Se raspó la rodilla en la segunda caída." },
+    { cat: "riesgo", q: "¿Enfermedades crónicas y medicamentos?", a: "<b>Hipertensión</b> e <b>hipercolesterolemia</b>; toma amlodipino y atorvastatina. Le dijeron hace años que tenía “un soplito”.", clave: true },
+    { cat: "riesgo", q: "¿Fiebre reumática en la infancia? ¿Tabaco?", a: "No recuerda fiebre reumática. Nunca fumó." },
+    { q: "¿Toma diuréticos o medicamentos para dormir?", a: "No." },
+  ],
+  signos: [
+    { l: "TA", v: "128/86", estado: "" },
+    { l: "FC", v: "74 lpm" },
+    { l: "FR", v: "18 rpm" },
+    { l: "Temp", v: "36.5 °C" },
+    { l: "SpO₂", v: "96 %" },
+    { l: "TA de pie (3 min)", v: "124/84" },
+  ],
+  signosNota: "Presión de pulso <b>estrecha</b> (42 mmHg) y <b>sin ortostatismo</b>: el síncope no es por hipotensión postural; con esfuerzo orienta a una causa cardiaca obstructiva.",
+  inspeccionGeneral: "Adulta mayor tranquila, sin disnea en reposo, sin cianosis.",
+  exploracion: {
+    regiones: [
+      {
+        id: "cuello",
+        nombre: "Cuello",
+        maniobras: [
+          { n: "Pulso carotídeo", fase: "P", rel: true, r: "<b>Pulso parvus et tardus</b>: pequeño y de ascenso lento." },
+          { n: "PVY", fase: "I", rel: false, r: "No ingurgitada." },
+          { n: "Auscultación carotídea", fase: "A", rel: true, r: "Soplo <b>transmitido</b> desde el foco aórtico en ambas carótidas." },
+        ],
+      },
+      {
+        id: "precordio",
+        nombre: "Precordio",
+        maniobras: [
+          { n: "Palpación del ápex", fase: "P", rel: true, r: "Ápex <b>sostenido</b>, no desplazado (hipertrofia concéntrica)." },
+          { n: "Frémito en el foco aórtico", fase: "P", rel: true, r: "<b>Frémito sistólico</b> en el 2º EIC derecho: soplo grado IV/VI." },
+          { n: "Auscultación del foco aórtico", fase: "A", rel: true, r: "<b>Soplo mesosistólico romboidal</b> rudo, IV/VI, en el foco aórtico, <b>irradiado a carótidas</b>." },
+          { n: "Segundo ruido", fase: "A", rel: true, r: "<b>A2 disminuido</b> (válvula rígida que casi no se mueve)." },
+          { n: "Auscultación del ápex en decúbito lateral", fase: "A", rel: false, r: "<b>R4</b>; sin retumbo diastólico." },
+        ],
+      },
+      {
+        id: "pulmon",
+        nombre: "Pulmones y periferia",
+        maniobras: [
+          { n: "Auscultación de bases pulmonares", fase: "A", rel: true, r: "Crepitantes finos escasos en ambas bases." },
+          { n: "Edema y pulsos periféricos", fase: "P", rel: false, r: "Sin edema; pulsos periféricos de baja amplitud." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome valvular: estenosis aórtica", ok: true, exp: "Soplo mesosistólico aórtico irradiado a carótidas, frémito, parvus et tardus, A2 ↓." },
+    { t: "Síncope de esfuerzo de origen cardiaco", ok: true, exp: "Al subir escaleras, sin pródromo vagal ni ortostatismo." },
+    { t: "Insuficiencia cardiaca izquierda incipiente", ok: true, exp: "Ortopnea de dos almohadas y crepitantes basales." },
+    { t: "Síncope por hipotensión ortostática", ok: false, exp: "La TA no cae al ponerse de pie." },
+    { t: "Crisis epiléptica", ok: false, exp: "Recuperación inmediata sin confusión ni mordedura." },
+  ],
+  diagnostico: [
+    { t: "Estenosis aórtica degenerativa calcificada grave sintomática", ok: true, exp: "Edad, tríada angina-síncope-disnea y soplo típico con A2 disminuido." },
+    { t: "Miocardiopatía hipertrófica obstructiva", ok: false, exp: "Se presenta en jóvenes, el pulso es bífido y el soplo aumenta con Valsalva; el A2 es normal." },
+    { t: "Insuficiencia mitral", ok: false, exp: "Sería holosistólico apical irradiado a la axila." },
+    { t: "Bloqueo AV completo", ok: false, exp: "FC 74 regular; el ECG lo confirmará." },
+  ],
+  estudios: [
+    { t: "Ecocardiograma transtorácico con Doppler", ok: true, resultado: "Válvula aórtica calcificada con apertura reducida: <b>área 0.7 cm²</b>, <b>velocidad máxima 4.6 m/s</b>, <b>gradiente medio 52 mmHg</b>. Hipertrofia concéntrica, FEVI 58 %." },
+    { t: "ECG", ok: true, resultado: "Ritmo sinusal, <b>hipertrofia del ventrículo izquierdo</b> con alteraciones de la repolarización." },
+    { t: "Radiografía de tórax", ok: true, resultado: "Silueta cardiaca normal; calcificación de la válvula aórtica en la lateral; redistribución vascular leve." },
+    { t: "Holter de 24 h", ok: false, exp: "Útil si se sospecha arritmia; aquí el soplo y el eco explican el síncope." },
+    { t: "Prueba de esfuerzo", ok: false, exp: "<b>Contraindicada</b> en estenosis aórtica grave sintomática." },
+    { t: "EEG", ok: false, exp: "El síncope no tiene datos de crisis epiléptica." },
+  ],
+  cierre: {
+    resumen: "<p>Mujer de 76 años con la <b>tríada angina, síncope y disnea de esfuerzo</b>. Pulso parvus et tardus, ápex sostenido, frémito y soplo mesosistólico aórtico irradiado a carótidas con <b>A2 disminuido</b>: <b>estenosis aórtica grave</b>, confirmada por eco (área 0.7 cm², velocidad 4.6 m/s). Al ser sintomática requiere reemplazo valvular.</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Pulso parvus et tardus", "Obstrucción a la salida del VI"],
+        ["Ápex sostenido no desplazado", "Hipertrofia concéntrica"],
+        ["Soplo mesosistólico aórtico con frémito, irradiado a carótidas", "Estenosis aórtica (grado ≥ IV)"],
+        ["A2 disminuido", "Estenosis grave (válvula rígida)"],
+      ],
+    },
+    perlas: [
+      "Una vez que aparecen <b>angina, síncope o disnea</b>, la estenosis aórtica grave sin tratamiento tiene mal pronóstico a corto plazo.",
+      "El soplo de estenosis aórtica se <b>irradia a carótidas</b>; el de insuficiencia mitral a la <b>axila</b>.",
+      "Un A2 que desaparece indica estenosis grave, aunque el soplo se vuelva más suave.",
+    ],
+    tratamiento: "<ul><li>Referencia a cardiología para <b>reemplazo valvular</b> (quirúrgico o TAVI según riesgo).</li><li>Evitar esfuerzos intensos y vasodilatadores potentes mientras tanto.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente femenina de 76 años con episodios de pérdida del estado de alerta. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle a ella (y a su hija) lo que voy a hacer, pedir permiso para auscultar su pecho y cuidar su privacidad"),
+    signosInterp: [
+      { t: "Signos estables, presión de pulso estrecha y sin ortostatismo: el síncope no es por hipotensión postural", ok: true },
+      { t: "Hipotensión ortostática que explica el síncope", ok: false, exp: "La TA de pie casi no cambia." },
+      { t: "Crisis hipertensiva", ok: false },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué estructura produce el soplo y dónde se escucha mejor?", ops: [
+        { t: "La válvula aórtica calcificada; foco aórtico (2º EIC derecho) con irradiación a carótidas siguiendo el flujo", ok: true },
+        { t: "La válvula mitral; ápex irradiado a la axila", ok: false },
+        { t: "La válvula tricúspide; borde esternal izquierdo bajo", ok: false },
+      ] },
+      { item: "B2", q: "¿Por qué se desmaya al subir escaleras?", ops: [
+        { t: "Con el esfuerzo los músculos dilatan sus vasos, pero la válvula estrecha no deja aumentar el gasto: cae la presión y el flujo cerebral", ok: true },
+        { t: "Por ansiedad al subir escaleras", ok: false },
+        { t: "Por una crisis convulsiva", ok: false, exp: "No hay confusión posictal." },
+      ] },
+      { item: "B3", q: "¿Qué factores se asocian a la estenosis aórtica degenerativa?", ops: [
+        { t: "Edad avanzada, hipertensión y dislipidemia: comparte mecanismos con la aterosclerosis", ok: true },
+        { t: "Tabaquismo activo como causa principal", ok: false, exp: "Nunca fumó." },
+        { t: "Fiebre reumática confirmada", ok: false, exp: "No hay antecedente y es más típica de la estenosis mitral." },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Confirmar con eco y referir para reemplazo valvular por ser sintomática; descartar arritmias como causa del síncope", ok: true },
+        { t: "Pedir una prueba de esfuerzo", ok: false, exp: "Contraindicada en EAo grave sintomática." },
+        { t: "Ajustar el antihipertensivo y citar en un año", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Miocardiopatía hipertrófica obstructiva", ok: true, exp: "Soplo sistólico que aumenta con Valsalva; el eco la distingue." },
+      { t: "Bloqueo AV o arritmia", ok: true, exp: "Causa de síncope de esfuerzo; ECG y Holter si persiste la duda." },
+      { t: "Hipotensión ortostática", ok: true, exp: "Se descartó con la TA de pie." },
+      { t: "Síncope vasovagal", ok: true, exp: "Tendría pródromo autonómico y desencadenante emocional o postural." },
+      { t: "Epilepsia", ok: false, exp: "Recuperación inmediata sin confusión." },
+      { t: "Insuficiencia aórtica", ok: false, exp: "Su soplo es diastólico con pulso saltón." },
+    ],
+    interpretacion: [
+      { t: "Eco con área 0.7 cm², velocidad 4.6 m/s y gradiente medio 52 mmHg: estenosis aórtica grave con FEVI conservada; ECG con hipertrofia del VI", ok: true },
+      { t: "Estenosis aórtica leve", ok: false, exp: "Grave es área &lt; 1 cm², velocidad ≥ 4 m/s o gradiente ≥ 40 mmHg." },
+      { t: "Insuficiencia cardiaca con FE reducida", ok: false, exp: "La FEVI es 58 %." },
+      { t: "Eco normal para su edad", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle que la válvula de salida de su corazón se endureció y se cerró, y por eso no llega suficiente sangre cuando hace esfuerzo",
+      tecnicismo: "Tiene estenosis aórtica grave con área valvular de 0.7 cm²",
+      plan: "Explicar que necesita valoración urgente por cardiología para cambiar la válvula",
+      alarma: "Señalar signos de alarma: desmayo, dolor de pecho o falta de aire en reposo o acostada",
+      extra: ["Recomendar evitar esfuerzos intensos y escaleras sin acompañante mientras la valora cardiología"],
+      falsa: "Decirle que son desmayos por la edad y que se pare despacio",
+    }),
+    verbaliza: [
+      "“El soplo es mesosistólico en el foco aórtico y se irradia a carótidas.”",
+      "“El pulso carotídeo es pequeño y tardío: parvus et tardus.”",
+      "“El A2 está disminuido: estenosis grave.”",
+      "“Tiene la tríada: angina, síncope y disnea.”",
+    ],
+  },
+});
