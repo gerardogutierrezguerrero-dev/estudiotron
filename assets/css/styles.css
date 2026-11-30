@@ -439,3 +439,30 @@ table.t tr:last-child td { border-bottom: none; }
 .sx-muestra { flex: none; width: 22px; height: 14px; border-radius: 4px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
 .sx-caso { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; border-left: 5px solid var(--accent); background: var(--accent-soft); }
 .sx-caso-lista { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- Modo juego (estación por texto libre) ---------- */
+.modo-tabs { margin-top: 4px; }
+.juego { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.jg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+  background: var(--surface-2); border-bottom: 1px solid var(--border); position: sticky; top: 0; }
+.jg-paso { font-weight: 800; color: var(--accent); }
+.jg-head .btn.small { padding: 6px 10px; font-size: .85rem; }
+.jg-log { display: flex; flex-direction: column; gap: 10px; padding: 14px; height: min(60vh, 560px); overflow-y: auto; }
+.jg-msg { max-width: 85%; padding: 9px 12px; border-radius: 12px; line-height: 1.45; background: var(--surface-2); border: 1px solid var(--border); }
+.jg-quien { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.jg-eval { align-self: center; max-width: 95%; background: transparent; border-style: dashed; }
+.jg-pac, .jg-acomp { align-self: flex-start; }
+.jg-acomp { border-left: 4px solid var(--warn); }
+.jg-yo { align-self: flex-end; background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.jg-yo .jg-quien { color: var(--accent); }
+.jg-tag { display: inline-block; font-weight: 700; margin-right: 4px; }
+.jg-tag::after { content: ":"; }
+.jg-signos { display: flex; flex-wrap: wrap; gap: 6px; }
+.jg-input { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border); background: var(--surface); }
+.jg-input input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+.jg-input input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.jg-transcripcion .jg-msg { margin: 8px 0; }
+@media (max-width: 600px) {
+  .jg-log { height: 58vh; padding: 10px; }
+  .jg-msg { max-width: 92%; }
+}

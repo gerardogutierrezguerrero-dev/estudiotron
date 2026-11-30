@@ -42,8 +42,8 @@ ECOE.register("casos", {
         nombre: "Piel y mucosas",
         orden: ["I", "P"],
         maniobras: [
-          { n: "Inspección de piel de tronco y extremidades", fase: "I", rel: true, r: "<b>Petequias</b> en ambas piernas y en el tronco, algunas confluentes en púrpura." },
-          { n: "Vitropresión de las lesiones", fase: "P", rel: true, r: "<b>No desaparecen</b> a la presión: púrpura (sangre fuera del vaso)." },
+          { n: "Inspección de piel de tronco y extremidades", k: ["inspecciono la piel", "inspeccion de piel", "reviso la piel", "observo la piel", "exploro la piel", "miro la piel", "busco petequias", "busco manchas", "reviso las manchas", "reviso las piernas", "piel del tronco", "lesiones de la piel"], fase: "I", rel: true, r: "<b>Petequias</b> en ambas piernas y en el tronco, algunas confluentes en púrpura." },
+          { n: "Vitropresión de las lesiones", k: ["vitropres", "diascop", "presiono las manchas", "presiono las lesiones", "presiono las petequias", "aprieto las manchas", "con un vidrio", "si desaparecen", "si blanquean", "si palidecen"], fase: "P", rel: true, r: "<b>No desaparecen</b> a la presión: púrpura (sangre fuera del vaso)." },
         ],
       },
       {
@@ -51,15 +51,15 @@ ECOE.register("casos", {
         nombre: "Neurológica",
         orden: ["M", "NC", "Mo", "S", "R"],
         maniobras: [
-          { n: "Nivel de conciencia y orientación (Glasgow)", fase: "M", rel: true, r: "Abre los ojos espontáneamente (4), <b>confuso</b> en tiempo (4), obedece (6): <b>Glasgow 14</b>." },
-          { n: "Pupilas y fondo de ojo", fase: "NC", rel: true, r: "Pupilas isocóricas y reactivas. <b>Sin papiledema</b>." },
-          { n: "Pares craneales III, IV, VI, VII", fase: "NC", rel: true, r: "Movimientos oculares completos; cara simétrica. Sin afección de pares." },
-          { n: "Rigidez de nuca", fase: "Mo", rel: true, r: "<b>Resistencia y dolor a la flexión pasiva</b> del cuello; la rotación está conservada." },
-          { n: "Fuerza en las 4 extremidades", fase: "Mo", rel: true, r: "5/5 simétrica: <b>sin déficit focal</b>." },
-          { n: "Sensibilidad", fase: "S", rel: false, r: "Sin alteraciones." },
-          { n: "Signo de Kernig", fase: "R", rel: true, r: "<b>Positivo</b>: dolor y resistencia al extender la rodilla con la cadera flexionada." },
-          { n: "Signo de Brudzinski", fase: "R", rel: true, r: "<b>Positivo</b>: flexiona caderas y rodillas al flexionarle el cuello." },
-          { n: "Reflejos y Babinski", fase: "R", rel: true, r: "Reflejos ++ simétricos; plantar flexor bilateral." },
+          { n: "Nivel de conciencia y orientación (Glasgow)", k: ["glasgow", "estado de alerta", "nivel de conciencia", "estado de conciencia", "estado mental", "orientacion", "esta orientado", "lo oriento", "orientado en tiempo", "que fecha es", "donde esta usted"], fase: "M", rel: true, r: "Abre los ojos espontáneamente (4), <b>confuso</b> en tiempo (4), obedece (6): <b>Glasgow 14</b>." },
+          { n: "Pupilas y fondo de ojo", k: ["pupilas", "fondo de ojo", "oftalmoscop", "papiledema", "reflejo fotomotor"], fase: "NC", rel: true, r: "Pupilas isocóricas y reactivas. <b>Sin papiledema</b>." },
+          { n: "Pares craneales III, IV, VI, VII", k: ["pares craneales", "nervios craneales", "movimientos oculares", "siga mi dedo", "sigue mi dedo", "simetria facial", "pares"], fase: "NC", rel: true, r: "Movimientos oculares completos; cara simétrica. Sin afección de pares." },
+          { n: "Rigidez de nuca", k: ["rigidez de nuca", "rigidez nucal", "flexiono el cuello", "flexion del cuello", "flexion pasiva", "nuca", "rigidez"], fase: "Mo", rel: true, r: "<b>Resistencia y dolor a la flexión pasiva</b> del cuello; la rotación está conservada." },
+          { n: "Fuerza en las 4 extremidades", k: ["fuerza", "fuerza muscular", "apriete mis manos", "daniels", "motor", "movilidad de las extremidades"], fase: "Mo", rel: true, r: "5/5 simétrica: <b>sin déficit focal</b>." },
+          { n: "Sensibilidad", k: ["sensibilidad", "sensitiv", "siente esto"], fase: "S", rel: false, r: "Sin alteraciones." },
+          { n: "Signo de Kernig", k: ["kernig", "kerning", "kernick"], fase: "R", rel: true, r: "<b>Positivo</b>: dolor y resistencia al extender la rodilla con la cadera flexionada." },
+          { n: "Signo de Brudzinski", k: ["brud"], fase: "R", rel: true, r: "<b>Positivo</b>: flexiona caderas y rodillas al flexionarle el cuello." },
+          { n: "Reflejos y Babinski", k: ["reflejos", "reflejo osteotend", "babinski", "rotuliano", "plantar", "martillo", "osteotendin"], fase: "R", rel: true, r: "Reflejos ++ simétricos; plantar flexor bilateral." },
         ],
       },
       {
@@ -67,16 +67,16 @@ ECOE.register("casos", {
         nombre: "Oídos y garganta (foco)",
         orden: ["I", "P"],
         maniobras: [
-          { n: "Otoscopia", fase: "I", rel: true, r: "Membranas timpánicas íntegras, nacaradas: sin otitis." },
-          { n: "Faringe", fase: "I", rel: false, r: "Ligeramente hiperémica." },
+          { n: "Otoscopia", k: ["otoscop", "oido", "oidos", "timpano", "conducto auditivo"], fase: "I", rel: true, r: "Membranas timpánicas íntegras, nacaradas: sin otitis." },
+          { n: "Faringe", k: ["faringe", "garganta", "boca", "abatelengua", "amigdal", "orofaringe"], fase: "I", rel: false, r: "Ligeramente hiperémica." },
         ],
       },
       {
         id: "torax",
         nombre: "Tórax y corazón",
         maniobras: [
-          { n: "Auscultación pulmonar", fase: "A", rel: false, r: "Murmullo vesicular normal." },
-          { n: "Auscultación cardiaca", fase: "A", rel: false, r: "Taquicardia rítmica, sin soplos." },
+          { n: "Auscultación pulmonar", k: ["pulmon", "pulmones", "campos pulmonares", "ausculto el torax", "torax", "murmullo"], fase: "A", rel: false, r: "Murmullo vesicular normal." },
+          { n: "Auscultación cardiaca", k: ["corazon", "ruidos cardiacos", "ausculto el corazon", "precordio", "focos"], fase: "A", rel: false, r: "Taquicardia rítmica, sin soplos." },
         ],
       },
     ],
@@ -121,6 +121,860 @@ ECOE.register("casos", {
       "Indicaciones de TC antes de la punción: alteración de conciencia, déficit focal, papiledema, crisis convulsivas, inmunosupresión.",
     ],
     tratamiento: "<ul><li>Hemocultivos y <b>antibiótico empírico inmediato</b>: ceftriaxona + vancomicina (± ampicilina si &gt; 50 años o inmunosupresión).</li><li>Dexametasona antes o junto con la primera dosis.</li><li>Reanimación con líquidos; vigilancia de choque.</li><li><b>Profilaxis a contactos cercanos</b> (rifampicina, ciprofloxacino o ceftriaxona); aislamiento por gotas las primeras 24 h; notificación epidemiológica.</li></ul>",
+  },
+  juego: {
+    "paciente": "Paciente (Daniel)",
+    "acompanante": "Compañero de cuarto",
+    "saludo": "Hola… (habla despacio, con los ojos entrecerrados).",
+    "identidad": "Daniel Ramírez Mora… tengo 19 años.",
+    "abierta": "Me duele muchísimo la cabeza desde ayer, tengo calentura y no aguanto la luz.",
+    "preparar": "El paciente asiente y se acomoda; le cuesta mover el cuello.",
+    "dudas": "¿Me voy a poner bien? ¿Mis compañeros se pueden contagiar?",
+    "cierreResp": "Está bien, doctor… me da miedo, pero sí, quiero que me atiendan.",
+    "preguntas": [
+      {
+        "k": [
+          "desde cuando",
+          "hace cuanto",
+          "cuando empez",
+          "cuando inici",
+          "cuando comenz",
+          "como empez",
+          "como inici",
+          "como comenz",
+          "de repente",
+          "de golpe",
+          "subit",
+          "poco a poco",
+          "tiempo de evolucion"
+        ],
+        "q": "Inicio y tiempo de evolución",
+        "a": "Empezó ayer como a las 6 de la tarde, hace como 18 horas. Fue aumentando <b>poco a poco</b>, no de golpe.",
+        "cat": "sem",
+        "clave": true
+      },
+      {
+        "k": [
+          "donde le duele",
+          "donde duele",
+          "en que parte",
+          "que parte",
+          "localiz",
+          "senale",
+          "duele la cabeza",
+          "de que lado",
+          "toda la cabeza"
+        ],
+        "q": "Localización",
+        "a": "Me duele <b>toda la cabeza</b>, pero más atrás, en la nuca.",
+        "cat": "sem",
+        "clave": true
+      },
+      {
+        "k": [
+          "como es el dolor",
+          "que tipo de dolor",
+          "como siente el dolor",
+          "como describe",
+          "describa",
+          "punzante",
+          "opresivo",
+          "pulsatil",
+          "le late",
+          "caracter"
+        ],
+        "q": "Carácter",
+        "a": "Como si me fuera a <b>explotar</b>… me late.",
+        "cat": "sem",
+        "clave": true
+      },
+      {
+        "k": [
+          "del 1 al 10",
+          "del uno al diez",
+          "que tan fuerte",
+          "intensidad",
+          "escala",
+          "cuanto le duele",
+          "que tanto le duele",
+          "que tanto duele"
+        ],
+        "q": "Intensidad",
+        "a": "Un <b>9</b>… es el peor dolor que he tenido.",
+        "cat": "sem",
+        "clave": true
+      },
+      {
+        "k": [
+          "se corre",
+          "se va a",
+          "irradi",
+          "se extiende",
+          "se mueve a otro",
+          "se pasa a"
+        ],
+        "q": "Irradiación",
+        "a": "Se me baja a la nuca y al cuello.",
+        "cat": "sem"
+      },
+      {
+        "k": [
+          "que lo empeora",
+          "empeora",
+          "mejora",
+          "empeora con",
+          "lo aumenta",
+          "aumenta con",
+          "agrav",
+          "que lo mejora",
+          "mejora con",
+          "lo alivia",
+          "alivia",
+          "atenu",
+          "con que se quita",
+          "algo lo quita"
+        ],
+        "q": "Agravantes y atenuantes",
+        "a": "Me duele más cuando <b>muevo el cuello</b> y con la <b>luz</b>. Nada me lo quita; tomé paracetamol y no sirvió.",
+        "cat": "sem",
+        "clave": true
+      },
+      {
+        "k": [
+          "ha cambiado",
+          "ha empeorado",
+          "evolucion",
+          "va igual",
+          "sigue igual",
+          "es constante",
+          "todo el tiempo",
+          "va y viene"
+        ],
+        "q": "Evolución",
+        "a": "Cada vez está <b>peor</b>; no se me quita en ningún momento.",
+        "cat": "sem"
+      },
+      {
+        "k": [
+          "le habia pasado",
+          "le ha pasado antes",
+          "antes le",
+          "dolores de cabeza antes",
+          "migrana",
+          "suele tener dolor",
+          "dolor de cabeza frecuente"
+        ],
+        "q": "Episodios previos",
+        "a": "No, casi nunca me duele la cabeza.",
+        "cat": "sem"
+      },
+      {
+        "k": [
+          "fiebre",
+          "calentura",
+          "temperatura alta",
+          "ha tenido temperatura",
+          "tenido temperatura",
+          "escalofri",
+          "se ha sentido caliente"
+        ],
+        "q": "Fiebre",
+        "a": "Sí, <b>calentura</b> desde ayer, junto con el dolor; anoche temblaba de frío.",
+        "cat": "alarma",
+        "clave": true
+      },
+      {
+        "k": [
+          "vomit",
+          "nausea",
+          "asco",
+          "devuel",
+          "ganas de vomitar"
+        ],
+        "q": "Vómito",
+        "a": "Sí, he <b>vomitado 3 veces</b>; salió con fuerza, de golpe.",
+        "cat": "alarma",
+        "clave": true
+      },
+      {
+        "k": [
+          "luz",
+          "foto",
+          "le molesta la luz",
+          "claridad",
+          "molestia con la luz"
+        ],
+        "q": "Fotofobia",
+        "a": "Sí, la <b>luz me molesta muchísimo</b>.",
+        "cat": "alarma",
+        "clave": true
+      },
+      {
+        "k": [
+          "confus",
+          "somnol",
+          "dormido",
+          "sueno",
+          "despierto",
+          "desorient",
+          "comportamiento",
+          "comportado",
+          "raro",
+          "alerta",
+          "conciencia",
+          "como lo ha visto",
+          "lo ha notado",
+          "ha notado algo"
+        ],
+        "q": "Somnolencia o confusión",
+        "a": "Desde la mañana lo veo <b>más dormido</b>; tarda en contestar y se le olvida dónde deja las cosas.",
+        "cat": "alarma",
+        "clave": true,
+        "quien": "acomp"
+      },
+      {
+        "k": [
+          "mancha",
+          "puntos",
+          "puntitos",
+          "ronch",
+          "erupcion",
+          "sarpullido",
+          "algo en la piel",
+          "piel",
+          "moreton",
+          "petequ",
+          "granitos"
+        ],
+        "q": "Lesiones en la piel",
+        "a": "En la mañana le vi unos <b>puntitos rojos en las piernas</b>; ahora tiene más.",
+        "cat": "alarma",
+        "clave": true,
+        "quien": "acomp"
+      },
+      {
+        "k": [
+          "convuls",
+          "ataque",
+          "crisis",
+          "se ha desmay",
+          "desmay",
+          "perdio el conocimiento",
+          "se ha caido"
+        ],
+        "q": "Convulsiones o desmayo",
+        "a": "No, eso no.",
+        "cat": "alarma"
+      },
+      {
+        "k": [
+          "debilidad",
+          "fuerza",
+          "no puede mover",
+          "hormigue",
+          "adormec",
+          "entumi",
+          "paraliz"
+        ],
+        "q": "Debilidad o adormecimiento",
+        "a": "No, puedo mover todo bien.",
+        "cat": "alarma"
+      },
+      {
+        "k": [
+          "vision",
+          "ve doble",
+          "borros",
+          "ve bien",
+          "dificultad para hablar",
+          "habla",
+          "lengua trab"
+        ],
+        "q": "Visión y habla",
+        "a": "Veo bien; solo me molesta la luz.",
+        "cat": "alarma"
+      },
+      {
+        "k": [
+          "cuello",
+          "nuca",
+          "rigidez",
+          "rigido",
+          "tieso",
+          "mover el cuello"
+        ],
+        "q": "Cuello rígido",
+        "a": "Sí, tengo el <b>cuello muy duro</b>; me duele si agacho la cabeza.",
+        "cat": "alarma"
+      },
+      {
+        "k": [
+          "golpe",
+          "traumat",
+          "se pego",
+          "se cayo",
+          "caida",
+          "accidente"
+        ],
+        "q": "Traumatismo",
+        "a": "No me he golpeado.",
+        "cat": "alarma"
+      },
+      {
+        "k": [
+          "oido",
+          "sinusitis",
+          "senos paranasales",
+          "garganta",
+          "dientes",
+          "muela",
+          "secrecion",
+          "catarro",
+          "tos",
+          "moco"
+        ],
+        "q": "Infecciones de oído, senos o garganta",
+        "a": "Nada de oídos ni de dientes. Tuve la garganta un poco irritada hace 3 días.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "donde vive",
+          "con quien vive",
+          "vive solo",
+          "vive con",
+          "casa",
+          "residencia",
+          "comparte cuarto",
+          "cuantas personas",
+          "hacinamiento",
+          "dormitorio",
+          "vivienda"
+        ],
+        "q": "Vivienda y convivencia",
+        "a": "Vivimos en la <b>residencia de la universidad</b>; somos <b>3 por cuarto</b>.",
+        "cat": "riesgo",
+        "clave": true,
+        "quien": "acomp"
+      },
+      {
+        "k": [
+          "alguien enfermo",
+          "alguien mas",
+          "alguien cerca",
+          "enfermo cerca",
+          "contacto",
+          "otra persona",
+          "companero enfermo",
+          "familiar enfermo",
+          "gripa",
+          "alguien con",
+          "alguien ha estado enfermo",
+          "alguien de su"
+        ],
+        "q": "Contactos enfermos",
+        "a": "Otro compañero del cuarto tuvo una <b>gripa fuerte</b> la semana pasada.",
+        "cat": "riesgo",
+        "clave": true,
+        "quien": "acomp"
+      },
+      {
+        "k": [
+          "vacun",
+          "esquema",
+          "cartilla",
+          "inmuniz"
+        ],
+        "q": "Vacunas",
+        "a": "No sé bien… creo que me faltan algunas; no sé si me pusieron la del <b>meningococo</b>.",
+        "cat": "riesgo",
+        "clave": true
+      },
+      {
+        "k": [
+          "enfermedad",
+          "enfermedades",
+          "cronic",
+          "diabet",
+          "hipertens",
+          "padece",
+          "antecedentes personales",
+          "antecedentes patologicos",
+          "vih",
+          "inmuno",
+          "defensas bajas",
+          "cirug",
+          "operado",
+          "hospitaliz"
+        ],
+        "q": "Enfermedades y cirugías",
+        "a": "No tengo ninguna enfermedad ni me han operado.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "medicamento",
+          "medicina",
+          "pastilla",
+          "ha tomado",
+          "toma algo",
+          "tomo algo",
+          "tratamiento",
+          "paracetamol",
+          "antibiotic",
+          "automedic"
+        ],
+        "q": "Medicamentos",
+        "a": "Solo paracetamol ayer y hoy, y no me hizo nada. Ningún antibiótico.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "alerg"
+        ],
+        "q": "Alergias",
+        "a": "No que yo sepa.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "fuma",
+          "tabaco",
+          "cigarr",
+          "alcohol",
+          "bebidas",
+          "toma bebidas",
+          "drogas",
+          "marihuana",
+          "sustancias",
+          "cerveza",
+          "toxicoman"
+        ],
+        "q": "Tabaco, alcohol y drogas",
+        "a": "Fumo poco, solo en fiestas; alcohol los fines de semana. Drogas no.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "viaj",
+          "salio de la ciudad"
+        ],
+        "q": "Viajes",
+        "a": "No he viajado.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "sexual",
+          "relaciones",
+          "pareja",
+          "condon"
+        ],
+        "q": "Vida sexual",
+        "a": "Tengo novia; usamos condón.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "familia",
+          "papas",
+          "padres",
+          "heredit",
+          "antecedentes familiares",
+          "familiares"
+        ],
+        "q": "Antecedentes familiares",
+        "a": "Mis papás están sanos.",
+        "cat": "riesgo"
+      },
+      {
+        "k": [
+          "diarrea",
+          "dolor de estomago",
+          "dolor abdominal",
+          "panza",
+          "estomago",
+          "abdomen",
+          "orinar",
+          "orina"
+        ],
+        "q": "Síntomas digestivos y urinarios",
+        "a": "No tengo diarrea ni molestias para orinar.",
+        "cat": "alarma"
+      },
+      {
+        "k": [
+          "apago la luz",
+          "apagar la luz",
+          "bajo la luz",
+          "bajar la luz",
+          "luz tenue",
+          "cerrar la cortina",
+          "cierro la cortina"
+        ],
+        "q": "Bajar la luz por la fotofobia",
+        "a": "Gracias… así está mejor."
+      }
+    ],
+    "estudios": [
+      [
+        "hemocult",
+        "cultivo de sangre",
+        "cultivos de sangre"
+      ],
+      [
+        "biometr",
+        "bh",
+        "hemograma",
+        "pcr",
+        "proteina c reactiva",
+        "leucocitos"
+      ],
+      [
+        "tomograf",
+        "tac",
+        "tc"
+      ],
+      [
+        "puncion lumbar",
+        "puncion",
+        "lcr",
+        "liquido cefalorraquideo",
+        "citoquimico"
+      ],
+      [
+        "electroencefal",
+        "eeg"
+      ],
+      [
+        "resonancia",
+        "rm",
+        "irm",
+        "rmn"
+      ]
+    ],
+    "estudiosMin": 3,
+    "estudiosClave": [
+      3
+    ],
+    "tecnicismos": [
+      "meningitis bacter",
+      "sindrome meninge",
+      "pleocitosis",
+      "lcr",
+      "neisseria",
+      "meningococ",
+      "diplococ",
+      "sepsis",
+      "kernig",
+      "brudz",
+      "glasgow",
+      "hipoglucorraq",
+      "subaracnoid"
+    ],
+    "criterios": {
+      "A2": {
+        "min": 3,
+        "grupos": [
+          {
+            "t": "Fiebre",
+            "k": [
+              "fiebre",
+              "febril",
+              "hipertermia",
+              "39"
+            ]
+          },
+          {
+            "t": "Taquicardia",
+            "k": [
+              "taquicard"
+            ]
+          },
+          {
+            "t": "Taquipnea",
+            "k": [
+              "taquipn",
+              "polipn"
+            ]
+          },
+          {
+            "t": "Respuesta inflamatoria / sepsis; TA en límite bajo",
+            "k": [
+              "sepsis",
+              "septic",
+              "respuesta inflamatoria",
+              "sirs",
+              "choque",
+              "hipotens",
+              "presion baja",
+              "limite bajo",
+              "indice de choque"
+            ]
+          }
+        ]
+      },
+      "B1": {
+        "min": 1,
+        "grupos": [
+          {
+            "t": "Las meninges / el espacio subaracnoideo están inflamados",
+            "k": [
+              "meninge",
+              "meninges",
+              "aracnoid",
+              "piamadre",
+              "pia madre",
+              "duramadre",
+              "espacio subaracnoid"
+            ]
+          }
+        ]
+      },
+      "B2": {
+        "min": 2,
+        "mismoMensaje": true,
+        "grupos": [
+          {
+            "t": "El síntoma cardinal (cefalea con fotofobia y vómito)",
+            "k": [
+              "cefalea",
+              "dolor de cabeza",
+              "fotofob",
+              "vomit"
+            ]
+          },
+          {
+            "t": "se explica por los signos meníngeos (rigidez, Kernig, Brudzinski)",
+            "k": [
+              "rigidez",
+              "kernig",
+              "brud",
+              "signos meninge",
+              "irritacion meninge"
+            ]
+          }
+        ]
+      },
+      "B3": {
+        "min": 2,
+        "mismoMensaje": true,
+        "grupos": [
+          {
+            "t": "Vivir en una residencia con contactos enfermos (hacinamiento)",
+            "k": [
+              "residencia",
+              "hacinamiento",
+              "vive con",
+              "comunidad cerrada",
+              "companeros de cuarto",
+              "convivencia",
+              "contacto"
+            ]
+          },
+          {
+            "t": "facilita la transmisión por gotas del meningococo / falta de vacuna",
+            "k": [
+              "transmi",
+              "contagi",
+              "gotas",
+              "meningococ",
+              "neisseria",
+              "coloniza",
+              "vacuna"
+            ]
+          }
+        ]
+      },
+      "B4": {
+        "min": 2,
+        "grupos": [
+          {
+            "t": "Plantearlo como urgencia",
+            "k": [
+              "urgen",
+              "prioridad",
+              "prioritario",
+              "emergen",
+              "grave",
+              "inmediat"
+            ]
+          },
+          {
+            "t": "Hemocultivos y antibiótico sin retrasarlo",
+            "k": [
+              "antibiot",
+              "hemocult"
+            ]
+          },
+          {
+            "t": "Descartar diferenciales graves (HSA, encefalitis)",
+            "k": [
+              "descart",
+              "diferencial",
+              "hemorragia subaracnoid",
+              "encefalitis"
+            ]
+          }
+        ]
+      },
+      "C1": {
+        "min": 1,
+        "grupos": [
+          {
+            "t": "Síndrome meníngeo",
+            "k": [
+              "sindrome meninge",
+              "meningeo",
+              "irritacion meninge"
+            ]
+          }
+        ]
+      },
+      "C2": {
+        "min": 1,
+        "grupos": [
+          {
+            "t": "Meningitis bacteriana",
+            "k": [
+              "meningitis bacter",
+              "bacteriana"
+            ]
+          },
+          {
+            "t": "Probable meningococo (Neisseria meningitidis)",
+            "k": [
+              "meningococ",
+              "neisseria"
+            ]
+          }
+        ]
+      },
+      "C3": {
+        "min": 2,
+        "grupos": [
+          {
+            "t": "Hemorragia subaracnoidea",
+            "k": [
+              "hemorragia subaracnoid",
+              "hsa",
+              "aneurism"
+            ]
+          },
+          {
+            "t": "Encefalitis (herpética)",
+            "k": [
+              "encefalitis"
+            ]
+          },
+          {
+            "t": "Meningitis viral",
+            "k": [
+              "meningitis viral",
+              "viral",
+              "aseptica"
+            ]
+          },
+          {
+            "t": "Absceso cerebral",
+            "k": [
+              "absceso"
+            ]
+          }
+        ]
+      },
+      "C5": {
+        "min": 2,
+        "grupos": [
+          {
+            "t": "LCR bacteriano: turbio, neutrófilos, glucosa baja y proteínas altas",
+            "k": [
+              "neutrofil",
+              "polimorfonucle",
+              "glucosa baja",
+              "hipoglucorraq",
+              "proteinas altas",
+              "hiperproteinorraq",
+              "pleocitosis",
+              "turbio"
+            ]
+          },
+          {
+            "t": "Gram con diplococos gramnegativos: meningococo",
+            "k": [
+              "diplococ",
+              "gram negativ",
+              "gramnegativ",
+              "meningococ",
+              "neisseria"
+            ]
+          },
+          {
+            "t": "Leucocitosis con neutrofilia y PCR alta",
+            "k": [
+              "leucocitosis",
+              "neutrofilia",
+              "pcr alta",
+              "pcr elevada"
+            ]
+          }
+        ]
+      },
+      "D4": {
+        "min": 3,
+        "grupos": [
+          {
+            "t": "Impresión en palabras sencillas: una infección de las membranas que cubren el cerebro",
+            "k": [
+              "infeccion de las membranas",
+              "infeccion membranas",
+              "infeccion del cerebro",
+              "infeccion en el cerebro",
+              "infeccion de las capas",
+              "infeccion meninges",
+              "membranas que cubren",
+              "capas que cubren"
+            ]
+          },
+          {
+            "t": "Hospitalización y valoración urgente en segundo nivel",
+            "k": [
+              "hospital",
+              "internar",
+              "internarlo",
+              "quedarse",
+              "segundo nivel",
+              "especialista",
+              "referir",
+              "referirlo",
+              "trasladar",
+              "ingres"
+            ]
+          },
+          {
+            "t": "Signos de alarma (más somnolencia, convulsiones, manchas que crecen)",
+            "k": [
+              "alarma",
+              "mas dormido",
+              "convuls",
+              "manchas crecen",
+              "si empeora",
+              "avise"
+            ]
+          },
+          {
+            "t": "Recomendación: sus compañeros de cuarto deben recibir profilaxis",
+            "k": [
+              "companeros",
+              "contactos",
+              "profilaxis",
+              "amigos",
+              "quienes viven"
+            ]
+          }
+        ]
+      }
+    }
   },
   estacion: {
     puerta: "Paciente masculino de 19 años que acude a urgencias por cefalea y fiebre. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique al paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",

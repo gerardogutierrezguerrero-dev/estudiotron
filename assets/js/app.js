@@ -45,7 +45,7 @@
       <span class="chip">${ECOE.sistemas[s.sistema]?.titulo || ""}</span>${bestChip("quiz.sx-" + s.id)}</a>`;
   const cardCaso = c => `<a class="card" href="#/ecoe/caso/${c.id}">
       ${Icon.tile("patient")}<h3>${c.titulo}</h3><p class="muted small">${c.resumen}</p>
-      ${c.estacion ? `<span class="chip accent">ECOE-MT</span>` : ""}<span class="chip">${ECOE.sistemas[c.sistema]?.titulo || ""}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
+      ${c.estacion ? `<span class="chip accent">ECOE-MT</span>` : ""}${c.juego ? `<span class="chip ok">Juego</span>` : ""}<span class="chip">${ECOE.sistemas[c.sistema]?.titulo || ""}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
 
   const cardDiferencial = d => `<a class="card card-dif" href="#/ecoe/diferencial/${d.id}">
       ${Icon.tile("target")}<h3>${d.titulo}</h3><p class="muted small">${d.resumen}</p>
@@ -410,7 +410,7 @@
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["ECOE", "#/ecoe"], ["Casos", "#/ecoe/casos"], [c.titulo]])}
       <div class="page-head">${Icon.tile("patient", "lg")}<div><h1>${c.titulo}</h1><span class="chip">${c.dificultad}</span>
       <span class="chip">${c.fuente}</span></div></div><div id="caso"></div>`;
-    Caso.mount(document.getElementById("caso"), c);
+    Juego.vista(document.getElementById("caso"), c);
   }
 
   /* ---------- Router ---------- */

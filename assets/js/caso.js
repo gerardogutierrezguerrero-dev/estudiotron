@@ -10,6 +10,25 @@ window.Caso = (() => {
   const ORDEN_IPPA = ["I", "P", "Pe", "A"];
   const LIMITE = 10 * 60; // segundos por estación
 
+  // Cierre del caso (resumen, hallazgos, perlas y síndrome). Compartido con el modo juego (juego.js).
+  function cierreHTML(caso) {
+    const c = caso.cierre;
+    return `<h2>Cierre del caso</h2>
+      <div class="box">${c.resumen}</div>
+      ${c.hallazgos ? `<h3 style="margin-top:16px">Hallazgos que debías encontrar</h3>${C.tabla(c.hallazgos)}` : ""}
+      ${c.perlas ? `<div class="callout ok"><b>Perlas ECOE</b>${C.list(c.perlas)}</div>` : ""}
+      ${sxDelCaso(caso)}`;
+  }
+
+  // Síndromes de «Por síndrome» que manifiesta la enfermedad del caso (enlazados si su página existe).
+  function sxDelCaso(caso) {
+    if (!caso.sxClave?.length) return "";
+    const tit = id => ECOE.sindromes[id]?.titulo || ECOE.sindromesInfo?.[id] || id;
+    return `<div class="box sx-caso"><div><b>Síndrome que manifiesta esta enfermedad</b>
+      <div class="sx-caso-lista">${caso.sxClave.map(id => ECOE.sindromes[id]
+        ? `<a class="chip accent" href="#/ecoe/sindrome/${id}">${tit(id)}</a>` : `<span class="chip accent">${tit(id)}</span>`).join(" ")}</div></div></div>`;
+  }
+
   function mount(el, caso) {
     const est = caso.estacion || null;
     const ETAPAS = est
@@ -251,23 +270,7 @@ window.Caso = (() => {
       return k > -1 ? `Paso ${k + 1}: ${ECOE.mt.secuencia[k].titulo}` : "Durante toda la estación";
     }
 
-    function cierreCaso() {
-      const c = caso.cierre;
-      return `<h2>Cierre del caso</h2>
-        <div class="box">${c.resumen}</div>
-        ${c.hallazgos ? `<h3 style="margin-top:16px">Hallazgos que debías encontrar</h3>${C.tabla(c.hallazgos)}` : ""}
-        ${c.perlas ? `<div class="callout ok"><b>Perlas ECOE</b>${C.list(c.perlas)}</div>` : ""}
-        ${sxDelCaso()}`;
-    }
-
-    // Síndromes de «Por síndrome» que manifiesta la enfermedad del caso (enlazados si su página existe).
-    function sxDelCaso() {
-      if (!caso.sxClave?.length) return "";
-      const tit = id => ECOE.sindromes[id]?.titulo || ECOE.sindromesInfo?.[id] || id;
-      return `<div class="box sx-caso"><div><b>Síndrome que manifiesta esta enfermedad</b>
-        <div class="sx-caso-lista">${caso.sxClave.map(id => ECOE.sindromes[id]
-          ? `<a class="chip accent" href="#/ecoe/sindrome/${id}">${tit(id)}</a>` : `<span class="chip accent">${tit(id)}</span>`).join(" ")}</div></div></div>`;
-    }
+    const cierreCaso = () => cierreHTML(caso);
 
     function eResultado() {
       const bar = (l, v) => `<div style="margin:6px 0"><div class="small">${l} · ${Math.round(v * 100)}%</div><div class="progress"><div style="width:${v * 100}%"></div></div></div>`;
@@ -351,5 +354,5 @@ window.Caso = (() => {
     render();
   }
 
-  return { mount };
+  return { mount, cierreHTML, ORDEN_IPPA };
 })();
