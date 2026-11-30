@@ -450,7 +450,14 @@ table.t tr:last-child td { border-bottom: none; }
 .jg-log { display: flex; flex-direction: column; gap: 10px; padding: 14px; height: min(60vh, 560px); overflow-y: auto; }
 .jg-msg { max-width: 85%; padding: 9px 12px; border-radius: 12px; line-height: 1.45; background: var(--surface-2); border: 1px solid var(--border); }
 .jg-quien { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-.jg-eval { align-self: center; max-width: 95%; background: transparent; border-style: dashed; }
+.jg-escena { align-self: center; max-width: 95%; background: transparent; border-style: dashed; }
+.jg-dato { align-self: center; width: 95%; max-width: 95%; background: var(--surface); border-left: 4px solid var(--accent); }
+.jg-dato .jg-quien { color: var(--accent); }
+.jg-dato ul { margin: 4px 0 0; padding-left: 18px; }
+.jg-dato ul ul { margin-top: 2px; }
+.jg-dato p { margin: 0 0 4px; }
+.jg-ayuda { align-self: center; max-width: 95%; background: transparent; border: none; color: var(--muted); font-size: .85rem; font-style: italic; padding: 2px 8px; }
+.jg-acc { display: block; margin-top: 4px; font-size: .72rem; color: var(--ok); font-weight: 700; }
 .jg-pac, .jg-acomp { align-self: flex-start; }
 .jg-acomp { border-left: 4px solid var(--warn); }
 .jg-yo { align-self: flex-end; background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }

@@ -42,8 +42,8 @@ ECOE.register("casos", {
         nombre: "Piel y mucosas",
         orden: ["I", "P"],
         maniobras: [
-          { n: "Inspección de piel de tronco y extremidades", k: ["inspecciono la piel", "inspeccion de piel", "reviso la piel", "observo la piel", "exploro la piel", "miro la piel", "busco petequias", "busco manchas", "reviso las manchas", "reviso las piernas", "piel del tronco", "lesiones de la piel"], fase: "I", rel: true, r: "<b>Petequias</b> en ambas piernas y en el tronco, algunas confluentes en púrpura." },
-          { n: "Vitropresión de las lesiones", k: ["vitropres", "diascop", "presiono las manchas", "presiono las lesiones", "presiono las petequias", "aprieto las manchas", "con un vidrio", "si desaparecen", "si blanquean", "si palidecen"], fase: "P", rel: true, r: "<b>No desaparecen</b> a la presión: púrpura (sangre fuera del vaso)." },
+          { n: "Inspección de piel de tronco y extremidades", jg: ["piel.I", "extremidades.I"], fase: "I", rel: true, r: "<b>Petequias</b> en ambas piernas y en el tronco, algunas confluentes en púrpura." },
+          { n: "Vitropresión de las lesiones", jg: ["e:vitropresion"], fase: "P", rel: true, r: "<b>No desaparecen</b> a la presión: púrpura (sangre fuera del vaso)." },
         ],
       },
       {
@@ -51,15 +51,15 @@ ECOE.register("casos", {
         nombre: "Neurológica",
         orden: ["M", "NC", "Mo", "S", "R"],
         maniobras: [
-          { n: "Nivel de conciencia y orientación (Glasgow)", k: ["glasgow", "estado de alerta", "nivel de conciencia", "estado de conciencia", "estado mental", "orientacion", "esta orientado", "lo oriento", "orientado en tiempo", "que fecha es", "donde esta usted"], fase: "M", rel: true, r: "Abre los ojos espontáneamente (4), <b>confuso</b> en tiempo (4), obedece (6): <b>Glasgow 14</b>." },
-          { n: "Pupilas y fondo de ojo", k: ["pupilas", "fondo de ojo", "oftalmoscop", "papiledema", "reflejo fotomotor"], fase: "NC", rel: true, r: "Pupilas isocóricas y reactivas. <b>Sin papiledema</b>." },
-          { n: "Pares craneales III, IV, VI, VII", k: ["pares craneales", "nervios craneales", "movimientos oculares", "siga mi dedo", "sigue mi dedo", "simetria facial", "pares"], fase: "NC", rel: true, r: "Movimientos oculares completos; cara simétrica. Sin afección de pares." },
-          { n: "Rigidez de nuca", k: ["rigidez de nuca", "rigidez nucal", "flexiono el cuello", "flexion del cuello", "flexion pasiva", "nuca", "rigidez"], fase: "Mo", rel: true, r: "<b>Resistencia y dolor a la flexión pasiva</b> del cuello; la rotación está conservada." },
-          { n: "Fuerza en las 4 extremidades", k: ["fuerza", "fuerza muscular", "apriete mis manos", "daniels", "motor", "movilidad de las extremidades"], fase: "Mo", rel: true, r: "5/5 simétrica: <b>sin déficit focal</b>." },
-          { n: "Sensibilidad", k: ["sensibilidad", "sensitiv", "siente esto"], fase: "S", rel: false, r: "Sin alteraciones." },
-          { n: "Signo de Kernig", k: ["kernig", "kerning", "kernick"], fase: "R", rel: true, r: "<b>Positivo</b>: dolor y resistencia al extender la rodilla con la cadera flexionada." },
-          { n: "Signo de Brudzinski", k: ["brud"], fase: "R", rel: true, r: "<b>Positivo</b>: flexiona caderas y rodillas al flexionarle el cuello." },
-          { n: "Reflejos y Babinski", k: ["reflejos", "reflejo osteotend", "babinski", "rotuliano", "plantar", "martillo", "osteotendin"], fase: "R", rel: true, r: "Reflejos ++ simétricos; plantar flexor bilateral." },
+          { n: "Nivel de conciencia y orientación (Glasgow)", jg: ["neuro.M"], fase: "M", rel: true, r: "Abre los ojos espontáneamente (4), <b>confuso</b> en tiempo (4), obedece (6): <b>Glasgow 14</b>." },
+          { n: "Pupilas y fondo de ojo", jg: ["e:fondo"], fase: "NC", rel: true, r: "Pupilas isocóricas y reactivas. <b>Sin papiledema</b>." },
+          { n: "Pares craneales III, IV, VI, VII", jg: ["neuro.NC"], fase: "NC", rel: true, r: "Movimientos oculares completos; cara simétrica. Sin afección de pares." },
+          { n: "Rigidez de nuca", jg: ["e:rigidez"], fase: "Mo", rel: true, r: "<b>Resistencia y dolor a la flexión pasiva</b> del cuello; la rotación está conservada." },
+          { n: "Fuerza en las 4 extremidades", jg: ["neuro.Mo"], fase: "Mo", rel: true, r: "5/5 simétrica: <b>sin déficit focal</b>." },
+          { n: "Sensibilidad", jg: ["neuro.S"], fase: "S", rel: false, r: "Sin alteraciones." },
+          { n: "Signo de Kernig", jg: ["e:kernig"], fase: "R", rel: true, r: "<b>Positivo</b>: dolor y resistencia al extender la rodilla con la cadera flexionada." },
+          { n: "Signo de Brudzinski", jg: ["e:brudzinski"], fase: "R", rel: true, r: "<b>Positivo</b>: flexiona caderas y rodillas al flexionarle el cuello." },
+          { n: "Reflejos y Babinski", jg: ["neuro.R", "e:babinski"], fase: "R", rel: true, r: "Reflejos ++ simétricos; plantar flexor bilateral." },
         ],
       },
       {
@@ -67,16 +67,16 @@ ECOE.register("casos", {
         nombre: "Oídos y garganta (foco)",
         orden: ["I", "P"],
         maniobras: [
-          { n: "Otoscopia", k: ["otoscop", "oido", "oidos", "timpano", "conducto auditivo"], fase: "I", rel: true, r: "Membranas timpánicas íntegras, nacaradas: sin otitis." },
-          { n: "Faringe", k: ["faringe", "garganta", "boca", "abatelengua", "amigdal", "orofaringe"], fase: "I", rel: false, r: "Ligeramente hiperémica." },
+          { n: "Otoscopia", jg: ["oidos.I"], fase: "I", rel: true, r: "Membranas timpánicas íntegras, nacaradas: sin otitis." },
+          { n: "Faringe", jg: ["boca.I"], fase: "I", rel: false, r: "Ligeramente hiperémica." },
         ],
       },
       {
         id: "torax",
         nombre: "Tórax y corazón",
         maniobras: [
-          { n: "Auscultación pulmonar", k: ["pulmon", "pulmones", "campos pulmonares", "ausculto el torax", "torax", "murmullo"], fase: "A", rel: false, r: "Murmullo vesicular normal." },
-          { n: "Auscultación cardiaca", k: ["corazon", "ruidos cardiacos", "ausculto el corazon", "precordio", "focos"], fase: "A", rel: false, r: "Taquicardia rítmica, sin soplos." },
+          { n: "Auscultación pulmonar", jg: ["torax.A"], fase: "A", rel: false, r: "Murmullo vesicular normal." },
+          { n: "Auscultación cardiaca", jg: ["corazon.A"], fase: "A", rel: false, r: "Taquicardia rítmica, sin soplos." },
         ],
       },
     ],
@@ -131,6 +131,45 @@ ECOE.register("casos", {
     "preparar": "El paciente asiente y se acomoda; le cuesta mover el cuello.",
     "dudas": "¿Me voy a poner bien? ¿Mis compañeros se pueden contagiar?",
     "cierreResp": "Está bien, doctor… me da miedo, pero sí, quiero que me atiendan.",
+    "hallazgos": {
+      "cara.I": "Facies álgica; entrecierra los ojos por la luz.",
+      "ojos.I": "Párpados sin edema ni ptosis; conjuntivas rosadas; pupilas isocóricas y reactivas; <b>fotofobia</b>: entrecierra los ojos ante la luz.",
+      "e:pupilas": "Isocóricas y reactivas; cierra los ojos ante la luz (<b>fotofobia</b>).",
+      "e:fondo": "Papila de bordes nítidos, <b>sin papiledema</b>.",
+      "oidos.I": "Pabellones sin lesiones; a la otoscopia, membranas timpánicas íntegras y nacaradas: <b>sin otitis</b>.",
+      "boca.I": "Mucosa oral algo seca; faringe ligeramente hiperémica, sin exudado; sin petequias en el paladar.",
+      "cuello.I": "Sin masas ni ingurgitación yugular; el paciente mantiene el cuello extendido y evita moverlo.",
+      "cuello.P": "Se queja de dolor al intentar movilizarle el cuello.",
+      "torax.A": "Murmullo vesicular presente y simétrico, sin estertores.",
+      "corazon.A": "Ruidos cardiacos rítmicos, <b>taquicárdicos</b>, sin soplos.",
+      "piel.I": "<b>Petequias</b> en ambas piernas y en el tronco, algunas confluentes en <b>púrpura</b>; piel pálida.",
+      "piel.P": "Piel <b>caliente</b>; las lesiones son planas, no se palpan elevadas.",
+      "e:vitropresion": "Las lesiones <b>no desaparecen</b> a la presión: púrpura (sangre fuera del vaso).",
+      "extremidades.I": "Íntegras y simétricas; <b>petequias y púrpura</b> en ambas piernas.",
+      "s:pRadial": "presentes, simétricos y <b>rápidos</b>",
+      "neuro.M": "Abre los ojos espontáneamente (4), <b>confuso</b> en tiempo (4), obedece órdenes (6): <b>Glasgow 14</b>. Somnoliento, despierta al hablarle.",
+      "neuro.NC": "Movimientos oculares completos; cara simétrica. Sin afección de pares craneales.",
+      "neuro.Mo": "Fuerza 5/5 simétrica en las cuatro extremidades: <b>sin déficit focal</b>.",
+      "neuro.S": "Sin alteraciones.",
+      "neuro.R": "Reflejos osteotendinosos ++ simétricos; respuesta plantar flexora bilateral.",
+      "neuro.Cb": "Dedo-nariz sin dismetría, lento por la somnolencia.",
+      "neuro.Mar": "No se valora: está somnoliento y con mucho dolor.",
+      "e:rigidez": "<b>Resistencia y dolor a la flexión pasiva</b> del cuello; la rotación está conservada.",
+      "e:kernig": "<b>Positivo</b>: dolor y resistencia al extender la rodilla con la cadera flexionada.",
+      "e:brudzinski": "<b>Positivo</b>: flexiona caderas y rodillas al flexionarle el cuello.",
+      "e:babinski": "Respuesta plantar flexora bilateral (Babinski negativo)."
+    },
+    "espontaneo": [
+      {
+        "q": "Vómito",
+        "a": "También he vomitado como 3 veces, de golpe."
+      },
+      {
+        "q": "Cuello rígido",
+        "a": "Y siento el cuello muy duro; me duele si agacho la cabeza."
+      }
+    ],
+    "nadaMas": "No, creo que es todo, doctor… me duele mucho la cabeza.",
     "preguntas": [
       {
         "k": [
@@ -146,7 +185,16 @@ ECOE.register("casos", {
           "de golpe",
           "subit",
           "poco a poco",
-          "tiempo de evolucion"
+          "tiempo de evolucion",
+          "cuanto tiempo",
+          "tiempo lleva",
+          "lleva asi",
+          "desde que dia",
+          "que dia empez",
+          "cuando le empez",
+          "a que hora",
+          "cuando se inicio",
+          "cuando fue que"
         ],
         "q": "Inicio y tiempo de evolución",
         "a": "Empezó ayer como a las 6 de la tarde, hace como 18 horas. Fue aumentando <b>poco a poco</b>, no de golpe.",
@@ -163,7 +211,13 @@ ECOE.register("casos", {
           "senale",
           "duele la cabeza",
           "de que lado",
-          "toda la cabeza"
+          "toda la cabeza",
+          "donde se localiza",
+          "donde siente el dolor",
+          "en que zona",
+          "zona",
+          "frente",
+          "parte de atras"
         ],
         "q": "Localización",
         "a": "Me duele <b>toda la cabeza</b>, pero más atrás, en la nuca.",
@@ -181,7 +235,11 @@ ECOE.register("casos", {
           "opresivo",
           "pulsatil",
           "le late",
-          "caracter"
+          "caracter",
+          "como lo describe",
+          "como se siente el dolor",
+          "a que se parece",
+          "tipo de dolor"
         ],
         "q": "Carácter",
         "a": "Como si me fuera a <b>explotar</b>… me late.",
@@ -197,7 +255,12 @@ ECOE.register("casos", {
           "escala",
           "cuanto le duele",
           "que tanto le duele",
-          "que tanto duele"
+          "que tanto duele",
+          "del 0 al 10",
+          "del cero al diez",
+          "que tan intenso",
+          "califica",
+          "que tanto"
         ],
         "q": "Intensidad",
         "a": "Un <b>9</b>… es el peor dolor que he tenido.",
@@ -276,7 +339,11 @@ ECOE.register("casos", {
           "ha tenido temperatura",
           "tenido temperatura",
           "escalofri",
-          "se ha sentido caliente"
+          "se ha sentido caliente",
+          "temperatura",
+          "se ha sentido con fiebre",
+          "sudor",
+          "calientito"
         ],
         "q": "Fiebre",
         "a": "Sí, <b>calentura</b> desde ayer, junto con el dolor; anoche temblaba de frío.",
@@ -302,7 +369,10 @@ ECOE.register("casos", {
           "foto",
           "le molesta la luz",
           "claridad",
-          "molestia con la luz"
+          "molestia con la luz",
+          "molesta la claridad",
+          "molesta la luz",
+          "le lastima la luz"
         ],
         "q": "Fotofobia",
         "a": "Sí, la <b>luz me molesta muchísimo</b>.",
@@ -324,7 +394,14 @@ ECOE.register("casos", {
           "conciencia",
           "como lo ha visto",
           "lo ha notado",
-          "ha notado algo"
+          "ha notado algo",
+          "mas dormido",
+          "lo nota diferente",
+          "lo ve diferente",
+          "esta raro",
+          "esta despierto",
+          "lo nota confundido",
+          "orientado"
         ],
         "q": "Somnolencia o confusión",
         "a": "Desde la mañana lo veo <b>más dormido</b>; tarda en contestar y se le olvida dónde deja las cosas.",
@@ -449,7 +526,10 @@ ECOE.register("casos", {
           "cuantas personas",
           "hacinamiento",
           "dormitorio",
-          "vivienda"
+          "vivienda",
+          "donde duerme",
+          "con cuantas personas",
+          "comparte habitacion"
         ],
         "q": "Vivienda y convivencia",
         "a": "Vivimos en la <b>residencia de la universidad</b>; somos <b>3 por cuarto</b>.",
@@ -470,7 +550,13 @@ ECOE.register("casos", {
           "gripa",
           "alguien con",
           "alguien ha estado enfermo",
-          "alguien de su"
+          "alguien de su",
+          "alguien de la casa",
+          "alguien en su cuarto",
+          "mismos sintomas",
+          "sus companeros",
+          "algun companero",
+          "alguien mas enfermo"
         ],
         "q": "Contactos enfermos",
         "a": "Otro compañero del cuarto tuvo una <b>gripa fuerte</b> la semana pasada.",
@@ -522,7 +608,11 @@ ECOE.register("casos", {
           "tratamiento",
           "paracetamol",
           "antibiotic",
-          "automedic"
+          "automedic",
+          "que ha tomado",
+          "tomo algo para el dolor",
+          "se automedico",
+          "se ha tomado algo"
         ],
         "q": "Medicamentos",
         "a": "Solo paracetamol ayer y hoy, y no me hizo nada. Ningún antibiótico.",
