@@ -10,7 +10,7 @@
 
    Comprensión del texto por palabras clave (sin IA): cada alternativa es una frase de raíces que deben
    aparecer todas. Raíces de 1–3 letras deben coincidir con la palabra completa; las más largas, con el
-   inicio de una palabra, tolerando un error de dedo si tienen 5 letras o más. */
+   inicio de una palabra, tolerando un error de dedo si tienen 6 letras o más. */
 window.Juego = (() => {
   const norm = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
@@ -30,7 +30,7 @@ window.Juego = (() => {
   // Palabras que difieren en una letra y significan otra cosa: sin tolerancia a errores.
   const EXACTAS = new Set(["cuando", "cuanto", "cuanta", "cuantos", "donde", "desde", "siente", "sienta", "tiene", "tiempo", "duele", "dolor", "puede", "pueda", "termine", "termino", "terminar", "terminado"]);
   const coincide = (raiz, tok) => raiz.length <= 3 ? tok === raiz
-    : tok.startsWith(raiz) || (raiz.length >= 5 && tok.length >= 5 && !EXACTAS.has(raiz) && !EXACTAS.has(tok)
+    : tok.startsWith(raiz) || (raiz.length >= 6 && tok.length >= 6 && !EXACTAS.has(raiz) && !EXACTAS.has(tok)
       && [0, 1, -1].some(x => lev1(raiz, tok.slice(0, raiz.length + x))));
 
   // Artículos y posesivos: no cuentan («¿cómo es su dolor?» = «cómo es el dolor»).
@@ -137,8 +137,8 @@ window.Juego = (() => {
     kernig: { n: "Signo de Kernig", z: "neuro", f: "Men", k: ["kernig", "kerning", "kernick"], normal: "Negativo." },
     brudzinski: { n: "Signo de Brudzinski", z: "neuro", f: "Men", k: ["brud"], normal: "Negativo." },
     babinski: { n: "Babinski", z: "neuro", f: "R", k: ["babinski", "plantar"], normal: "Respuesta plantar flexora bilateral." },
-    pupilas: { n: "Pupilas", z: "ojos", f: "I", k: ["pupila", "pupilas", "fotomotor", "consensual"], normal: "Isocóricas, redondas, reactivas a la luz y a la acomodación." },
-    fondo: { n: "Fondo de ojo", z: "ojos", f: "I", k: ["fondo de ojo", "oftalmoscop", "papiledema", "papila"], normal: "Papila de bordes nítidos, sin papiledema ni hemorragias." },
+    pupilas: { n: "Pupilas", z: "ojos", f: "I", sec: "neuro", k: ["pupila", "pupilas", "fotomotor", "consensual"], normal: "Isocóricas, redondas, reactivas a la luz y a la acomodación." },
+    fondo: { n: "Fondo de ojo", z: "ojos", f: "I", sec: "neuro", k: ["fondo de ojo", "oftalmoscop", "papiledema", "papila"], normal: "Papila de bordes nítidos, sin papiledema ni hemorragias." },
     vitropresion: { n: "Vitropresión", z: "piel", f: "P", k: ["vitropres", "diascop", "presiono las manchas", "presiono las lesiones", "presiono las petequias", "aprieto las manchas", "vidrio", "si desaparecen", "blanquean", "palidecen"], normal: "No hay lesiones que valorar." },
     romberg: { n: "Romberg", z: "neuro", f: "Mar", k: ["romberg"], normal: "Negativo." },
     murphy: { n: "Signo de Murphy", z: "abdomen", f: "P", k: ["murphy"], normal: "Negativo." },
@@ -156,6 +156,14 @@ window.Juego = (() => {
     reflujoHY: { n: "Reflujo hepatoyugular", z: "cuello", f: "I", k: ["reflujo hepatoyugular", "hepatoyugular"], normal: "Negativo." },
     homans: { n: "Signo de Homans", z: "extremidades", f: "P", k: ["homans"], normal: "Negativo." },
   };
+
+  // Secciones de la exploración: al cambiar de una a otra, el juego pregunta si terminaste la anterior.
+  const SECCION = { craneo: "cabeza", cara: "cabeza", ojos: "cabeza", oidos: "cabeza", nariz: "cabeza", boca: "cabeza", cuello: "cabeza",
+    torax: "torax", corazon: "torax", mamas: "mamas", abdomen: "abdomen", genitales: "genitales", extremidades: "extremidades",
+    piel: "piel", columna: "columna", ganglios: "ganglios", neuro: "neuro" };
+  const SEC_N = { cabeza: "cabeza y cuello", torax: "tórax", mamas: "mamas y axilas", abdomen: "abdomen", genitales: "genitales",
+    extremidades: "extremidades", piel: "piel", columna: "columna", ganglios: "ganglios linfáticos", neuro: "la exploración neurológica" };
+  const SI = /^(si|claro|ya|correcto|asi es|afirmativo|ok|va|listo|termine|adelante)\b/;
 
   const VERBO_EXP = ["exploro", "explorar", "exploracion", "reviso", "revisar", "examino", "valoro", "busco", "evaluo", "hago", "realizo", "checo", "verifico", "procedo", "vamos con"];
   const FUTURO = ["voy a", "vamos a", "puedo", "me permite", "permiso", "de acuerdo", "le parece"];
@@ -191,6 +199,7 @@ window.Juego = (() => {
       preguntado: new Set(), hecho: new Set(), ordenLog: [], explorado: new Set(),
       estudios: new Set(), resultadosDesde: null, signosDesde: null,
       primeraManiobra: null, ultimaManiobra: null, t0: Date.now(), fin: false,
+      seccion: null, pendiente: null,      // sección de exploración actual y cambio por confirmar
     };
     const i = () => st.log.length;
 
@@ -211,10 +220,13 @@ window.Juego = (() => {
         return { b, s };
       }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
       if (!cand.length) return [];
-      // La higiene de manos manda sobre lo demás de la frase («me lavo las manos al terminar»).
-      const lav = cand.find(x => x.b.id === "lavado");
-      if (lav) return [lav.b];
       const top = cand[0].b;
+      // Varias acciones generales en una misma frase («me lavo las manos, soy Gerardo, estudiante…»),
+      // en orden fijo; la higiene de manos manda («me lavo las manos al terminar» no termina la estación).
+      const MULTI = ["lavado", "saludo", "presentar", "identificar", "permiso", "preparar", "signos", "dudas", "fin"];
+      const gens = GENERALES.filter(x => MULTI.includes(x.id)).map(x => cand.find(c => c.b.id === x.id)).filter(Boolean).map(c => c.b);
+      if (gens.length && (top.tipo === "general" || gens[0].id === "lavado"))
+        return gens.some(x => x.id === "lavado") ? gens.filter(x => x.id !== "fin" || !/al termin|antes de termin/.test(norm(frase))) : gens;
       const est = cand.filter(x => x.b.tipo === "estudio").map(x => x.b);
       if (top.tipo === "estudio" || (top.id === "estudios" && est.length)) return est.slice(0, 6);
       // Una frase puede tocar varias preguntas («¿desde cuándo y dónde le duele?»).
@@ -223,7 +235,7 @@ window.Juego = (() => {
     }
 
     /* ---------- conversación ---------- */
-    const quien = { escena: "Escenario", pac: J.paciente || "Paciente", acomp: J.acompanante || "Acompañante", yo: "Tú", dato: "", ayuda: "" };
+    const quien = { sistema: "", escena: "Escenario", pac: J.paciente || "Paciente", acomp: J.acompanante || "Acompañante", yo: "Tú", dato: "", ayuda: "" };
     function decir(rol, html, etiqueta) { st.log.push({ rol, html, etiqueta }); }
     function avanzar(p) { if (p) st.paso = p; }
     function etiquetar(t) { const m = [...st.log].reverse().find(x => x.rol === "yo"); if (m) (m.tags = m.tags || []).push(t); }
@@ -294,10 +306,10 @@ window.Juego = (() => {
     }
 
     // ¿La frase es una maniobra de exploración? Si sí, responde y devuelve true.
-    function explorar(frase) {
+    function explorar(frase, msgPregunta = false, confirmado = false) {
       const t = toks(frase), n = norm(frase);
       if (!t.length) return false;
-      const pregunta = /\?/.test(frase) || PREGUNTA.test(n + " ");
+      const pregunta = msgPregunta || /\?/.test(frase) || PREGUNTA.test(n + " ");
       const futuro = contiene(FUTURO, frase);
       const tecs = Object.keys(TEC).filter(x => mejor(TEC[x].k, t) > 0);
       const esps = Object.keys(ESPECIALES).map(x => ({ x, s: mejor(ESPECIALES[x].k, t) })).filter(o => o.s > 0);
@@ -319,13 +331,29 @@ window.Juego = (() => {
       // «Dolor de cabeza» o «le duele el pecho» describen síntomas, no maniobras.
       if (!tecs.length && !verbo && contiene(["dolor", "duele", "molest", "siente", "tiene"], frase)) return false;
       if (!(tecs.length || verbo || corto || esps.length)) return false;
-      avanzar(9);
 
       // 1) Maniobras especiales (Kernig, Murphy, fondo de ojo…)
       const espFuertes = esps.filter(o => o.s >= 4).map(o => o.x);
       // 2) Fases neurológicas sueltas («fuerza», «reflejos») implican la zona neuro.
       // 3) Estructuras específicas («ganglios submentonianos», «tiroides», «pulso radial»)
       const estSolo = ests.filter(x => !(x === "gCervAnt" && ests.includes("gCervPost") && !n.includes("anterior")));
+      const zEst = Object.keys(ZONAS).find(z => Array.isArray(ZONAS[z].P) && estSolo.length && estSolo.every(x => ZONAS[z].P.includes(x))) || "ganglios";
+      const zTop = zonas.length ? zonas.slice().sort((a, b) => b.s - a.s)[0].z : null;
+      const e0 = espFuertes.length && !tNeuro.includes("Men") ? ESPECIALES[espFuertes[0]] : null;
+      const hacia = e0 ? (e0.sec || SECCION[e0.z]) : tNeuro.length ? "neuro" : estSolo.length ? SECCION[zEst]
+        : comp.length ? "cabeza" : zTop ? SECCION[zTop] || null : null;
+
+      // Antes de cambiar de apartado, confirma (el evaluador no habla: es una pregunta del juego).
+      if (!confirmado && hacia) {
+        let msg = null;
+        if (st.primeraManiobra === null && st.paso !== 7 && st.paso !== 8)
+          msg = `¿Terminaste el interrogatorio? Vas a pasar a la exploración física (${SEC_N[hacia]}).`;
+        else if (st.seccion && hacia !== st.seccion && st.paso <= 9)
+          msg = `¿Terminaste ${st.seccion === "neuro" ? "" : "la exploración de "}${SEC_N[st.seccion]}? Vas a pasar a ${hacia === "neuro" ? "" : "la exploración de "}${SEC_N[hacia]}.`;
+        if (msg) { pedirConfirmacion(msg, frase, msgPregunta); return true; }
+      }
+      avanzar(9);
+      if (hacia) st.seccion = hacia;
       let algo = false;
       if (espFuertes.length && !(tNeuro.includes("Men"))) { espFuertes.forEach(hacerEspecial); algo = true; }
       if (tNeuro.length) { hacerZona("neuro", tNeuro); algo = true; }
@@ -343,15 +371,23 @@ window.Juego = (() => {
         });
         return true;
       }
-      if (zonas.length) {
-        const z = zonas.sort((a, b) => b.s - a.s)[0].z;
-        hacerZona(z, tIPPA);
-        return true;
-      }
+      if (zTop) { hacerZona(zTop, tIPPA); return true; }
       // 5) Solo técnica, sin región
       if (tIPPA.length === 1 && tIPPA[0] === "I") { hacerZona("general", []); return true; }
       decir("ayuda", "Indica la región: por ejemplo «cuello palpación», «inspección de tórax» o «ausculto corazón».");
       return true;
+    }
+
+    function pedirConfirmacion(msg, frase, msgPregunta) {
+      if (st.pendiente) st.log[st.pendiente.i].resuelto = "—";
+      st.pendiente = { frase, msgPregunta, i: i() };
+      decir("sistema", msg);
+    }
+    function resolver(si) {
+      const pend = st.pendiente; if (!pend) return;
+      st.pendiente = null;
+      st.log[pend.i].resuelto = si ? "Sí" : "No";
+      if (si) explorar(pend.frase, pend.msgPregunta, true);
     }
 
     /* ---------- respuestas ---------- */
@@ -422,12 +458,21 @@ window.Juego = (() => {
       if (!texto || st.fin) return;
       st.yo.push({ texto, i: i() });
       decir("yo", esc(texto));
+      // Respuesta a «¿Terminaste…?»: «sí» cambia de apartado, «no» se queda; cualquier otra cosa lo cancela.
+      if (st.pendiente) {
+        const nt = norm(texto);
+        if (SI.test(nt)) { resolver(true); render(); return; }
+        if (/^no\b/.test(nt)) { resolver(false); render(); return; }
+        resolver(false);
+      }
       // El mensaje completo es una declaración aunque mencione «rigidez» o «antibiótico».
       if (esDeclaracion(texto)) { declaracion(texto); render(); return; }
-      const frases = texto.split(/[?¿.,;!¡]+|\by ademas\b/i).map(s => s.trim()).filter(Boolean);
+      // Se parte en oraciones (no en comas: «¿qué tipo de dolor es: punzante, opresivo…?» es una sola pregunta).
+      const frases = texto.split(/[?¿.;!¡]+|\by ademas\b/i).map(s => s.trim()).filter(Boolean);
+      const msgPregunta = /\?/.test(texto);
       const vistos = new Set();
       for (const f of frases) {
-        if (explorar(f)) continue;
+        if (explorar(f, msgPregunta)) continue;
         const bs = entender(f);
         for (const b of bs) {
           const clave = b.tipo + (b.n ?? b.id ?? "");
@@ -546,7 +591,9 @@ window.Juego = (() => {
     const logHTML = () => st.log.map(m => {
       const nombre = m.rol === "dato" ? m.etiqueta : quien[m.rol];
       const tags = m.tags ? `<span class="jg-acc">${m.tags.map(t => `✓ ${t}`).join(" · ")}</span>` : "";
-      return `<div class="jg-msg jg-${m.rol}">${nombre ? `<span class="jg-quien">${nombre}</span>` : ""}<div>${m.html}</div>${tags}</div>`;
+      const conf = m.rol === "sistema" ? (m.resuelto ? `<span class="jg-acc">${m.resuelto}</span>`
+        : `<div class="btn-row jg-conf"><button class="btn small" data-conf="si">Sí, cambiar</button><button class="btn ghost small" data-conf="no">No, sigo aquí</button></div>`) : "";
+      return `<div class="jg-msg jg-${m.rol}">${nombre ? `<span class="jg-quien">${nombre}</span>` : ""}<div>${m.html}</div>${tags}${conf}</div>`;
     }).join("");
 
     function render() {
@@ -560,6 +607,7 @@ window.Juego = (() => {
       const log = el.querySelector(".jg-log"); log.scrollTop = log.scrollHeight;
       const input = el.querySelector("input");
       el.querySelector("form").onsubmit = e => { e.preventDefault(); enviar(input.value); };
+      el.querySelectorAll("[data-conf]").forEach(b => b.onclick = () => { resolver(b.dataset.conf === "si"); render(); });
       // Confirmación dentro de la página (sin confirm(): algunos navegadores lo bloquean en silencio).
       const bfin = el.querySelector("[data-fin]");
       bfin.onclick = () => {

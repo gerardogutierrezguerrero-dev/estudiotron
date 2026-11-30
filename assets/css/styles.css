@@ -478,3 +478,6 @@ table.t tr:last-child td { border-bottom: none; }
 .jg-resumen ul { margin: 6px 0 0; padding-left: 18px; }
 .jg-resumen li { margin: 6px 0; }
 .jg-oportunidad { border-left: 5px solid var(--warn); }
+.jg-sistema { align-self: center; max-width: 95%; background: var(--warn-soft); border-color: var(--warn); font-size: .92rem; }
+.jg-conf { margin-top: 8px; }
+.jg-conf .btn.small { padding: 6px 12px; font-size: .85rem; }
