@@ -466,3 +466,8 @@ table.t tr:last-child td { border-bottom: none; }
   .jg-log { height: 58vh; padding: 10px; }
   .jg-msg { max-width: 92%; }
 }
+.jg-fin-listo { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.jg-resumen { margin-top: 12px; }
+.jg-resumen ul { margin: 6px 0 0; padding-left: 18px; }
+.jg-resumen li { margin: 6px 0; }
+.jg-oportunidad { border-left: 5px solid var(--warn); }

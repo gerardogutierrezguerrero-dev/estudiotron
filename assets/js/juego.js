@@ -41,7 +41,7 @@ window.Juego = (() => {
     { id: "estudios", k: ["estudios", "laboratorio", "laboratorios", "solicito", "pido", "pediria", "solicitaria", "auxiliares"] },
     { id: "dudas", k: ["duda", "alguna pregunta", "tiene preguntas", "quiere preguntar", "algo que quiera"] },
     { id: "gracias", k: ["gracias"] },
-    { id: "fin", k: ["termino la estacion", "doy por terminada", "he terminado", "terminado la estacion", "fin de la estacion"] },
+    { id: "fin", k: ["termino la estacion", "termino la consulta", "termine", "ya termine", "he terminado", "terminado", "doy por terminada", "fin de la estacion", "eso es todo", "es todo", "seria todo", "he concluido", "concluyo la estacion", "finalizo", "me retiro", "terminar la estacion"] },
   ];
 
   // Paso (1–14 de ECOE.mt.secuencia) que corresponde a cada acción.
@@ -139,7 +139,11 @@ window.Juego = (() => {
         case "estudios": avanzar(12); decir("eval", "¿Qué estudios solicitas?"); break;
         case "dudas": avanzar(13); decir("pac", J.dudas || "No, doctor… gracias."); break;
         case "gracias": decir("pac", "Gracias a usted."); break;
-        case "fin": terminar(); break;
+        case "fin":
+          // «Terminé de explorar» no termina la estación.
+          if (/explor|interrog|pregunt|revis/.test(norm(frase))) decir("eval", "<i>El evaluador toma nota.</i>");
+          else terminar();
+          break;
       }
     }
 
@@ -172,7 +176,7 @@ window.Juego = (() => {
       // Razonamiento, diagnóstico o explicación al paciente: el mensaje completo es una declaración
       // (no dispara preguntas ni maniobras aunque mencione «rigidez» o «antibiótico»).
       if (esDeclaracion(texto)) { declaracion(texto); render(); return; }
-      const frases = texto.split(/[?¿.;!¡]+|\by ademas\b/i).map(s => s.trim()).filter(Boolean);
+      const frases = texto.split(/[?¿.,;!¡]+|\by ademas\b/i).map(s => s.trim()).filter(Boolean);
       let algo = false;
       const vistos = new Set();
       for (const f of frases) {
@@ -258,6 +262,7 @@ window.Juego = (() => {
       const best = U.load("caso." + caso.id, null);
       if (!best || r.total > best.pct) U.save("caso." + caso.id, { pct: r.total, fecha: Date.now() });
       st.res = r; render();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     /* ---------- vista ---------- */
@@ -270,6 +275,8 @@ window.Juego = (() => {
           <p><b>${r.n} de 20</b> ítems de la rúbrica del ECOE-MT</p>
           <p class="tiempo-total">${Icon.svg("timer")} Tiempo total: <b>${reloj(s)}</b>
           ${s > 600 ? `<span class="chip warn">más de los 10 min de la estación real</span>` : `<span class="chip ok">dentro de los 10 min</span>`}</p></div>
+        ${resumenRubrica(r)}
+        <h2 style="margin-top:18px">Rúbrica completa</h2>
         ${mt.dominios.map(d => `<div class="box rub-dom"><h3>Dominio ${d.id}: ${d.titulo}</h3>
           <ul class="rub-list">${d.items.map(it => `<li class="${r.ok[it.id] ? "ok" : "no"}"><span class="rub-mark">${r.ok[it.id] ? "✓" : "✗"}</span>
             <span><b>${it.id}</b> ${it.t}${r.ok[it.id] ? "" : `<span class="exp">${(r.det[it.id] || []).length ? `Te faltó: ${r.det[it.id].join("; ")}` : ""}<br>Dónde se gana: ${pasoDe(it.id)}</span>`}</span></li>`).join("")}</ul></div>`).join("")}
@@ -277,6 +284,16 @@ window.Juego = (() => {
         ${Caso.cierreHTML(caso)}
         ${caso.cierre.tratamiento ? `<details class="nota-tx"><summary>Anotación: manejo (no se evalúa en el ECOE-MT)</summary><div>${caso.cierre.tratamiento}</div></details>` : ""}
         <div class="btn-row"><button class="btn" data-restart>↻ Repetir caso</button><a class="btn ghost" href="#/ecoe/mt">Volver a ECOE-MT</a></div>`;
+    }
+
+    // Lo que cumpliste y tus áreas de oportunidad (ítems no cumplidos con lo que faltó y dónde se gana).
+    function resumenRubrica(r) {
+      const items = mt.dominios.flatMap(d => d.items);
+      const si = items.filter(it => r.ok[it.id]), no = items.filter(it => !r.ok[it.id]);
+      return `<div class="cols2 jg-resumen">
+        <div class="box"><h3>✓ Cumpliste (${si.length})</h3>${si.length ? `<ul>${si.map(it => `<li><b>${it.id}</b> ${it.t}</li>`).join("")}</ul>` : `<p class="muted">Ningún ítem todavía.</p>`}</div>
+        <div class="box jg-oportunidad"><h3>Áreas de oportunidad (${no.length})</h3>${no.length ? `<ul>${no.map(it => `<li><b>${it.id}</b> ${it.t}
+          ${(r.det[it.id] || []).length ? `<div class="small">Te faltó: ${r.det[it.id].join("; ")}</div>` : ""}<div class="small muted">Dónde se gana: ${pasoDe(it.id)}</div></li>`).join("")}</ul>` : `<p>¡Cumpliste los 20 ítems!</p>`}</div></div>`;
     }
 
     const logHTML = () => st.log.map(m => `<div class="jg-msg jg-${m.rol}"><span class="jg-quien">${quien[m.rol]}</span><div>${m.html}</div></div>`).join("");
@@ -292,7 +309,13 @@ window.Juego = (() => {
       const log = el.querySelector(".jg-log"); log.scrollTop = log.scrollHeight;
       const input = el.querySelector("input");
       el.querySelector("form").onsubmit = e => { e.preventDefault(); enviar(input.value); };
-      el.querySelector("[data-fin]").onclick = () => { if (confirm("¿Terminar la estación y ver tu calificación?")) terminar(); };
+      // Confirmación dentro de la página (sin confirm(): algunos navegadores lo bloquean en silencio).
+      const bfin = el.querySelector("[data-fin]");
+      bfin.onclick = () => {
+        if (bfin.dataset.listo) return terminar();
+        bfin.dataset.listo = "1"; bfin.textContent = "¿Seguro? Toca otra vez"; bfin.classList.add("jg-fin-listo");
+        setTimeout(() => { if (bfin.isConnected) { delete bfin.dataset.listo; bfin.textContent = "Terminar estación"; bfin.classList.remove("jg-fin-listo"); } }, 4000);
+      };
       input.focus({ preventScroll: true });
     }
 
