@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: mujer de 24 años con un ganglio en el cuello de 2 meses, sudoración nocturna, fiebre intermitente y pérdida de peso.",
   dificultad: "Avanzado",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["anemico"],
   paciente: {
     nombre: "P.A.Z., 24 años",
     ficha: [["Sexo", "Femenino"], ["Ocupación", "Diseñadora"], ["Escolaridad", "Licenciatura"], ["Vive en", "Sola"]],
@@ -18,6 +19,7 @@ ECOE.register("casos", {
     { cat: "sem", q: "¿Duele? ¿Se relaciona con alguna infección de garganta o dientes?", a: "<b>No duele</b>. No tuvo infecciones de garganta, dientes ni oídos antes.", clave: true },
     { cat: "alarma", q: "¿Fiebre, sudoración nocturna, pérdida de peso?", a: "<b>Fiebre</b> por las tardes (38 °C) que va y viene; <b>empapa las sábanas en la noche</b>; bajó <b>7 kg en 3 meses</b> (de 62 a 55 kg).", clave: true },
     { cat: "alarma", q: "¿Tos, falta de aire o dolor en el pecho? ¿Comezón?", a: "Tos seca leve; <b>comezón</b> generalizada; dolor en el cuello cuando toma alcohol.", clave: true },
+    { cat: "alarma", q: "¿Se cansa más de lo normal o le falta el aire al esfuerzo?", a: "<b>Se cansa</b> al subir dos pisos desde hace un mes.", clave: true },
     { cat: "riesgo", q: "¿Contacto con tuberculosis, gatos, conductas de riesgo para VIH?", a: "Sin contacto con TB; no tiene gatos; pareja estable, prueba de VIH negativa hace 6 meses.", clave: true },
     { cat: "riesgo", q: "¿Antecedentes familiares de cáncer? ¿Mononucleosis previa?", a: "Mononucleosis en la adolescencia; sin cáncer en la familia." },
     { q: "¿Medicamentos?", a: "Ninguno." },
@@ -34,13 +36,21 @@ ECOE.register("casos", {
   exploracion: {
     regiones: [
       {
+        id: "general",
+        nombre: "Piel y mucosas",
+        orden: ["I"],
+        maniobras: [
+          { n: "Conjuntivas y palmas", fase: "I", rel: true, r: "<b>Conjuntivas y palmas pálidas</b>; lesiones de rascado en antebrazos." },
+        ],
+      },
+      {
         id: "cuello",
         nombre: "Ganglios de cabeza y cuello",
         orden: ["I", "P"],
         maniobras: [
           { n: "Inspección del cuello", fase: "I", rel: true, r: "Aumento de volumen visible en la fosa supraclavicular derecha." },
-          { n: "Palpación ordenada de cadenas (preauricular → supraclavicular)", fase: "P", rel: true, r: "<b>Ganglio supraclavicular derecho de 3 cm</b> y dos cervicales posteriores de 2 cm: <b>firmes, ahulados, indoloros, móviles</b>, algunos agrupados." },
           { n: "Orofaringe, dientes y oídos (búsqueda de foco)", fase: "I", rel: true, r: "Sin infección local que explique la adenopatía." },
+          { n: "Palpación ordenada de cadenas (preauricular → supraclavicular)", fase: "P", rel: true, r: "<b>Ganglio supraclavicular derecho de 3 cm</b> y dos cervicales posteriores de 2 cm: <b>firmes, ahulados, indoloros, móviles</b>, algunos agrupados." },
           { n: "Tiroides", fase: "P", rel: false, r: "Normal." },
         ],
       },
@@ -68,6 +78,7 @@ ECOE.register("casos", {
     { t: "Síndrome adenopático (adenopatía supraclavicular persistente)", ok: true, exp: "Ganglio &gt; 2 cm, supraclavicular, de más de 4 semanas." },
     { t: "Síndrome consuntivo con síntomas B", ok: true, exp: "Fiebre, diaforesis nocturna y pérdida &gt; 10 % del peso." },
     { t: "Síndrome de esplenomegalia", ok: true, exp: "Traube mate, bazo palpable." },
+    { t: "Síndrome anémico", ok: true, exp: "Cansancio al esfuerzo y palidez de conjuntivas y palmas; Hb 10.9 (anemia de la enfermedad crónica)." },
     { t: "Síndrome faringoamigdalino", ok: false, exp: "Sin foco faríngeo." },
     { t: "Síndrome tiroideo", ok: false, exp: "Tiroides normal." },
   ],
@@ -86,7 +97,7 @@ ECOE.register("casos", {
     { t: "Antibiótico y revalorar en 2 semanas", ok: false, exp: "Retrasa el diagnóstico de un ganglio de alarma." },
   ],
   cierre: {
-    resumen: "<p>Mujer joven con <b>adenopatía supraclavicular persistente</b>, firme, ahulada e indolora, con <b>síntomas B</b> (fiebre, sudoración nocturna y pérdida de peso &gt; 10 %), prurito y dolor con el alcohol, además de esplenomegalia. La biopsia escisional muestra <b>células de Reed-Sternberg</b>: <b>linfoma de Hodgkin</b>.</p>",
+    resumen: "<p>Mujer joven con <b>adenopatía supraclavicular persistente</b>, firme, ahulada e indolora, con <b>síntomas B</b> (fiebre, sudoración nocturna y pérdida de peso &gt; 10 %), prurito y dolor con el alcohol, además de esplenomegalia y <b>síndrome anémico</b>. La biopsia escisional muestra <b>células de Reed-Sternberg</b>: <b>linfoma de Hodgkin</b>.</p>",
     hallazgos: {
       cols: ["Hallazgo", "Qué significa"],
       filas: [
@@ -94,6 +105,7 @@ ECOE.register("casos", {
         ["Firme, ahulado, indoloro, móvil", "Linfoma (vs pétreo y fijo en metástasis)"],
         ["Fiebre, diaforesis nocturna, pérdida &gt; 10 %", "Síntomas B"],
         ["Bazo palpable", "Afección extraganglionar/esplénica"],
+        ["Conjuntivas pálidas y cansancio", "Síndrome anémico (anemia de la enfermedad crónica)"],
       ],
     },
     perlas: [
@@ -142,7 +154,7 @@ ECOE.register("casos", {
       { t: "Absceso periamigdalino", ok: false },
     ],
     interpretacion: [
-      { t: "Células de Reed-Sternberg CD15+ CD30+: linfoma de Hodgkin clásico; VSG alta y PET con enfermedad a ambos lados del diafragma con bazo: estadio III B", ok: true },
+      { t: "Células de Reed-Sternberg CD15+ CD30+: linfoma de Hodgkin clásico; Hb 10.9 (anemia), VSG alta y PET con enfermedad a ambos lados del diafragma con bazo: estadio III B", ok: true },
       { t: "Hiperplasia reactiva", ok: false },
       { t: "Granulomas caseosos: TB", ok: false },
       { t: "Linfoma limitado al cuello", ok: false, exp: "Hay enfermedad infra y supradiafragmática." },
@@ -160,6 +172,7 @@ ECOE.register("casos", {
       "“Ganglio supraclavicular de 3 cm, firme, ahulado e indoloro: es de alarma.”",
       "“Tiene fiebre, sudoración nocturna y pérdida de peso: síntomas B.”",
       "“El bazo es palpable.”",
+      "“Conjuntivas pálidas y se cansa: síndrome anémico.”",
     ],
   },
 });

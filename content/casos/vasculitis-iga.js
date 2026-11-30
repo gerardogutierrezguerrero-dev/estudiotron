@@ -4,9 +4,10 @@ ECOE.register("casos", {
   sistema: "piel",
   orden: 29,
   titulo: "Manchas moradas en las piernas de un niño",
-  resumen: "Estación ECOE-MT: niño de 7 años con manchas moradas en piernas y glúteos, dolor de rodillas y dolor abdominal tras una infección respiratoria.",
+  resumen: "Estación ECOE-MT: niño de 7 años con manchas moradas en piernas y glúteos, dolor de rodillas y dolor abdominal tras una infección de garganta; desde ayer orina oscura.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["nefritico"],
   paciente: {
     nombre: "S.T.R., 7 años",
     ficha: [["Sexo", "Masculino"], ["Escolaridad", "Segundo de primaria"], ["Informante", "Su padre (confiable)"], ["Vive en", "Con sus padres"]],
@@ -17,20 +18,20 @@ ECOE.register("casos", {
     { cat: "sem", q: "¿Cuándo aparecieron las manchas y dónde?", a: "Hace <b>3 días</b>, primero en tobillos y luego en <b>piernas y glúteos</b>; algunas se sienten como “bolitas”.", clave: true },
     { cat: "sem", q: "¿Cambian al apretarlas? ¿Pican o duelen?", a: "<b>No se borran</b> al apretar; no pican.", clave: true },
     { cat: "alarma", q: "¿Fiebre alta, decaimiento, sangrado de encías o nariz?", a: "Sin fiebre actual, juega normal; sin sangrado de mucosas.", clave: true },
-    { cat: "alarma", q: "¿Cómo es el dolor abdominal? ¿Vómito o heces con sangre? ¿Orina oscura?", a: "Dolor cólico periumbilical intermitente; heces normales; orina normal.", clave: true },
+    { cat: "alarma", q: "¿Cómo es el dolor abdominal? ¿Vómito o heces con sangre? ¿Orina oscura?", a: "Dolor cólico periumbilical intermitente; heces normales. Desde ayer <b>orina color té</b>, <b>orina menos</b> y amaneció con los <b>párpados hinchados</b>.", clave: true },
     { cat: "riesgo", q: "¿Ha estado enfermo recientemente? ¿Medicamentos?", a: "<b>Infección de garganta hace 2 semanas</b>; tomó amoxicilina. Sin otros medicamentos.", clave: true },
     { cat: "riesgo", q: "¿Antecedentes de sangrados o de enfermedades en la familia?", a: "Ninguno." },
     { q: "¿Le duelen las articulaciones?", a: "<b>Rodillas y tobillos</b> hinchados y dolorosos al caminar." },
   ],
   signos: [
-    { l: "TA", v: "98/60" },
+    { l: "TA", v: "124/80", estado: "alto" },
     { l: "FC", v: "96 lpm" },
     { l: "FR", v: "20 rpm" },
     { l: "Temp", v: "37.0 °C" },
     { l: "SpO₂", v: "99 %" },
   ],
-  signosNota: "Signos normales para la edad, afebril y en buen estado: <b>no</b> hay datos de sepsis (aleja la meningococcemia). La TA normal va en contra de afección renal grave.",
-  inspeccionGeneral: "Niño activo, buen estado general, camina con dolor.",
+  signosNota: "TA de 124/80 es <b>alta para un niño de 7 años</b> (por arriba del percentil 95): sospecha afección renal. Afebril y en buen estado: <b>no</b> hay datos de sepsis (aleja la meningococcemia).",
+  inspeccionGeneral: "Niño activo, buen estado general, camina con dolor; <b>edema palpebral</b> bilateral.",
   exploracion: {
     regiones: [
       {
@@ -39,9 +40,9 @@ ECOE.register("casos", {
         orden: ["I", "P"],
         maniobras: [
           { n: "Inspección y distribución de las lesiones", fase: "I", rel: true, r: "Petequias y púrpura en <b>zonas declives</b>: glúteos y extremidades inferiores, simétricas; respeta tronco y cara." },
+          { n: "Mucosas", fase: "I", rel: true, r: "Sin petequias en paladar ni sangrado gingival." },
           { n: "Vitropresión (diascopia)", fase: "P", rel: true, r: "<b>No desaparecen</b> con la presión." },
           { n: "Palpación de las lesiones", fase: "P", rel: true, r: "<b>Púrpura palpable</b> (elevada)." },
-          { n: "Mucosas", fase: "I", rel: true, r: "Sin petequias en paladar ni sangrado gingival." },
         ],
       },
       {
@@ -52,6 +53,15 @@ ECOE.register("casos", {
           { n: "Inspección de rodillas y tobillos", fase: "I", rel: true, r: "Aumento de volumen periarticular en tobillos." },
           { n: "Palpación", fase: "P", rel: true, r: "Dolor y calor leve en rodillas y tobillos, sin derrame a tensión." },
           { n: "Arcos de movilidad", fase: "Ar", rel: false, r: "Completos, dolorosos al final del arco." },
+        ],
+      },
+      {
+        id: "edema",
+        nombre: "Edema",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Párpados y cara", fase: "I", rel: true, r: "<b>Edema palpebral</b> bilateral." },
+          { n: "Fóvea en región pretibial", fase: "P", rel: true, r: "Edema leve con fóvea pretibial." },
         ],
       },
       {
@@ -71,6 +81,7 @@ ECOE.register("casos", {
     { t: "Síndrome purpúrico (púrpura palpable)", ok: true, exp: "Lesiones que no palidecen y se palpan: inflamación del vaso." },
     { t: "Síndrome articular (oligoartritis)", ok: true, exp: "Rodillas y tobillos inflamados." },
     { t: "Síndrome doloroso abdominal", ok: true, exp: "Cólico periumbilical por vasculitis intestinal." },
+    { t: "Síndrome nefrítico", ok: true, exp: "Orina color té (hematuria), edema palpebral, TA alta para la edad y oliguria: nefritis por IgA." },
     { t: "Síndrome anémico / pancitopénico", ok: false, exp: "Sin palidez, sin visceromegalias ni adenopatías." },
     { t: "Síndrome febril séptico", ok: false, exp: "Afebril y en buen estado." },
   ],
@@ -83,13 +94,15 @@ ECOE.register("casos", {
   estudios: [
     { t: "BH con plaquetas y frotis", ok: true, resultado: "Hb 12.8, leucocitos 10 200, <b>plaquetas 310 000</b> (normales)." },
     { t: "TP y TTPa", ok: true, resultado: "Normales." },
-    { t: "EGO y creatinina", ok: true, resultado: "<b>Microhematuria</b> 5–10 eritrocitos/campo, sin proteinuria; creatinina normal." },
-    { t: "Presión arterial seriada", ok: true, resultado: "Normal." },
+    { t: "EGO y creatinina", ok: true, resultado: "<b>Hematuria</b> abundante con <b>cilindros eritrocitarios</b> y proteinuria 1+; creatinina 0.8 mg/dL (alta para la edad)." },
+    { t: "Complemento C3 y C4", ok: true, resultado: "<b>Normales</b> (en la glomerulonefritis postestreptocócica el C3 está bajo)." },
+    { t: "Índice proteína/creatinina en orina y albúmina sérica", ok: true, resultado: "Índice 0.9 mg/mg (proteinuria no nefrótica); albúmina 3.6 g/dL." },
+    { t: "Presión arterial seriada", ok: true, resultado: "Persistentemente por arriba del percentil 95." },
     { t: "Aspirado de médula ósea", ok: false, exp: "Plaquetas y frotis normales; no hay datos de leucemia." },
     { t: "Hemocultivos y punción lumbar", ok: false, exp: "Afebril y en buen estado: no hay sospecha de sepsis." },
   ],
   cierre: {
-    resumen: "<p>Niño en buen estado general con <b>púrpura palpable</b> en zonas declives, <b>artritis</b> de rodillas y tobillos y <b>dolor abdominal</b> 2 semanas después de una infección. Plaquetas y coagulación normales: no es un problema de plaquetas, sino del <b>vaso</b>. <b>Vasculitis por IgA</b> con microhematuria (afección renal leve).</p>",
+    resumen: "<p>Niño en buen estado general con <b>púrpura palpable</b> en zonas declives, <b>artritis</b> de rodillas y tobillos y <b>dolor abdominal</b> 2 semanas después de una infección. Plaquetas y coagulación normales: no es un problema de plaquetas, sino del <b>vaso</b>. <b>Vasculitis por IgA</b> con <b>síndrome nefrítico</b>: orina color té con cilindros eritrocitarios, edema palpebral, hipertensión y oliguria; el C3 normal aleja la postestreptocócica.</p>",
     hallazgos: {
       cols: ["Hallazgo", "Qué significa"],
       filas: [
@@ -97,22 +110,25 @@ ECOE.register("casos", {
         ["Palpable", "Inflamación de la pared del vaso (vasculitis)"],
         ["Distribución en glúteos y piernas", "Zonas declives: típico de vasculitis IgA"],
         ["Plaquetas normales", "No es trombocitopenia"],
+        ["Orina color té, edema palpebral, TA alta", "Síndrome nefrítico: nefritis por IgA"],
+        ["C3 normal", "Aleja la glomerulonefritis postestreptocócica"],
       ],
     },
     perlas: [
       "Púrpura <b>plana</b> = plaquetas o coagulación; <b>palpable</b> = vasculitis.",
       "En la vasculitis IgA vigila el <b>riñón</b> (EGO y TA) durante 6 meses.",
+      "Hematuria + edema + hipertensión + oliguria = <b>síndrome nefrítico</b>; un C3 normal aleja la postestreptocócica.",
       "Petequias <b>con fiebre y mal estado</b> son otra historia: meningococo.",
     ],
-    tratamiento: "<ul><li>Sintomático: reposo relativo, analgésico (paracetamol; AINE si la función renal es normal).</li><li>Vigilancia de EGO y TA semanal al inicio y por 6 meses.</li><li>Corticoide si el dolor abdominal es intenso.</li></ul>",
+    tratamiento: "<ul><li>Sintomático: reposo relativo, analgésico con paracetamol (evitar AINE por la nefritis).</li><li>Referencia a nefrología pediátrica: control de la TA y de la orina; corticoide o biopsia renal si la proteinuria persiste o la función renal empeora.</li><li>Corticoide si el dolor abdominal es intenso.</li></ul>",
   },
   estacion: {
     puerta: "Paciente masculino de 7 años que acude con su padre por lesiones en la piel. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique al padre su impresión diagnóstica.</b> Tiempo: 10 minutos.",
     entrada: EST.entrada("Presentarme con el niño y con su padre, explicar con palabras sencillas lo que haré y pedir permiso para revisar su piel"),
     signosInterp: [
-      { t: "Signos vitales normales para un niño de 7 años, afebril y estable: sin datos de sepsis", ok: true },
+      { t: "TA alta para un niño de 7 años (124/80), afebril y estable: sin datos de sepsis, pero con sospecha de afección renal", ok: true },
       { t: "Choque séptico", ok: false },
-      { t: "Hipertensión", ok: false, exp: "98/60 es normal a esta edad." },
+      { t: "Signos vitales normales para la edad", ok: false, exp: "124/80 está por arriba del percentil 95 a los 7 años." },
     ],
     razonamiento: [
       { item: "B1", q: "¿Qué estructura está inflamada?", ops: [
@@ -131,7 +147,7 @@ ECOE.register("casos", {
         { t: "Ninguno", ok: false },
       ] },
       { item: "B4", q: "¿Cuál es la prioridad?", ops: [
-        { t: "Descartar causas graves de púrpura (sepsis, trombocitopenia, leucemia) con BH y coagulación, y vigilar riñón e intestino (invaginación)", ok: true },
+        { t: "Descartar causas graves de púrpura (sepsis, trombocitopenia, leucemia) con BH y coagulación, y evaluar el riñón (EGO, TA, creatinina, C3) y el intestino (invaginación)", ok: true },
         { t: "Aspirado de médula de inmediato", ok: false },
         { t: "Antibiótico IV empírico", ok: false, exp: "No hay fiebre ni mal estado." },
       ] },
@@ -140,20 +156,22 @@ ECOE.register("casos", {
       { t: "Púrpura trombocitopénica inmune", ok: true, exp: "Plaquetas normales la descartan." },
       { t: "Meningococcemia", ok: true, exp: "Afebril y en buen estado." },
       { t: "Leucemia aguda", ok: true, exp: "BH normal, sin visceromegalias ni adenopatías." },
+      { t: "Glomerulonefritis postestreptocócica", ok: true, exp: "Infección de garganta previa y nefrítico, pero la púrpura palpable, la artritis y el C3 normal la alejan." },
       { t: "Maltrato infantil", ok: true, exp: "Considerar ante equimosis en sitios atípicos; la distribución y la clínica orientan a vasculitis." },
       { t: "Dermatitis atópica", ok: false, exp: "No produce púrpura." },
       { t: "Escabiosis", ok: false },
     ],
     interpretacion: [
-      { t: "Plaquetas y coagulación normales con microhematuria: púrpura por vasculitis IgA con afección renal leve", ok: true },
+      { t: "Plaquetas y coagulación normales; hematuria con cilindros eritrocitarios, proteinuria no nefrótica y C3 normal: vasculitis IgA con nefritis (síndrome nefrítico)", ok: true },
+      { t: "Glomerulonefritis postestreptocócica", ok: false, exp: "El C3 es normal." },
       { t: "Trombocitopenia", ok: false, exp: "Plaquetas 310 000." },
       { t: "Coagulopatía", ok: false, exp: "TP y TTPa normales." },
-      { t: "Estudios normales: no hay que vigilar el riñón", ok: false, exp: "Hay microhematuria." },
+      { t: "Estudios normales: no hay que vigilar el riñón", ok: false, exp: "Hay hematuria con cilindros eritrocitarios." },
     ],
     cierrePaciente: EST.cierre({
       sencillo: "Explicarle al padre que los vasos pequeños de la piel, las articulaciones y el intestino se inflamaron después de la infección",
-      tecnicismo: "Cursa con vasculitis leucocitoclástica por depósito de IgA con nefropatía leve",
-      plan: "Explicar que suele mejorar sola en semanas, el manejo del dolor y que necesitará revisiones de orina y presión por varios meses",
+      tecnicismo: "Cursa con vasculitis leucocitoclástica por depósito de IgA con nefritis (síndrome nefrítico)",
+      plan: "Explicar que la piel y las articulaciones suelen mejorar solas, pero que el riñón está inflamado: necesita estudios, control de la presión y revisión con el nefrólogo pediatra",
       alarma: "Señalar signos de alarma: dolor abdominal intenso, vómito, sangre en heces u orina, hinchazón o poca orina",
       extra: ["Recomendar seguimiento con pediatría y valoración por nefrología si la orina empeora"],
       falsa: "Decirle que son moretones por jugar y que no regrese",
@@ -162,6 +180,7 @@ ECOE.register("casos", {
       "“Hago vitropresión: no desaparecen, es púrpura.”",
       "“Se palpan: es una vasculitis, no un problema de plaquetas.”",
       "“Están en zonas declives con artritis y dolor abdominal.”",
+      "“Orina color té, edema palpebral y TA alta: síndrome nefrítico.”",
     ],
   },
 });

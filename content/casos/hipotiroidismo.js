@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: mujer de 46 años con fatiga progresiva, intolerancia al frío, estreñimiento y menstruaciones abundantes.",
   dificultad: "Básico",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["hipotiroidismo"],
   paciente: {
     nombre: "L.P.G., 46 años",
     ficha: [["Sexo", "Femenino"], ["Ocupación", "Secretaria"], ["Escolaridad", "Carrera técnica"], ["Vive en", "Con su esposo y dos hijos"]],

@@ -8,6 +8,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: hombre de 21 años con un mes de cansancio, moretones sin golpes y fiebre desde hace una semana.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["anemico"],
   paciente: {
     avatar: "👨",
     nombre: "J.A.L., 21 años",

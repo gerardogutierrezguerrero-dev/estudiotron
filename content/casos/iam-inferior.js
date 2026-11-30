@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: hombre de 59 años, diabético y fumador, con dolor opresivo retroesternal de 50 minutos en reposo.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["cardiopatia-isquemica"],
   paciente: {
     nombre: "R.M.T., 59 años",
     ficha: [["Sexo", "Masculino"], ["Ocupación", "Comerciante"], ["Escolaridad", "Preparatoria"], ["Vive en", "Con su esposa e hijos"]],

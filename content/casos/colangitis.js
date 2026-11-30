@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: mujer de 52 años con dolor en el cuadrante superior derecho, fiebre con escalofríos, ictericia y orina oscura.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["ictericia"],
   paciente: {
     nombre: "G.E.S., 52 años",
     ficha: [["Sexo", "Femenino"], ["Ocupación", "Cocinera"], ["Escolaridad", "Primaria"], ["Vive en", "Con su esposo"]],

@@ -256,7 +256,17 @@ window.Caso = (() => {
       return `<h2>Cierre del caso</h2>
         <div class="box">${c.resumen}</div>
         ${c.hallazgos ? `<h3 style="margin-top:16px">Hallazgos que debías encontrar</h3>${C.tabla(c.hallazgos)}` : ""}
-        ${c.perlas ? `<div class="callout ok"><b>Perlas ECOE</b>${C.list(c.perlas)}</div>` : ""}`;
+        ${c.perlas ? `<div class="callout ok"><b>Perlas ECOE</b>${C.list(c.perlas)}</div>` : ""}
+        ${sxDelCaso()}`;
+    }
+
+    // Síndromes de «Por síndrome» que manifiesta la enfermedad del caso (enlazados si su página existe).
+    function sxDelCaso() {
+      if (!caso.sxClave?.length) return "";
+      const tit = id => ECOE.sindromes[id]?.titulo || ECOE.sindromesInfo?.[id] || id;
+      return `<div class="box sx-caso"><div><b>Síndrome que manifiesta esta enfermedad</b>
+        <div class="sx-caso-lista">${caso.sxClave.map(id => ECOE.sindromes[id]
+          ? `<a class="chip accent" href="#/ecoe/sindrome/${id}">${tit(id)}</a>` : `<span class="chip accent">${tit(id)}</span>`).join(" ")}</div></div></div>`;
     }
 
     function eResultado() {

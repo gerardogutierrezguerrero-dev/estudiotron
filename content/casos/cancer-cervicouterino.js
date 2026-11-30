@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: mujer de 44 años con sangrado poscoital y flujo fétido de 4 meses; nunca se ha hecho el Papanicolaou.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["anemico"],
   paciente: {
     nombre: "R.S.V., 44 años",
     ficha: [["Sexo", "Femenino"], ["Ocupación", "Trabajadora de maquiladora"], ["Escolaridad", "Secundaria"], ["Estado civil", "Casada"]],
@@ -17,6 +18,7 @@ ECOE.register("casos", {
     { cat: "sem", q: "¿Desde cuándo sangra y cómo es?", a: "Hace <b>4 meses</b>, <b>después de las relaciones</b>; ahora también manchado entre reglas.", clave: true },
     { cat: "sem", q: "¿Cómo es el flujo?", a: "<b>Café-rojizo, fétido</b>, continuo.", clave: true },
     { cat: "alarma", q: "¿Dolor pélvico, en la espalda o en las piernas? ¿Pérdida de peso?", a: "Dolor pélvico sordo leve; <b>bajó 4 kg</b> en 3 meses. Sin edema de piernas.", clave: true },
+    { cat: "alarma", q: "¿Se cansa, le falta el aire o siente palpitaciones?", a: "<b>Se cansa al subir escaleras</b> desde hace 2 meses y a veces siente el corazón acelerado.", clave: true },
     { cat: "alarma", q: "¿Cambios al orinar o al evacuar?", a: "No." },
     { cat: "riesgo", q: "Inicio de vida sexual, parejas, tamizaje y vacuna", a: "Inició a los <b>15 años</b>, <b>4 parejas</b>; <b>nunca se ha hecho Papanicolaou</b> ni prueba de VPH; no vacunada.", clave: true },
     { cat: "riesgo", q: "¿Fuma? ¿Anticonceptivos?", a: "<b>Fuma</b> 10 cigarrillos al día desde hace 20 años. Anticonceptivos orales por 10 años.", clave: true },
@@ -30,9 +32,17 @@ ECOE.register("casos", {
     { l: "IMC", v: "23 (bajó de 25)" },
   ],
   signosNota: "Signos estables; la pérdida de peso es un dato de alarma.",
-  inspeccionGeneral: "Ligera palidez de tegumentos.",
+  inspeccionGeneral: "Palidez de tegumentos.",
   exploracion: {
     regiones: [
+      {
+        id: "general",
+        nombre: "Datos de anemia",
+        orden: ["I"],
+        maniobras: [
+          { n: "Conjuntivas, palmas y lechos ungueales", fase: "I", rel: true, r: "<b>Conjuntivas y palmas pálidas</b>." },
+        ],
+      },
       {
         id: "ganglios",
         nombre: "Ganglios",
@@ -65,7 +75,8 @@ ECOE.register("casos", {
   sindromes: [
     { t: "Síndrome de sangrado uterino anormal (poscoital e intermenstrual)", ok: true, exp: "Sangrado tras el coito y entre reglas." },
     { t: "Síndrome de tumor cervical", ok: true, exp: "Lesión exofítica, friable, dura." },
-    { t: "Síndrome consuntivo inicial", ok: true, exp: "Pérdida de 4 kg y palidez." },
+    { t: "Síndrome anémico (por sangrado crónico)", ok: true, exp: "Cansancio al esfuerzo, palpitaciones y palidez de conjuntivas y palmas; la BH lo confirma (Hb 10.8, microcítica)." },
+    { t: "Síndrome consuntivo inicial", ok: true, exp: "Pérdida de 4 kg en 3 meses." },
     { t: "Síndrome de cervicovaginitis infecciosa", ok: false, exp: "El flujo fétido es por necrosis tumoral; hay una masa." },
     { t: "Síndrome de prolapso", ok: false },
   ],
@@ -84,11 +95,12 @@ ECOE.register("casos", {
     { t: "Marcadores tumorales (CA-125)", ok: false, exp: "No diagnostican cáncer cervical." },
   ],
   cierre: {
-    resumen: "<p>Mujer sin tamizaje, con factores para VPH persistente (inicio sexual temprano, varias parejas, tabaco, multiparidad), con <b>sangrado poscoital</b>, flujo fétido y pérdida de peso. Al espéculo hay una <b>lesión exofítica friable</b>. La biopsia confirma <b>carcinoma epidermoide</b> asociado a <b>VPH 16</b>, FIGO IB2.</p>",
+    resumen: "<p>Mujer sin tamizaje, con factores para VPH persistente (inicio sexual temprano, varias parejas, tabaco, multiparidad), con <b>sangrado poscoital</b>, flujo fétido, pérdida de peso y <b>síndrome anémico</b> por el sangrado crónico. Al espéculo hay una <b>lesión exofítica friable</b>. La biopsia confirma <b>carcinoma epidermoide</b> asociado a <b>VPH 16</b>, FIGO IB2.</p>",
     hallazgos: {
       cols: ["Hallazgo", "Qué significa"],
       filas: [
         ["Sangrado poscoital", "Lesión cervical friable"],
+        ["Conjuntivas y palmas pálidas, cansancio", "Síndrome anémico por pérdida crónica de sangre"],
         ["Lesión exofítica que sangra al contacto", "Tumor cervical"],
         ["Cérvix duro e irregular", "Infiltración"],
         ["Parametrios libres en el rectovaginal", "Enfermedad limitada al cérvix"],
@@ -157,6 +169,7 @@ ECOE.register("casos", {
       "“Al espéculo hay una lesión exofítica friable que sangra al contacto.”",
       "“No hago citología: la lesión visible se biopsia.”",
       "“En el rectovaginal los parametrios están libres.”",
+      "“Conjuntivas y palmas pálidas con cansancio: síndrome anémico.”",
     ],
   },
 });

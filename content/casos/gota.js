@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: hombre de 52 años despertado en la madrugada por dolor intenso, enrojecimiento e hinchazón del primer dedo del pie.",
   dificultad: "Básico",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["monoartritis"],
   paciente: {
     nombre: "H.D.C., 52 años",
     ficha: [["Sexo", "Masculino"], ["Ocupación", "Vendedor"], ["Escolaridad", "Licenciatura"], ["Vive en", "Con su esposa"]],

@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: hombre de 58 años con 5 días de fiebre, tos con flema y dolor costal derecho que empeora al inspirar.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["condensacion", "derrame-pleural", "insuficiencia-respiratoria"],
   paciente: {
     nombre: "J.L.P., 58 años",
     ficha: [["Sexo", "Masculino"], ["Ocupación", "Chofer de transporte público"], ["Escolaridad", "Secundaria"], ["Vive en", "Mexicali, con su esposa"]],

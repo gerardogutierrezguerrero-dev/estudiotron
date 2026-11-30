@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: estudiante de 19 años con cefalea intensa, fiebre y vómito desde ayer; hoy está somnoliento.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["meningeo"],
   paciente: {
     avatar: "🧑",
     nombre: "D.R.M., 19 años",

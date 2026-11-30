@@ -8,6 +8,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: mujer de 26 años con dolor abdominal de 12 horas que empezó alrededor del ombligo y ahora está abajo a la derecha.",
   dificultad: "Básico",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["abdomen-agudo"],
   paciente: {
     avatar: "👩",
     nombre: "L.F.S., 26 años",

@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: estudiante de 21 años, alto y delgado, con dolor torácico izquierdo y falta de aire que empezaron de golpe en reposo.",
   dificultad: "Básico",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["neumotorax"],
   paciente: {
     nombre: "A.S.R., 21 años",
     ficha: [["Sexo", "Masculino"], ["Ocupación", "Estudiante de ingeniería"], ["Talla / peso", "1.88 m / 62 kg (IMC 17.5)"], ["Vive en", "Con sus padres"]],

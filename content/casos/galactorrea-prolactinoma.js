@@ -1,0 +1,175 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. Guía de la Endocrine Society sobre hiperprolactinemia. */
+ECOE.register("casos", {
+  id: "galactorrea-prolactinoma",
+  sistema: "mama",
+  orden: 32,
+  titulo: "Sale leche del pezón y no le baja la regla",
+  resumen: "Estación ECOE-MT: mujer de 28 años con secreción lechosa por ambos pezones, 6 meses sin menstruar y dolor de cabeza; no está embarazada.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["hipogonadismo"],
+  paciente: {
+    nombre: "L.M.C., 28 años",
+    ficha: [["Sexo", "Femenino"], ["Ocupación", "Contadora"], ["Escolaridad", "Licenciatura"], ["Estado civil", "Casada"]],
+    motivo: "“Me sale como leche de los pezones y no me baja la regla desde hace medio año.”",
+    escenario: "Consulta externa. Viene sola.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Cómo es la secreción, de qué lado y desde cuándo?", a: "<b>Blanca, como leche</b>, de <b>los dos pezones</b>, desde hace 4 meses; sale sola o al apretar. Nunca con sangre.", clave: true },
+    { cat: "sem", q: "¿Cómo han sido sus menstruaciones?", a: "Regulares hasta hace un año; luego cada 2–3 meses y <b>desde hace 6 meses no menstrúa</b>.", clave: true },
+    { cat: "alarma", q: "¿Dolor de cabeza o cambios en la vista?", a: "<b>Cefalea frontal</b> casi diaria desde hace 3 meses; <b>choca con cosas que vienen de los lados</b>. Sin vómito.", clave: true },
+    { cat: "alarma", q: "¿Puede estar embarazada? ¿Bolitas en el seno?", a: "Prueba de embarazo casera negativa dos veces. No se ha notado bolitas.", clave: true },
+    { cat: "riesgo", q: "¿Toma algún medicamento (para náusea, ánimo, psiquiátricos) o anticonceptivos?", a: "Ninguno: <b>no toma metoclopramida, antipsicóticos ni antidepresivos</b>. Dejó los anticonceptivos hace 2 años.", clave: true },
+    { cat: "riesgo", q: "¿Cansancio, frío, estreñimiento? ¿Bochornos, resequedad vaginal, deseo sexual?", a: "Sin síntomas de hipotiroidismo. <b>Resequedad vaginal</b> y <b>menos deseo sexual</b>; sin bochornos. Llevan un año buscando embarazo sin lograrlo.", clave: true },
+    { q: "¿Cambios en el vello o acné?", a: "No." },
+  ],
+  signos: [
+    { l: "TA", v: "116/74" },
+    { l: "FC", v: "74 lpm" },
+    { l: "FR", v: "15 rpm" },
+    { l: "Temp", v: "36.5 °C" },
+    { l: "IMC", v: "22" },
+  ],
+  signosNota: "Signos normales. El problema no es hemodinámico: busca la causa de la galactorrea y de la amenorrea.",
+  inspeccionGeneral: "Tranquila, buen estado general; sin hirsutismo, acné ni estigmas de Cushing.",
+  exploracion: {
+    regiones: [
+      {
+        id: "mamas",
+        nombre: "Mamas",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Inspección comparativa (brazos abajo, arriba y en las caderas)", fase: "I", rel: true, r: "Simétricas, sin retracciones, piel de naranja ni lesiones del pezón." },
+          { n: "Palpación de los cuatro cuadrantes y la cola axilar", fase: "P", rel: true, r: "<b>Sin masas</b>; tejido glandular homogéneo." },
+          { n: "Expresión suave del pezón", fase: "P", rel: true, r: "<b>Secreción lechosa bilateral</b>, por <b>varios conductos</b>, sin sangre." },
+        ],
+      },
+      {
+        id: "ganglios",
+        nombre: "Ganglios",
+        orden: ["P"],
+        maniobras: [
+          { n: "Axilares, supra e infraclaviculares", fase: "P", rel: true, r: "Sin adenopatías." },
+        ],
+      },
+      {
+        id: "neuro",
+        nombre: "Campos visuales y nervios craneales",
+        maniobras: [
+          { n: "Campimetría por confrontación", fase: "NC", rel: true, r: "<b>No ve el dedo en los cuadrantes temporales superiores de ambos ojos</b> (cuadrantanopsia bitemporal superior)." },
+          { n: "Fondo de ojo", fase: "NC", rel: true, r: "Sin papiledema." },
+          { n: "Movimientos oculares", fase: "NC", rel: false, r: "Completos." },
+        ],
+      },
+      {
+        id: "tiroides",
+        nombre: "Tiroides y vello",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Distribución del vello", fase: "I", rel: true, r: "Normal: sin hirsutismo (aleja el ovario poliquístico)." },
+          { n: "Palpación de tiroides", fase: "P", rel: true, r: "Normal." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome de galactorrea (secreción lechosa bilateral multiductal)", ok: true, exp: "Leche por ambos pezones y varios conductos, sin embarazo ni lactancia." },
+    { t: "Síndrome de hipogonadismo (hipogonadotrópico)", ok: true, exp: "Amenorrea, resequedad vaginal, menos deseo sexual e infertilidad: la prolactina apaga la GnRH." },
+    { t: "Síndrome de compresión quiasmática", ok: true, exp: "Cuadrantanopsia bitemporal superior y cefalea: tumor de la silla turca." },
+    { t: "Síndrome de masa mamaria sospechosa de malignidad", ok: false, exp: "No hay masa; la secreción es lechosa, bilateral y multiductal (la sospechosa es unilateral, de un conducto y con sangre)." },
+    { t: "Síndrome climatérico", ok: false, exp: "Tiene 28 años y no hay bochornos; en el climaterio la FSH está alta, aquí está baja." },
+    { t: "Síndrome cráneo-hipertensivo", ok: false, exp: "Sin vómito ni papiledema." },
+  ],
+  diagnostico: [
+    { t: "Macroprolactinoma con hipogonadismo hipogonadotrópico y compresión del quiasma", ok: true, exp: "Galactorrea + amenorrea + defecto visual bitemporal, sin fármacos ni embarazo." },
+    { t: "Embarazo", ok: false, exp: "Siempre se descarta primero: la β-hCG es negativa." },
+    { t: "Hipotiroidismo primario", ok: false, exp: "Puede elevar la prolactina, pero no hay síntomas y la TSH es normal." },
+    { t: "Síndrome de ovario poliquístico", ok: false, exp: "No hay hirsutismo, acné ni obesidad; no explica la galactorrea ni el defecto visual." },
+  ],
+  estudios: [
+    { t: "Prueba de embarazo (β-hCG)", ok: true, resultado: "<b>Negativa</b>." },
+    { t: "Prolactina sérica", ok: true, resultado: "<b>186 ng/mL</b> (normal &lt; 25)." },
+    { t: "TSH, T4 libre y creatinina", ok: true, resultado: "Normales." },
+    { t: "LH, FSH y estradiol", ok: true, resultado: "<b>LH y FSH bajas</b>; <b>estradiol bajo</b>." },
+    { t: "RM de hipófisis con gadolinio", ok: true, resultado: "<b>Macroadenoma de 14 mm</b> con extensión supraselar que <b>toca el quiasma óptico</b>." },
+    { t: "Campimetría formal", ok: true, resultado: "Cuadrantanopsia bitemporal superior." },
+    { t: "Mamografía y biopsia de mama", ok: false, exp: "No hay masa ni secreción sospechosa: la galactorrea bilateral lechosa es hormonal." },
+  ],
+  cierre: {
+    resumen: "<p>Mujer de 28 años con <b>galactorrea bilateral</b>, <b>amenorrea</b> de 6 meses, infertilidad, cefalea y <b>defecto visual bitemporal</b>. β-hCG negativa, sin fármacos que eleven la prolactina y TSH normal. Prolactina 186 ng/mL con LH, FSH y estradiol bajos (<b>hipogonadismo hipogonadotrópico</b>) y macroadenoma de 14 mm en la RM: <b>macroprolactinoma</b>.</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Secreción lechosa bilateral, varios conductos", "Galactorrea hormonal, no lesión de un conducto"],
+        ["Amenorrea, resequedad vaginal, menos deseo sexual", "Hipogonadismo: la prolactina inhibe la GnRH"],
+        ["Cuadrantanopsia bitemporal superior", "El adenoma comprime el quiasma desde abajo"],
+        ["Mamas sin masas", "Aleja una causa mamaria"],
+      ],
+    },
+    perlas: [
+      "Galactorrea + amenorrea: primero <b>β-hCG</b>, luego <b>fármacos</b>, <b>TSH</b> y <b>creatinina</b>; después prolactina y RM.",
+      "En toda galactorrea explora los <b>campos visuales</b> por confrontación.",
+      "Secreción <b>unilateral, de un conducto y con sangre</b> es la que hace pensar en lesión de la mama.",
+    ],
+    tratamiento: "<ul><li>Agonista dopaminérgico (cabergolina) aun con compresión del quiasma: reduce el tumor y la prolactina.</li><li>Campimetría y prolactina de control; cirugía si no responde.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente femenina de 28 años con secreción por el pezón. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle que revisaré sus mamas y su vista, pedir consentimiento para la exploración mamaria, cuidar su privacidad y ofrecer chaperón"),
+    signosInterp: [
+      { t: "Signos vitales normales; el problema es hormonal, no hemodinámico", ok: true },
+      { t: "Hipertensión por la cefalea", ok: false, exp: "TA 116/74." },
+      { t: "Fiebre por mastitis", ok: false, exp: "Afebril." },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué órgano está afectado y qué hormona produce los síntomas?", ops: [
+        { t: "La hipófisis anterior: un adenoma de lactotropos produce prolactina en exceso", ok: true },
+        { t: "El ovario: falla ovárica primaria", ok: false, exp: "La FSH estaría alta; aquí está baja." },
+        { t: "La mama: un papiloma intraductal", ok: false, exp: "Da secreción unilateral sanguinolenta de un conducto." },
+      ] },
+      { item: "B2", q: "¿Cómo explicas la amenorrea y el defecto visual?", ops: [
+        { t: "La prolactina inhibe la GnRH (bajan LH, FSH y estrógenos: hipogonadismo); el tumor crece hacia arriba y comprime las fibras nasales del quiasma, que ven los campos temporales", ok: true },
+        { t: "La cefalea causa la amenorrea", ok: false },
+        { t: "El defecto visual es por miopía", ok: false, exp: "Un defecto bitemporal es del quiasma, no del ojo." },
+      ] },
+      { item: "B3", q: "¿Qué causas de hiperprolactinemia descartaste en la historia?", ops: [
+        { t: "Embarazo, fármacos (metoclopramida, antipsicóticos), hipotiroidismo e insuficiencia renal", ok: true },
+        { t: "Ninguna: solo importa la RM", ok: false },
+        { t: "El estrés del trabajo como única causa", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Descartar embarazo, medir prolactina, TSH y creatinina, pedir RM de hipófisis y campimetría, y referir a endocrinología", ok: true },
+        { t: "Mamografía y biopsia", ok: false },
+        { t: "Dar anticonceptivos para que regrese la regla", ok: false, exp: "Tapa el síntoma y no trata el tumor." },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Embarazo", ok: true, exp: "β-hCG negativa." },
+      { t: "Hiperprolactinemia por fármacos", ok: true, exp: "No toma ninguno que la eleve." },
+      { t: "Hipotiroidismo primario", ok: true, exp: "TSH normal." },
+      { t: "Adenoma no funcionante con compresión del tallo", ok: true, exp: "Suele dar prolactina &lt; 100; con 186 y macroadenoma es prolactinoma." },
+      { t: "Papiloma intraductal", ok: false, exp: "Secreción unilateral, de un conducto y sanguinolenta." },
+      { t: "Cáncer de mama", ok: false, exp: "No hay masa ni secreción sospechosa." },
+    ],
+    interpretacion: [
+      { t: "β-hCG negativa, prolactina 186 con LH, FSH y estradiol bajos y macroadenoma de 14 mm que toca el quiasma: macroprolactinoma con hipogonadismo hipogonadotrópico", ok: true },
+      { t: "Falla ovárica prematura", ok: false, exp: "La FSH estaría alta." },
+      { t: "Hiperprolactinemia por estrés", ok: false, exp: "Hay un macroadenoma." },
+      { t: "Estudios normales", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle que una glándula en la base del cerebro produce de más la hormona de la leche, y que eso detiene la regla y aprieta el nervio de la vista",
+      tecnicismo: "Presenta macroprolactinoma con hipogonadismo hipogonadotrópico y compresión quiasmática",
+      plan: "Explicar que se le referirá a endocrinología, que suele tratarse con pastillas que encogen el tumor y que puede recuperar la regla y la fertilidad",
+      alarma: "Señalar signos de alarma: cefalea súbita e intensa, pérdida brusca de la vista o visión doble",
+      extra: ["Explicar que el problema no está en sus mamas y que no necesita mamografía por ahora"],
+      falsa: "Decirle que es normal, que no se apriete los pezones y que regrese si no le baja",
+    }),
+    verbaliza: [
+      "“Secreción lechosa bilateral por varios conductos, sin masas: galactorrea.”",
+      "“Primero descarto embarazo y fármacos.”",
+      "“Por confrontación no ve los cuadrantes temporales superiores: compresión del quiasma.”",
+      "“La amenorrea con libido baja es un hipogonadismo.”",
+    ],
+  },
+});

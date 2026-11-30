@@ -1,0 +1,168 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. Guía ATA 2016 de hipertiroidismo y otras causas de tirotoxicosis. */
+ECOE.register("casos", {
+  id: "tiroiditis-subaguda",
+  sistema: "cabeza-cuello",
+  orden: 36,
+  titulo: "Dolor en el cuello y el corazón acelerado",
+  resumen: "Estación ECOE-MT: mujer de 38 años con dolor en la parte anterior del cuello que se irradia al oído, palpitaciones y temblor, 3 semanas después de un catarro.",
+  dificultad: "Intermedio",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["hipertiroidismo"],
+  paciente: {
+    nombre: "E.F.L., 38 años",
+    ficha: [["Sexo", "Femenino"], ["Ocupación", "Maestra"], ["Escolaridad", "Licenciatura"], ["Estado civil", "Casada"]],
+    motivo: "“Me duele mucho el cuello, al frente, y siento el corazón muy rápido.”",
+    escenario: "Consulta de urgencias.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Dónde duele exactamente, desde cuándo y a dónde se corre?", a: "<b>Al frente del cuello, abajo de la manzana de Adán</b>, desde hace <b>10 días</b>; se corre a la <b>mandíbula y al oído derecho</b>; duele más al tragar y al voltear.", clave: true },
+    { cat: "sem", q: "¿Palpitaciones, temblor, calor, cambios de peso?", a: "<b>Palpitaciones</b>, <b>temblor de manos</b>, nerviosismo, <b>no tolera el calor</b>; bajó 2 kg sin dieta.", clave: true },
+    { cat: "alarma", q: "¿Le falta el aire, tiene dolor de pecho o se ha desmayado? ¿Puede tragar líquidos?", a: "No; traga con dolor pero puede. Sin dificultad para respirar.", clave: true },
+    { cat: "alarma", q: "¿Fiebre? ¿Dolor de garganta o de oído antes?", a: "<b>Catarro hace 3 semanas</b>; ahora <b>febrícula</b> por las tardes. Sin pus en la garganta ni salida de líquido del oído.", clave: true },
+    { cat: "riesgo", q: "¿Ojos saltones, visión doble, enfermedades de tiroides en usted o su familia?", a: "Sin molestias en los ojos; nadie en la familia con tiroides.", clave: true },
+    { cat: "riesgo", q: "¿Toma hormonas tiroideas, amiodarona, yodo o suplementos para bajar de peso? ¿Embarazo o parto reciente?", a: "No toma nada; último parto hace 6 años.", clave: true },
+    { q: "¿Cómo está su menstruación?", a: "Regular, más escasa." },
+  ],
+  signos: [
+    { l: "TA", v: "134/68" },
+    { l: "FC", v: "112 lpm", estado: "alto" },
+    { l: "FR", v: "18 rpm" },
+    { l: "Temp", v: "37.9 °C", estado: "alto" },
+    { l: "SpO₂", v: "98 %" },
+  ],
+  signosNota: "Taquicardia con TA diferencial amplia (134/68) y febrícula: estado hiperdinámico por exceso de hormona tiroidea.",
+  inspeccionGeneral: "Inquieta, piel caliente y húmeda, temblor fino de manos; mantiene el cuello rígido por dolor.",
+  exploracion: {
+    regiones: [
+      {
+        id: "tiroides",
+        nombre: "Tiroides",
+        orden: ["I", "P", "A"],
+        maniobras: [
+          { n: "Inspección del cuello en extensión y al deglutir", fase: "I", rel: true, r: "Aumento discreto y simétrico de la tiroides; sin eritema de la piel." },
+          { n: "Palpación por abordaje posterior", fase: "P", rel: true, r: "Tiroides 1.5 veces su tamaño, <b>firme y muy dolorosa</b>, más en el lóbulo derecho; <b>sin nódulos</b> ni fluctuación." },
+          { n: "Auscultación de la tiroides", fase: "A", rel: true, r: "<b>Sin soplo</b> (en Graves suele haber soplo por hipervascularidad)." },
+        ],
+      },
+      {
+        id: "cuello",
+        nombre: "Ganglios, faringe y oído",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Orofaringe con abatelenguas", fase: "I", rel: true, r: "Sin exudado ni abombamiento de pilares." },
+          { n: "Otoscopia derecha", fase: "I", rel: true, r: "Normal: la otalgia es referida." },
+          { n: "Ganglios cervicales", fase: "P", rel: true, r: "Sin adenopatías." },
+        ],
+      },
+      {
+        id: "ojos",
+        nombre: "Ojos y signos periféricos",
+        maniobras: [
+          { n: "Inspección de ojos (exoftalmos, retracción palpebral)", fase: "I", rel: true, r: "<b>Sin exoftalmos</b> ni edema periorbitario; mirada fija leve." },
+          { n: "Temblor con manos extendidas", fase: "I", rel: true, r: "Temblor fino." },
+          { n: "Reflejos osteotendinosos", fase: "R", rel: true, r: "Vivos (3+), con relajación rápida." },
+          { n: "Ruidos cardiacos", fase: "A", rel: false, r: "Rítmicos, taquicárdicos, sin soplos." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome tirotóxico (hipertiroidismo clínico)", ok: true, exp: "Palpitaciones, temblor fino, intolerancia al calor, pérdida de peso, piel caliente, taquicardia e hiperreflexia." },
+    { t: "Síndrome doloroso cervical anterior (tiroiditis)", ok: true, exp: "Tiroides firme y muy dolorosa con dolor irradiado a mandíbula y oído." },
+    { t: "Síndrome febril", ok: true, exp: "37.9 °C tras una infección viral." },
+    { t: "Síndrome hipotiroideo", ok: false, exp: "Hoy todo es exceso de hormona; puede aparecer en semanas, al vaciarse la glándula." },
+    { t: "Síndrome faringoamigdalino", ok: false, exp: "La faringe es normal: el dolor al tragar es de la tiroides." },
+    { t: "Oftalmopatía tiroidea", ok: false, exp: "Sin exoftalmos ni edema periorbitario (eso es de Graves)." },
+  ],
+  diagnostico: [
+    { t: "Tiroiditis subaguda granulomatosa (de Quervain) en fase tirotóxica", ok: true, exp: "Tiroides dolorosa después de un catarro, con tirotoxicosis y febrícula." },
+    { t: "Enfermedad de Graves", ok: false, exp: "Tiroides indolora, con soplo y exoftalmos; captación alta." },
+    { t: "Hemorragia dentro de un nódulo", ok: false, exp: "Da dolor súbito en un nódulo; aquí la tiroides es difusa y sin nódulos." },
+    { t: "Tiroiditis aguda supurativa", ok: false, exp: "Fiebre alta, eritema y fluctuación; la función suele ser normal." },
+  ],
+  estudios: [
+    { t: "TSH y T4 libre", ok: true, resultado: "<b>TSH &lt; 0.01</b> mUI/L; <b>T4 libre 3.1 ng/dL</b> (alta)." },
+    { t: "VSG y PCR", ok: true, resultado: "<b>VSG 82 mm/h</b>, PCR elevada." },
+    { t: "Captación de yodo radiactivo (o gammagrafía)", ok: true, resultado: "<b>Captación muy baja</b> (1 % a 24 h): la glándula libera hormona guardada, no la fabrica." },
+    { t: "Anticuerpos contra el receptor de TSH", ok: true, resultado: "Negativos." },
+    { t: "USG tiroideo", ok: true, resultado: "Zonas hipoecoicas mal definidas, <b>flujo Doppler disminuido</b>, sin nódulos." },
+    { t: "Biopsia por aspiración con aguja fina de inicio", ok: false, exp: "No hay nódulo; el cuadro y la captación baja bastan." },
+  ],
+  cierre: {
+    resumen: "<p>Mujer de 38 años con <b>dolor tiroideo</b> irradiado a mandíbula y oído 3 semanas después de un catarro, febrícula y <b>síndrome tirotóxico</b>. Tiroides firme, muy dolorosa, sin nódulos, soplo ni exoftalmos. TSH suprimida, T4 libre alta, <b>VSG 82</b> y <b>captación de yodo muy baja</b>: <b>tiroiditis subaguda</b> en fase tirotóxica.</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Tiroides firme y muy dolorosa", "Inflamación de la glándula (tiroiditis)"],
+        ["Taquicardia, temblor fino, hiperreflexia, piel caliente", "Síndrome tirotóxico"],
+        ["Sin soplo ni exoftalmos", "Aleja Graves"],
+        ["Captación de yodo baja", "Hormona liberada por destrucción, no por producción"],
+      ],
+    },
+    perlas: [
+      "Tirotoxicosis + <b>tiroides dolorosa</b> + VSG alta = tiroiditis subaguda.",
+      "La <b>captación</b> separa: alta en Graves y nódulo tóxico; baja en tiroiditis y hormona exógena.",
+      "Ausculta la tiroides: el <b>soplo</b> orienta a Graves.",
+    ],
+    tratamiento: "<ul><li>AINE o prednisona si el dolor es intenso; β-bloqueador para las palpitaciones y el temblor.</li><li><b>No</b> se dan antitiroideos (la glándula no está fabricando hormona); vigilar la fase hipotiroidea en 4–8 semanas.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente femenina de 38 años con dolor en el cuello y palpitaciones. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle que revisaré su cuello por detrás y que puede doler al palparlo, pedir permiso y avisarle antes de cada maniobra"),
+    signosInterp: [
+      { t: "Taquicardia, TA diferencial amplia y febrícula: estado hiperdinámico por exceso de hormona tiroidea", ok: true },
+      { t: "Choque séptico", ok: false, exp: "TA sistólica normal y buena perfusión." },
+      { t: "Signos normales", ok: false },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Qué órgano está afectado y por qué sobra hormona?", ops: [
+        { t: "La tiroides se inflama (probablemente tras un virus), se destruyen los folículos y se libera la hormona ya almacenada", ok: true },
+        { t: "La hipófisis produce TSH de más", ok: false, exp: "La TSH está suprimida." },
+        { t: "Anticuerpos estimulan el receptor de TSH", ok: false, exp: "Eso es Graves; aquí son negativos." },
+      ] },
+      { item: "B2", q: "¿Cómo explicas el dolor de oído y al tragar?", ops: [
+        { t: "Es dolor referido: la tiroides inflamada comparte inervación con mandíbula y oído, y se mueve al deglutir", ok: true },
+        { t: "Tiene otitis media", ok: false, exp: "La otoscopia es normal." },
+        { t: "Es una faringoamigdalitis", ok: false, exp: "La faringe es normal." },
+      ] },
+      { item: "B3", q: "¿Qué antecedente es clave?", ops: [
+        { t: "Una infección respiratoria viral 2–8 semanas antes", ok: true },
+        { t: "Haber tenido un parto hace 6 años", ok: false, exp: "La tiroiditis posparto ocurre en el primer año y no duele." },
+        { t: "Ser maestra", ok: false },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Confirmar la tirotoxicosis (TSH, T4 libre), demostrar inflamación (VSG) y captación baja para separarla de Graves; controlar síntomas con β-bloqueador y AINE", ok: true },
+        { t: "Iniciar metimazol de inmediato", ok: false, exp: "No sirve si la glándula no fabrica hormona." },
+        { t: "Antibiótico por la fiebre", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Enfermedad de Graves", ok: true, exp: "Indolora, con soplo, exoftalmos y captación alta." },
+      { t: "Tiroiditis aguda supurativa", ok: true, exp: "Más fiebre, eritema y fluctuación." },
+      { t: "Hemorragia en un nódulo", ok: true, exp: "El USG no muestra nódulos." },
+      { t: "Tirotoxicosis por hormona exógena", ok: true, exp: "No toma hormona; la tiroides no dolería." },
+      { t: "Absceso periamigdalino", ok: false, exp: "Pilares y úvula normales." },
+      { t: "Linfoma", ok: false, exp: "No hay adenopatías." },
+    ],
+    interpretacion: [
+      { t: "TSH suprimida, T4 libre alta, VSG 82 y captación de yodo muy baja con anticuerpos negativos: tiroiditis subaguda en fase tirotóxica", ok: true },
+      { t: "Enfermedad de Graves", ok: false, exp: "La captación sería alta." },
+      { t: "Hipotiroidismo", ok: false, exp: "La T4 está alta." },
+      { t: "Estudios normales", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle que su tiroides se inflamó después del catarro y está soltando de golpe la hormona que tenía guardada",
+      tecnicismo: "Presenta tiroiditis subaguda granulomatosa de De Quervain en fase tirotóxica",
+      plan: "Explicar que tomará antiinflamatorio para el dolor y otro medicamento para las palpitaciones, que suele curarse sola en semanas y que se repetirán estudios",
+      alarma: "Señalar signos de alarma: dolor de pecho, falta de aire, desmayo o no poder tragar",
+      extra: ["Avisarle que después puede sentirse cansada y con frío unas semanas, y que eso también se revisa"],
+      falsa: "Decirle que es una infección de garganta y que tome antibiótico",
+    }),
+    verbaliza: [
+      "“Palpo la tiroides por detrás: firme y muy dolorosa, sin nódulos.”",
+      "“Ausculto la tiroides: no hay soplo.”",
+      "“No hay exoftalmos.”",
+      "“Taquicardia, temblor fino e hiperreflexia: síndrome tirotóxico.”",
+    ],
+  },
+});

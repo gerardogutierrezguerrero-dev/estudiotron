@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: adolescente de 12 años con edema palpebral, orina oscura y cefalea, dos semanas después de una infección de garganta.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["nefritico"],
   paciente: {
     nombre: "E.R.C., 12 años",
     ficha: [["Sexo", "Masculino"], ["Escolaridad", "Sexto de primaria"], ["Informante", "Su madre (confiable)"], ["Vive en", "Con sus padres y dos hermanos"]],

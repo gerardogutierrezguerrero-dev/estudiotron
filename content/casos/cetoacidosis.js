@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: joven de 17 años con diabetes tipo 1 que dejó la insulina; vómito, dolor abdominal y respiración rápida y profunda.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["choque"],
   paciente: {
     nombre: "V.A.M., 17 años",
     ficha: [["Sexo", "Femenino"], ["Escolaridad", "Preparatoria"], ["Informante", "Ella y su madre"], ["Vive en", "Con sus padres"]],
@@ -23,15 +24,15 @@ ECOE.register("casos", {
     { q: "¿Ha bajado de peso?", a: "Unos 3 kg en el último mes." },
   ],
   signos: [
-    { l: "TA", v: "100/62", estado: "bajo" },
-    { l: "FC", v: "124 lpm", estado: "alto" },
+    { l: "TA", v: "88/54", estado: "bajo" },
+    { l: "FC", v: "128 lpm", estado: "alto" },
     { l: "FR", v: "30 rpm (profunda)", estado: "alto" },
     { l: "Temp", v: "37.6 °C" },
     { l: "SpO₂", v: "99 %" },
     { l: "Glucosa capilar", v: "“HI” (&gt; 500 mg/dL)", estado: "alto" },
   ],
-  signosNota: "Taquicardia y TA baja por <b>deshidratación</b>; respiración rápida y <b>profunda</b> con SpO₂ normal: es <b>Kussmaul</b> (compensación de una acidosis metabólica), no un problema pulmonar.",
-  inspeccionGeneral: "Somnolienta pero responde, mucosas muy secas, ojos hundidos, <b>aliento afrutado</b>, respiración amplia y regular.",
+  signosNota: "TA sistólica &lt; 90 con taquicardia: <b>choque hipovolémico</b> por la deshidratación de la diuresis osmótica; respiración rápida y <b>profunda</b> con SpO₂ normal: es <b>Kussmaul</b> (compensación de una acidosis metabólica), no un problema pulmonar.",
+  inspeccionGeneral: "Somnolienta pero responde, mucosas muy secas, ojos hundidos, extremidades frías, <b>aliento afrutado</b>, respiración amplia y regular.",
   exploracion: {
     regiones: [
       {
@@ -41,7 +42,7 @@ ECOE.register("casos", {
         maniobras: [
           { n: "Estado de alerta (Glasgow)", fase: "M", rel: true, r: "Glasgow 14 (confusa)." },
           { n: "Mucosas, ojos y pliegue cutáneo", fase: "I", rel: true, r: "<b>Mucosas secas</b>, ojos hundidos, pliegue que tarda en regresar." },
-          { n: "Llenado capilar", fase: "P", rel: true, r: "3 segundos." },
+          { n: "Llenado capilar", fase: "P", rel: true, r: "<b>4 segundos</b>; extremidades frías y pulsos radiales débiles." },
         ],
       },
       {
@@ -67,7 +68,7 @@ ECOE.register("casos", {
   },
   sindromes: [
     { t: "Síndrome hiperglucémico con cetoacidosis", ok: true, exp: "Poliuria, polidipsia, Kussmaul, aliento afrutado, glucosa muy alta." },
-    { t: "Síndrome de deshidratación / hipovolemia", ok: true, exp: "Mucosas secas, taquicardia, TA baja, llenado lento." },
+    { t: "Estado de choque hipovolémico", ok: true, exp: "TA 88/54, FC 128, llenado de 4 s y extremidades frías: hipoperfusión por la pérdida de agua de la diuresis osmótica." },
     { t: "Síndrome doloroso abdominal no quirúrgico", ok: true, exp: "Dolor difuso sin irritación peritoneal (por la cetosis)." },
     { t: "Síndrome de abdomen agudo quirúrgico", ok: false, exp: "Sin rigidez ni rebote; mejora con el tratamiento de la cetoacidosis." },
     { t: "Síndrome de insuficiencia respiratoria", ok: false, exp: "SpO₂ 99 %, pulmones normales: la taquipnea es compensadora." },
@@ -87,28 +88,29 @@ ECOE.register("casos", {
     { t: "TC de abdomen", ok: false, exp: "El dolor se explica por la cetoacidosis; reconsiderar si persiste tras corregirla." },
   ],
   cierre: {
-    resumen: "<p>Adolescente con DM1 que suspendió la insulina: poliuria, polidipsia, vómito, dolor abdominal, <b>Kussmaul</b>, aliento afrutado y deshidratación. Glucosa 486, β-hidroxibutirato 6.2 y pH 7.12 cumplen criterios de <b>cetoacidosis diabética</b> (consenso 2024); la IVU es un desencadenante probable.</p>",
+    resumen: "<p>Adolescente con DM1 que suspendió la insulina: poliuria, polidipsia, vómito, dolor abdominal, <b>Kussmaul</b>, aliento afrutado y <b>choque hipovolémico</b> por deshidratación. Glucosa 486, β-hidroxibutirato 6.2 y pH 7.12 cumplen criterios de <b>cetoacidosis diabética</b> (consenso 2024); la IVU es un desencadenante probable.</p>",
     hallazgos: {
       cols: ["Hallazgo", "Qué significa"],
       filas: [
         ["Respiración profunda con SpO₂ normal", "Kussmaul: compensación de acidosis"],
         ["Aliento afrutado", "Cetonas (acetona)"],
-        ["Mucosas secas, taquicardia, TA baja", "Diuresis osmótica e hipovolemia"],
+        ["TA 88/54, llenado de 4 s, extremidades frías", "Choque hipovolémico por la diuresis osmótica"],
         ["Dolor abdominal sin peritonismo", "Cetosis, no abdomen quirúrgico"],
       ],
     },
     perlas: [
       "Taquipnea con <b>pulmones limpios</b> y SpO₂ normal: piensa en <b>acidosis metabólica</b>.",
       "El potasio puede estar alto al inicio aunque el corporal total esté bajo: la insulina lo mete a la célula.",
+      "TA &lt; 90, llenado lento y extremidades frías ya es <b>choque hipovolémico</b>: cristaloide en bolo antes que nada.",
       "Busca siempre el <b>desencadenante</b>: infección, omisión de insulina, infarto, embarazo.",
     ],
-    tratamiento: "<ul><li>Líquidos IV (solución salina), después insulina en infusión cuando el K ≥ 3.5.</li><li>Reponer potasio según niveles; glucosa IV cuando baje a ~250.</li><li>Tratar la IVU; educación sobre insulina en días de enfermedad.</li></ul>",
+    tratamiento: "<ul><li>Bolo de cristaloide por el choque (solución salina o Hartmann), después insulina en infusión cuando el K ≥ 3.5.</li><li>Reponer potasio según niveles; glucosa IV cuando baje a ~250.</li><li>Tratar la IVU; educación sobre insulina en días de enfermedad.</li></ul>",
   },
   estacion: {
     puerta: "Paciente femenina de 17 años con vómito y dolor abdominal. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique a la paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
     entrada: EST.entrada("Presentarme con ella y con su madre, explicar lo que haré y pedir permiso; ofrecer privacidad para preguntas personales"),
     signosInterp: [
-      { t: "Taquicardia y TA baja por deshidratación; taquipnea profunda con SpO₂ normal (Kussmaul) y glucosa capilar muy alta", ok: true },
+      { t: "Choque hipovolémico (TA 88/54, FC 128, llenado de 4 s) por deshidratación; taquipnea profunda con SpO₂ normal (Kussmaul) y glucosa capilar muy alta", ok: true },
       { t: "Insuficiencia respiratoria por neumonía", ok: false, exp: "SpO₂ 99 % y pulmones limpios." },
       { t: "Signos normales salvo la glucosa", ok: false },
     ],
@@ -137,7 +139,7 @@ ECOE.register("casos", {
     diferenciales: [
       { t: "Estado hiperglucémico hiperosmolar", ok: true, exp: "Pueden superponerse; aquí la acidosis y las cetonas predominan." },
       { t: "Abdomen agudo (apendicitis, pancreatitis)", ok: true, exp: "Reevaluar si el dolor no mejora con la corrección." },
-      { t: "Acidosis láctica por sepsis", ok: true, exp: "Considerar si hay choque; las cetonas confirman CAD." },
+      { t: "Acidosis láctica por sepsis", ok: true, exp: "Hay choque: el lactato y los cultivos ayudan a descartarla; las cetonas confirman CAD." },
       { t: "Cetosis por ayuno", ok: true, exp: "Da cetonas con glucosa normal y acidosis leve." },
       { t: "Crisis asmática", ok: false, exp: "No hay sibilancias y la SpO₂ es normal." },
       { t: "Hipoglucemia", ok: false, exp: "La glucosa está muy alta." },
@@ -159,6 +161,7 @@ ECOE.register("casos", {
     verbaliza: [
       "“Respira profundo con SpO₂ normal y pulmones limpios: respiración de Kussmaul.”",
       "“Aliento afrutado: cetonas.”",
+      "“TA de 88/54 con llenado de 4 segundos: está en choque hipovolémico.”",
       "“El dolor abdominal no tiene rigidez ni rebote: es por la cetosis.”",
       "“Busco el desencadenante: omisión de insulina e infección urinaria.”",
     ],

@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: mujer de 20 años con dolor abdominal bajo bilateral de 3 días, fiebre y flujo vaginal amarillento.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["abdomen-agudo"],
   paciente: {
     nombre: "Y.G.P., 20 años",
     ficha: [["Sexo", "Femenino"], ["Ocupación", "Estudiante"], ["Escolaridad", "Universidad"], ["Estado civil", "Soltera"]],
@@ -39,7 +40,7 @@ ECOE.register("casos", {
         orden: ["I", "A", "Pe", "P"],
         maniobras: [
           { n: "Auscultación", fase: "A", rel: false, r: "Ruidos presentes." },
-          { n: "Palpación del hipogastrio y fosas iliacas", fase: "P", rel: true, r: "Dolor bilateral en hipogastrio con defensa leve; sin rebote generalizado." },
+          { n: "Palpación del hipogastrio y fosas iliacas", fase: "P", rel: true, r: "Dolor bilateral en hipogastrio con defensa y <b>rebote (Blumberg) positivo en hipogastrio</b>; resto del abdomen blando, sin rebote generalizado." },
           { n: "Palpación del hipocondrio derecho", fase: "P", rel: true, r: "Dolor leve (posible perihepatitis)." },
           { n: "Signos apendiculares (McBurney, Rovsing, psoas)", fase: "P", rel: true, r: "Negativos." },
         ],
@@ -69,7 +70,8 @@ ECOE.register("casos", {
     { t: "Síndrome de dolor pélvico inflamatorio", ok: true, exp: "Dolor a la movilización cervical, uterino y anexial." },
     { t: "Síndrome de cervicitis mucopurulenta", ok: true, exp: "Secreción mucopurulenta y cérvix friable." },
     { t: "Síndrome febril", ok: true, exp: "38.5 °C con taquicardia." },
-    { t: "Síndrome de abdomen agudo quirúrgico", ok: false, exp: "Sin rebote generalizado y signos apendiculares negativos." },
+    { t: "Síndrome de irritación peritoneal pélvica (abdomen agudo inflamatorio)", ok: true, exp: "Defensa y rebote en hipogastrio: la salpingitis inflama el peritoneo pélvico." },
+    { t: "Síndrome de abdomen agudo quirúrgico", ok: false, exp: "La irritación se limita a la pelvis, los signos apendiculares son negativos y no hay absceso: se trata con antibióticos." },
     { t: "Síndrome de vaginosis bacteriana", ok: false, exp: "No hay olor a pescado y el problema es cervical y pélvico." },
   ],
   diagnostico: [
@@ -87,12 +89,13 @@ ECOE.register("casos", {
     { t: "TC de abdomen de inicio", ok: false, exp: "El USG transvaginal es el estudio de primera línea." },
   ],
   cierre: {
-    resumen: "<p>Mujer de 20 años, sexualmente activa sin condón, con dolor pélvico bilateral, fiebre y cervicitis mucopurulenta. Tiene <b>dolor a la movilización cervical, uterino y anexial</b> (criterios mínimos de EPI). β-hCG negativa; NAAT positiva para gonococo y clamidia; sin absceso: <b>EPI no complicada</b>.</p>",
+    resumen: "<p>Mujer de 20 años, sexualmente activa sin condón, con dolor pélvico bilateral, fiebre y cervicitis mucopurulenta. Tiene <b>dolor a la movilización cervical, uterino y anexial</b> (criterios mínimos de EPI) e <b>irritación peritoneal pélvica</b>. β-hCG negativa; NAAT positiva para gonococo y clamidia; sin absceso: <b>EPI sin absceso tubo-ovárico</b>.</p>",
     hallazgos: {
       cols: ["Hallazgo", "Qué significa"],
       filas: [
         ["Dolor a la movilización cervical", "Inflamación del tracto genital superior"],
         ["Secreción mucopurulenta, cérvix friable", "Cervicitis por clamidia/gonococo"],
+        ["Defensa y rebote en hipogastrio", "Peritonitis pélvica: abdomen agudo de manejo médico"],
         ["Dolor en hipocondrio derecho", "Posible perihepatitis (Fitz-Hugh-Curtis)"],
         ["β-hCG negativa", "Descarta embarazo ectópico"],
       ],
@@ -143,7 +146,7 @@ ECOE.register("casos", {
       { t: "Cáncer cervicouterino", ok: false, exp: "No explica la fiebre ni el dolor anexial." },
     ],
     interpretacion: [
-      { t: "β-hCG negativa, NAAT positiva para gonococo y clamidia, leucocitosis y USG sin absceso: EPI no complicada", ok: true },
+      { t: "β-hCG negativa, NAAT positiva para gonococo y clamidia, leucocitosis y USG sin absceso: EPI con peritonitis pélvica, sin absceso tubo-ovárico", ok: true },
       { t: "Embarazo ectópico", ok: false },
       { t: "Absceso tubo-ovárico que requiere cirugía", ok: false },
       { t: "Estudios normales", ok: false },
@@ -160,6 +163,7 @@ ECOE.register("casos", {
       "“Primero descarto embarazo con β-hCG.”",
       "“Hay dolor a la movilización cervical: criterio mínimo de EPI.”",
       "“Secreción mucopurulenta y cérvix friable: cervicitis.”",
+      "“Rebote en hipogastrio: irritación peritoneal pélvica.”",
     ],
   },
 });

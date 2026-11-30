@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: mujer de 76 años con dos episodios de síncope de esfuerzo y opresión torácica al caminar.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["insuficiencia-cardiaca"],
   paciente: {
     nombre: "C.H.V., 76 años",
     ficha: [["Sexo", "Femenino"], ["Ocupación", "Jubilada (maestra)"], ["Escolaridad", "Normal superior"], ["Vive en", "Con su hija"]],

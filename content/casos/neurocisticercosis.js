@@ -7,6 +7,7 @@ ECOE.register("casos", {
   resumen: "Estación ECOE-MT: hombre de 27 años que tuvo una crisis convulsiva en el trabajo; ahora está confundido y débil del brazo derecho.",
   dificultad: "Intermedio",
   fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["convulsivo"],
   paciente: {
     nombre: "M.A.L., 27 años",
     ficha: [["Sexo", "Masculino"], ["Ocupación", "Jornalero agrícola"], ["Origen", "Comunidad rural de Oaxaca; vive en el Valle de Mexicali"], ["Escolaridad", "Primaria"]],

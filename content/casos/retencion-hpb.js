@@ -1,0 +1,166 @@
+/* Caso de práctica ECOE-MT elaborado para Estudiotron. Guía AUA 2021 de síntomas urinarios bajos por HPB. */
+ECOE.register("casos", {
+  id: "retencion-hpb",
+  sistema: "genitourinario",
+  orden: 24,
+  titulo: "No puede orinar desde anoche",
+  resumen: "Estación ECOE-MT: hombre de 72 años con dolor en el bajo vientre y sin poder orinar desde hace 10 horas; tomó un antigripal hace 2 días.",
+  dificultad: "Básico",
+  fuente: "Caso de práctica ECOE-MT (elaborado)",
+  sxClave: ["obstructivo-urinario"],
+  paciente: {
+    nombre: "F.D.S., 72 años",
+    ficha: [["Sexo", "Masculino"], ["Ocupación", "Jubilado"], ["Escolaridad", "Primaria"], ["Vive en", "Con su esposa"]],
+    motivo: "“No puedo orinar desde anoche y me duele mucho aquí abajo.”",
+    escenario: "Urgencias. Llega caminando, inquieto, con la mano en el bajo vientre.",
+  },
+  interrogatorio: [
+    { cat: "sem", q: "¿Desde cuándo no orina y qué siente?", a: "Desde hace <b>10 horas</b> no sale nada aunque puja; <b>dolor y presión en el bajo vientre</b>, 8/10, que va en aumento.", clave: true },
+    { cat: "sem", q: "¿Cómo orinaba antes de esto?", a: "Desde hace 2 años: <b>chorro débil</b>, tarda en empezar, <b>puja</b>, <b>gotea al final</b>, siente que <b>no vacía</b> y se levanta <b>3–4 veces en la noche</b>.", clave: true },
+    { cat: "alarma", q: "¿Fiebre, ardor al orinar, sangre en la orina o dolor de espalda?", a: "Sin fiebre ni ardor; la orina era clara; sin dolor lumbar.", clave: true },
+    { cat: "alarma", q: "¿Debilidad de piernas, adormecimiento entre las piernas, problemas para evacuar?", a: "No.", clave: true },
+    { cat: "riesgo", q: "¿Tomó algún medicamento nuevo, alcohol o estuvo mucho tiempo sin orinar?", a: "Tomó un <b>antigripal</b> (con pseudoefedrina y clorfenamina) hace 2 días por catarro.", clave: true },
+    { cat: "riesgo", q: "¿Antecedentes de sondas, infecciones de transmisión sexual, cirugías de vías urinarias o cáncer de próstata en la familia?", a: "Nunca le han puesto sonda; sin ITS ni cirugías. Sin cáncer de próstata en la familia.", clave: true },
+    { q: "¿Diabetes u otras enfermedades?", a: "Hipertensión controlada con losartán." },
+  ],
+  signos: [
+    { l: "TA", v: "156/90", estado: "alto" },
+    { l: "FC", v: "96 lpm" },
+    { l: "FR", v: "18 rpm" },
+    { l: "Temp", v: "36.8 °C" },
+    { l: "SpO₂", v: "97 %" },
+  ],
+  signosNota: "TA y FC elevadas por el <b>dolor</b> de la distensión vesical; afebril (aleja prostatitis o pielonefritis).",
+  inspeccionGeneral: "Inquieto por el dolor, bien hidratado, orientado.",
+  exploracion: {
+    regiones: [
+      {
+        id: "abdomen",
+        nombre: "Abdomen",
+        orden: ["I", "A", "Pe", "P"],
+        maniobras: [
+          { n: "Inspección del hipogastrio", fase: "I", rel: true, r: "<b>Abombamiento suprapúbico</b> en la línea media." },
+          { n: "Auscultación", fase: "A", rel: false, r: "Ruidos presentes." },
+          { n: "Percusión suprapúbica", fase: "Pe", rel: true, r: "<b>Matidez</b> convexa hacia arriba que llega a 3 cm del ombligo." },
+          { n: "Palpación del globo vesical", fase: "P", rel: true, r: "<b>Masa suprapúbica lisa, tensa y dolorosa</b> que da urgencia al presionar: <b>globo vesical</b>." },
+        ],
+      },
+      {
+        id: "lumbar",
+        nombre: "Región lumbar",
+        orden: ["Pe"],
+        maniobras: [
+          { n: "Puñopercusión lumbar (Giordano)", fase: "Pe", rel: true, r: "Negativa bilateral." },
+        ],
+      },
+      {
+        id: "genital",
+        nombre: "Genitales y tacto rectal",
+        orden: ["I", "P"],
+        maniobras: [
+          { n: "Pene, meato y testículos", fase: "I", rel: true, r: "Meato de calibre normal, sin secreción; testículos normales." },
+          { n: "Tacto rectal: tamaño, consistencia, surco y dolor de la próstata", fase: "P", rel: true, r: "Próstata <b>aumentada</b> (~50 g), <b>lisa, elástica y simétrica</b>, con el <b>surco medio borrado</b>, <b>no dolorosa</b> y <b>sin nódulos</b>." },
+          { n: "Tono del esfínter y sensibilidad perineal", fase: "P", rel: true, r: "Normales (aleja causa neurológica)." },
+        ],
+      },
+    ],
+  },
+  sindromes: [
+    { t: "Síndrome obstructivo urinario bajo (prostatismo)", ok: true, exp: "Chorro débil, retardo, pujo, goteo terminal y vaciamiento incompleto por 2 años." },
+    { t: "Retención aguda de orina", ok: true, exp: "No orina en 10 h, con globo vesical mate y doloroso." },
+    { t: "Síndrome de llenado (irritativo)", ok: true, exp: "Nicturia de 3–4 veces." },
+    { t: "Síndrome miccional infeccioso", ok: false, exp: "Sin fiebre, disuria ni orina turbia." },
+    { t: "Síndrome urémico / insuficiencia renal", ok: false, exp: "Sin datos clínicos; se confirma con creatinina normal." },
+    { t: "Síndrome de cauda equina", ok: false, exp: "Tono del esfínter y sensibilidad perineal normales." },
+  ],
+  diagnostico: [
+    { t: "Retención aguda de orina por hiperplasia prostática benigna, precipitada por un antigripal", ok: true, exp: "Prostatismo de años, próstata lisa y elástica, y un fármaco con descongestionante y antihistamínico." },
+    { t: "Cáncer de próstata", ok: false, exp: "Daría un nódulo pétreo o una próstata irregular; se vigila con APE más adelante." },
+    { t: "Prostatitis aguda", ok: false, exp: "Fiebre y próstata muy dolorosa; aquí no hay." },
+    { t: "Estenosis de uretra", ok: false, exp: "Sin sondas, ITS ni trauma previos, y la sonda pasa sin dificultad." },
+  ],
+  estudios: [
+    { t: "Sondeo vesical (sonda Foley) con medición del volumen", ok: true, resultado: "La sonda pasa sin dificultad y drena <b>950 mL</b> de orina clara; el dolor cede." },
+    { t: "EGO y urocultivo", ok: true, resultado: "Sin leucocituria ni nitritos." },
+    { t: "Creatinina y electrolitos", ok: true, resultado: "<b>Creatinina 1.0 mg/dL</b>, normal." },
+    { t: "USG renal y vesical", ok: true, resultado: "<b>Sin hidronefrosis</b>; próstata de 55 mL." },
+    { t: "Antígeno prostático específico hoy", ok: false, exp: "La retención y el sondeo lo elevan; se mide semanas después, con decisión compartida." },
+    { t: "Cistoscopia de urgencia", ok: false, exp: "No es necesaria para resolver ni diagnosticar." },
+  ],
+  cierre: {
+    resumen: "<p>Hombre de 72 años con <b>síntomas obstructivos urinarios bajos</b> de 2 años (chorro débil, pujo, goteo, vaciamiento incompleto, nicturia) que hace <b>retención aguda de orina</b> tras un antigripal con descongestionante y antihistamínico. Hay <b>globo vesical</b> y al tacto rectal una próstata <b>grande, lisa, elástica y sin nódulos</b>. La sonda drena 950 mL; creatinina y USG renal normales: <b>HPB con retención aguda</b>.</p>",
+    hallazgos: {
+      cols: ["Hallazgo", "Qué significa"],
+      filas: [
+        ["Matidez suprapúbica convexa y masa tensa", "Globo vesical (retención)"],
+        ["Próstata lisa, elástica, surco borrado", "Hiperplasia prostática benigna"],
+        ["Sin nódulos pétreos", "Aleja (no descarta) cáncer de próstata"],
+        ["Tono anal y sensibilidad perineal normales", "Aleja causa neurológica"],
+      ],
+    },
+    perlas: [
+      "Pregunta <b>siempre por fármacos</b>: descongestionantes y anticolinérgicos desencadenan retención en la HPB.",
+      "En el tacto rectal describe <b>tamaño, consistencia, superficie, surco medio y dolor</b>.",
+      "El <b>APE</b> no se pide en plena retención: sale falsamente alto.",
+    ],
+    tratamiento: "<ul><li>Sondeo vesical; suspender el antigripal.</li><li>Iniciar alfabloqueador (tamsulosina) y retirar la sonda en 2–3 días (prueba de micción); valorar inhibidor de 5-α-reductasa.</li></ul>",
+  },
+  estacion: {
+    puerta: "Paciente masculino de 72 años que no puede orinar. <b>Realice la anamnesis y la exploración física dirigida, establezca su diagnóstico sindromático y comunique al paciente su impresión diagnóstica.</b> Tiempo: 10 minutos.",
+    entrada: EST.entrada("Explicarle que necesito explorar su abdomen, genitales y hacer un tacto rectal, pedir su consentimiento, cuidar su privacidad y ofrecer chaperón"),
+    signosInterp: [
+      { t: "TA y FC elevadas por el dolor, afebril", ok: true },
+      { t: "Crisis hipertensiva que requiere tratamiento IV", ok: false, exp: "Es por el dolor: baja al vaciar la vejiga." },
+      { t: "Sepsis urinaria", ok: false, exp: "Afebril." },
+    ],
+    razonamiento: [
+      { item: "B1", q: "¿Dónde está la obstrucción y qué la causa?", ops: [
+        { t: "En el cuello vesical y la uretra prostática: la zona de transición de la próstata crece y estrecha la salida", ok: true },
+        { t: "En los uréteres por un cálculo", ok: false, exp: "No habría globo vesical." },
+        { t: "En el riñón", ok: false },
+      ] },
+      { item: "B2", q: "¿Por qué el antigripal causó la retención?", ops: [
+        { t: "La pseudoefedrina contrae el músculo liso del cuello vesical y la próstata (α) y la clorfenamina reduce la contracción del detrusor (anticolinérgico)", ok: true },
+        { t: "Le dio una infección urinaria", ok: false },
+        { t: "No tiene relación", ok: false },
+      ] },
+      { item: "B3", q: "¿Qué datos del tacto rectal orientan a benignidad?", ops: [
+        { t: "Superficie lisa, consistencia elástica, simetría y ausencia de nódulos", ok: true },
+        { t: "Que la próstata sea grande", ok: false, exp: "El tamaño no distingue benigno de maligno." },
+        { t: "Que duela mucho", ok: false, exp: "El dolor intenso orienta a prostatitis." },
+      ] },
+      { item: "B4", q: "¿Cuál es la prioridad?", ops: [
+        { t: "Descomprimir la vejiga con sonda, medir el volumen, revisar creatinina y orina, suspender el fármaco e iniciar alfabloqueador", ok: true },
+        { t: "Dar diurético para que orine", ok: false, exp: "Empeora la distensión." },
+        { t: "Pedir APE y esperar el resultado", ok: false },
+      ] },
+    ],
+    diferenciales: [
+      { t: "Cáncer de próstata", ok: true, exp: "Próstata lisa sin nódulos; APE diferido." },
+      { t: "Prostatitis aguda", ok: true, exp: "Sin fiebre ni dolor prostático." },
+      { t: "Estenosis de uretra", ok: true, exp: "Sin antecedentes y la sonda pasa." },
+      { t: "Vejiga neurogénica / cauda equina", ok: true, exp: "Exploración neurológica perineal normal." },
+      { t: "Cólico renoureteral", ok: false, exp: "No da globo vesical." },
+      { t: "Hernia inguinal", ok: false },
+    ],
+    interpretacion: [
+      { t: "Sonda drena 950 mL de orina clara, EGO sin infección, creatinina normal y USG sin hidronefrosis con próstata de 55 mL: retención aguda por HPB sin daño renal", ok: true },
+      { t: "Insuficiencia renal posrenal", ok: false, exp: "Creatinina normal y sin hidronefrosis." },
+      { t: "Infección urinaria", ok: false },
+      { t: "Estudios normales: la próstata es normal", ok: false },
+    ],
+    cierrePaciente: EST.cierre({
+      sencillo: "Explicarle que su próstata creció y tapa la salida de la orina, y que el antigripal terminó de cerrarla",
+      tecnicismo: "Presenta retención aguda de orina secundaria a HPB precipitada por simpaticomiméticos y anticolinérgicos",
+      plan: "Explicar que se dejará una sonda unos días, que iniciará un medicamento para relajar la próstata y que lo verá urología",
+      alarma: "Señalar signos de alarma: fiebre, sangre en la orina, que la sonda deje de drenar o dolor intenso",
+      extra: ["Recomendar no volver a tomar antigripales con descongestionante sin preguntar al médico"],
+      falsa: "Decirle que es normal por la edad y que tome mucha agua",
+    }),
+    verbaliza: [
+      "“Matidez suprapúbica y masa tensa: globo vesical.”",
+      "“Al tacto rectal la próstata está grande, lisa, elástica, sin nódulos y no dolorosa.”",
+      "“El antigripal tiene descongestionante y antihistamínico: desencadenan la retención.”",
+    ],
+  },
+});
