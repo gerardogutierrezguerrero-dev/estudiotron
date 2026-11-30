@@ -546,7 +546,6 @@ ECOE.register("casos", {
           "contacto",
           "otra persona",
           "companero enfermo",
-          "familiar enfermo",
           "gripa",
           "alguien con",
           "alguien ha estado enfermo",
@@ -671,9 +670,19 @@ ECOE.register("casos", {
           "padres",
           "heredit",
           "antecedentes familiares",
-          "familiares"
+          "familiares",
+          "familiares con",
+          "en su familia",
+          "alguien de su familia",
+          "familia enfermedad",
+          "familiares enfermedad",
+          "papa",
+          "mama",
+          "hermanos",
+          "abuelos"
         ],
         "q": "Antecedentes familiares",
+        "fam": true,
         "a": "Mis papás están sanos.",
         "cat": "riesgo"
       },
@@ -742,6 +751,33 @@ ECOE.register("casos", {
         "irm",
         "rmn"
       ]
+    ],
+    "extra": [
+      {
+        "n": "Química sanguínea y electrolitos",
+        "k": [
+          "quimica sanguinea",
+          "quimica",
+          "qs",
+          "electrolitos",
+          "sodio",
+          "potasio",
+          "creatinina",
+          "urea"
+        ],
+        "resultado": "Glucosa 110 mg/dL, urea 32 mg/dL, creatinina 0.9 mg/dL; Na 136, K 3.9, Cl 101 mEq/L."
+      },
+      {
+        "n": "Glucosa capilar",
+        "k": [
+          "glucosa capilar",
+          "glucometria",
+          "dextrostix",
+          "destrostix",
+          "glucemia capilar"
+        ],
+        "resultado": "108 mg/dL."
+      }
     ],
     "estudiosMin": 3,
     "estudiosClave": [

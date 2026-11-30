@@ -29,25 +29,34 @@ window.Juego = (() => {
   }
   // Palabras que difieren en una letra y significan otra cosa: sin tolerancia a errores.
   const EXACTAS = new Set(["cuando", "cuanto", "cuanta", "cuantos", "donde", "desde", "siente", "sienta", "tiene", "tiempo", "duele", "dolor", "puede", "pueda", "termine", "termino", "terminar", "terminado"]);
-  const coincide = (raiz, tok) => raiz.length <= 3 ? tok === raiz
-    : tok.startsWith(raiz) || (raiz.length >= 6 && tok.length >= 6 && !EXACTAS.has(raiz) && !EXACTAS.has(tok)
-      && [0, 1, -1].some(x => lev1(raiz, tok.slice(0, raiz.length + x))));
+  // Error de dedo: palabras de 6+ letras, misma inicial y largo parecido («fievre» = «fiebre»;
+  // «capilar» ≠ «papila», «enfermedades» ≠ «enfermo», «punzante» ≠ «panza»).
+  const coincide = (raiz, tok, estricto) => raiz.length <= 3 ? tok === raiz
+    : tok.startsWith(raiz) || (!estricto && raiz.length >= 6 && tok[0] === raiz[0] && Math.abs(tok.length - raiz.length) <= 2
+      && !EXACTAS.has(raiz) && !EXACTAS.has(tok) && [0, 1, -1].some(x => lev1(raiz, tok.slice(0, raiz.length + x))));
 
   // Artículos y posesivos: no cuentan («¿cómo es su dolor?» = «cómo es el dolor»).
   const VACIAS = new Set(["el", "la", "los", "las", "su", "sus", "un", "una", "unos", "unas", "mi", "mis", "este", "esta", "ese", "esa"]);
 
-  // Puntaje de una alternativa en una frase (0 si falta alguna raíz).
-  function puntos(alt, tokens) {
-    let total = 0;
+  // Puntaje de una alternativa en una frase (0 si falta alguna raíz) y palabras de la frase que usó.
+  function cubre(alt, tokens, estricto) {
+    let s = 0; const usados = new Set();
     for (const raiz of norm(alt).split(" ")) {
       if (VACIAS.has(raiz)) continue;
-      if (!tokens.some(t => coincide(raiz, t))) return 0;
-      total += raiz.length;
+      const k = tokens.findIndex(t => coincide(raiz, t, estricto));
+      if (k < 0) return { s: 0, usados };
+      s += raiz.length; usados.add(k);
     }
-    return total;
+    return { s, usados };
   }
+  const puntos = (alt, tokens, estricto) => cubre(alt, tokens, estricto).s;
   const toks = s => norm(s).split(" ").filter(Boolean);
-  const mejor = (ks, tokens) => Math.max(0, ...(ks || []).map(a => puntos(a, tokens)));
+  const mejor = (ks, tokens, estricto) => Math.max(0, ...(ks || []).map(a => puntos(a, tokens, estricto)));
+  // Mejor puntaje y todas las palabras que reconoce la intención («BH con PCR» = un solo estudio).
+  const mejorCubre = (ks, tokens) => {
+    const cs = (ks || []).map(a => cubre(a, tokens)).filter(c => c.s > 0);
+    return { s: Math.max(0, ...cs.map(c => c.s)), usados: new Set(cs.flatMap(c => [...c.usados])) };
+  };
   const contiene = (ks, texto) => mejor(ks, toks(texto)) > 0;
 
   const PREGUNTA = /^(tiene|tienes|ha |han |has |le |te |se |usted|siente|sintio|cuando|como|donde|que |cual|cuant|desde|hace |alguna|algun|esta |es |ya |por que|toma|fuma|vive|con quien|presenta|padece|sufre|nota|noto)/;
@@ -168,6 +177,27 @@ window.Juego = (() => {
   const VERBO_EXP = ["exploro", "explorar", "exploracion", "reviso", "revisar", "examino", "valoro", "busco", "evaluo", "hago", "realizo", "checo", "verifico", "procedo", "vamos con"];
   const FUTURO = ["voy a", "vamos a", "puedo", "me permite", "permiso", "de acuerdo", "le parece"];
 
+  // Estudios frecuentes: si el caso no trae su resultado, se registra la solicitud.
+  const ESTUDIOS_COMUNES = [
+    { n: "Biometría hemática", k: ["biometria", "bh", "hemograma"] },
+    { n: "Química sanguínea y electrolitos", k: ["quimica sanguinea", "quimica", "qs", "electrolitos", "sodio", "potasio", "creatinina", "urea"] },
+    { n: "Glucosa", k: ["glucosa", "glucemia", "dextrostix", "destrostix", "glucometria"] },
+    { n: "Examen general de orina", k: ["examen general de orina", "ego", "urianalisis"] },
+    { n: "Gasometría", k: ["gasometria"] },
+    { n: "Tiempos de coagulación", k: ["tiempos de coagulacion", "tp", "ttp", "ttpa", "inr"] },
+    { n: "Pruebas de función hepática", k: ["funcion hepatica", "pfh", "transaminasas", "bilirrubinas"] },
+    { n: "Reactantes de fase aguda", k: ["pcr", "proteina c reactiva", "procalcitonina", "vsg"] },
+    { n: "Radiografía", k: ["radiografia", "rx", "placa"] },
+    { n: "Ultrasonido", k: ["ultrasonido", "usg", "ecografia"] },
+    { n: "Electrocardiograma", k: ["electrocardiograma", "ecg"] },
+    { n: "Tomografía", k: ["tomografia", "tac", "tc"] },
+    { n: "Resonancia magnética", k: ["resonancia", "rm", "irm"] },
+    { n: "Cultivos", k: ["cultivo", "cultivos", "hemocultivo", "urocultivo"] },
+    { n: "Lactato", k: ["lactato"] },
+    { n: "Prueba de embarazo", k: ["prueba de embarazo", "hcg"] },
+  ];
+  const PIDE = ["necesito", "solicito", "solicitaria", "pido", "pediria", "requiero", "mando", "mandaria", "ordeno"];
+
   /* ---------- Acciones generales, iguales en todos los casos ---------- */
   const GENERALES = [
     { id: "lavado", k: ["lava", "lavo", "higiene de mano", "higiene mano", "gel", "desinfect mano", "sanitiz", "me limpio las manos"] },
@@ -177,8 +207,8 @@ window.Juego = (() => {
     { id: "permiso", k: ["permiso", "consentimiento", "esta de acuerdo", "de acuerdo", "me permite", "puedo revisar", "puedo explor", "le voy a hacer unas preguntas", "voy a hacer unas preguntas", "le voy a revisar", "lo voy a revisar", "la voy a revisar", "voy a explorar", "le voy a explorar", "lo voy a explorar", "le explico lo que", "le parece bien"] },
     { id: "preparar", k: ["privacidad", "cubr", "sabana", "bata", "descubr", "acuest", "recuest", "posicion", "si le duele", "avise si", "si siente dolor", "si le molesta", "me dice si"] },
     { id: "abierta", k: ["que le pasa", "que lo trae", "que la trae", "que le trae", "en que le puedo ayudar", "en que puedo ayudar", "cuenteme", "platiqueme", "motivo de consulta", "por que viene", "como se siente", "que siente", "que le sucede", "que le paso", "que le ocurre", "que le ocurrio", "que se le ofrece", "a que viene"] },
-    { id: "algoMas", k: ["algo mas", "alguna otra cosa", "otra cosa", "otro sintoma", "otros sintomas", "otra molestia", "otras molestias", "que mas", "algo adicional", "quiere agregar", "algo que quiera agregar", "le pasa algo mas", "siente algo mas"] },
-    { id: "signos", k: ["signos vitales", "los signos", "tomo signos", "mido signos", "tomo la presion", "mido la presion", "presion arterial", "tension arterial", "frecuencia cardiaca", "frecuencia respiratoria", "saturacion", "oximetr", "tomo la temperatura", "mido la temperatura", "glucosa capilar", "somatometria"] },
+    { id: "algoMas", k: ["algo que acompane", "lo acompana", "acompana", "aparte de", "ademas de", "algo mas", "alguna otra cosa", "otra cosa", "otro sintoma", "otros sintomas", "otra molestia", "otras molestias", "que mas", "algo adicional", "quiere agregar", "algo que quiera agregar", "le pasa algo mas", "siente algo mas"] },
+    { id: "signos", k: ["signos vitales", "los signos", "tomo signos", "mido signos", "tomo la presion", "mido la presion", "presion arterial", "tension arterial", "frecuencia cardiaca", "frecuencia respiratoria", "saturacion", "oximetr", "tomo la temperatura", "mido la temperatura", "somatometria"] },
     { id: "estudios", k: ["estudios", "laboratorio", "laboratorios", "solicito", "pido", "pediria", "solicitaria", "auxiliares", "paraclinicos"] },
     { id: "dudas", k: ["duda", "dudas", "alguna pregunta", "tiene preguntas", "quiere preguntar", "algo que quiera preguntar", "le quedo claro"] },
     { id: "gracias", k: ["gracias"] },
@@ -208,18 +238,39 @@ window.Juego = (() => {
       ...GENERALES.map(x => ({ tipo: "general", id: x.id, k: x.k })),
       ...J.preguntas.map((p, n) => ({ tipo: "pregunta", n, k: p.k, p })),
       ...(J.estudios || []).map((k, n) => ({ tipo: "estudio", n, k })),
+      ...(J.extra || []).map((e, n) => ({ tipo: "extra", n, k: e.k, e })),
+      ...ESTUDIOS_COMUNES.map((e, n) => ({ tipo: "comun", n, k: e.k, e })),
     ];
+    const ES_ESTUDIO = b => ["estudio", "extra", "comun"].includes(b.tipo);
 
     function entender(frase) {
       const tokens = toks(frase);
       if (!tokens.length) return [];
       const pregunta = /\?/.test(frase) || PREGUNTA.test(norm(frase) + " ");
       const cand = banco.map(b => {
-        let s = mejor(b.k, tokens);
+        const c = mejorCubre(b.k, tokens);
+        let s = c.s;
         if (s && b.tipo === "pregunta" && pregunta) s *= 1.5;
-        return { b, s };
+        if (s && b.tipo === "comun") s *= 0.9; // el estudio del caso gana al genérico
+        return { b, s, usados: c.usados };
       }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
       if (!cand.length) return [];
+      // Agrega respuestas que usen palabras que las anteriores no usaron («¿desde cuándo y dónde le duele?»).
+      const elegir = (lista, max) => {
+        const out = [], usadas = new Set();
+        for (const x of lista) {
+          if (out.length >= max) break;
+          if (out.length && ![...x.usados].some(k => !usadas.has(k))) continue;
+          out.push(x.b); x.usados.forEach(k => usadas.add(k));
+        }
+        return out;
+      };
+      // «¿Algo que lo acompañe aparte de la fiebre?» pide lo demás, no la fiebre.
+      const mas = cand.find(x => x.b.id === "algoMas");
+      if (mas && /\b(aparte|ademas|acompan|algo mas|otra cosa|otro sintoma|otros sintomas)/.test(norm(frase))) return [mas.b];
+      // Familia («¿su mamá tiene alguna enfermedad?»): contesta los antecedentes familiares, no los personales.
+      const fam = cand.find(x => x.b.tipo === "pregunta" && x.b.p.fam);
+      if (fam && /\b(familia|familiar|familiares|papa|papas|mama|padre|padres|madre|hermano|hermanos|hermana|abuel|tio|tia)\b/.test(norm(frase))) return [fam.b];
       const top = cand[0].b;
       // Varias acciones generales en una misma frase («me lavo las manos, soy Gerardo, estudiante…»),
       // en orden fijo; la higiene de manos manda («me lavo las manos al terminar» no termina la estación).
@@ -227,10 +278,11 @@ window.Juego = (() => {
       const gens = GENERALES.filter(x => MULTI.includes(x.id)).map(x => cand.find(c => c.b.id === x.id)).filter(Boolean).map(c => c.b);
       if (gens.length && (top.tipo === "general" || gens[0].id === "lavado"))
         return gens.some(x => x.id === "lavado") ? gens.filter(x => x.id !== "fin" || !/al termin|antes de termin/.test(norm(frase))) : gens;
-      const est = cand.filter(x => x.b.tipo === "estudio").map(x => x.b);
-      if (top.tipo === "estudio" || (top.id === "estudios" && est.length)) return est.slice(0, 6);
-      // Una frase puede tocar varias preguntas («¿desde cuándo y dónde le duele?»).
-      if (top.tipo === "pregunta") return [top, ...cand.slice(1).filter(x => x.b.tipo === "pregunta" && x.s >= 6).map(x => x.b)].slice(0, 3);
+      // Estudios: todos los que se pidan en la frase, sin repetir palabras («punción lumbar, TC de cráneo y BH»).
+      // Los estudios del caso (con resultado) van antes que los genéricos.
+      const est = cand.filter(x => ES_ESTUDIO(x.b)).sort((a, b) => (a.b.tipo === "comun") - (b.b.tipo === "comun") || b.s - a.s);
+      if (est.length && (ES_ESTUDIO(top) || top.id === "estudios" || contiene(PIDE, frase))) return elegir(est, 8);
+      if (top.tipo === "pregunta") return elegir(cand.filter(x => x.b.tipo === "pregunta" && (x.b === top || x.s >= 6)), 3);
       return [top];
     }
 
@@ -310,12 +362,14 @@ window.Juego = (() => {
       const t = toks(frase), n = norm(frase);
       if (!t.length) return false;
       const pregunta = msgPregunta || /\?/.test(frase) || PREGUNTA.test(n + " ");
+      // «Necesito punción lumbar, TC de cráneo…» pide estudios, no explora el cráneo.
+      if (contiene(PIDE, frase) || banco.some(b => ES_ESTUDIO(b) && b.tipo !== "comun" && mejor(b.k, t, true) >= 4)) return false;
       const futuro = contiene(FUTURO, frase);
       const tecs = Object.keys(TEC).filter(x => mejor(TEC[x].k, t) > 0);
-      const esps = Object.keys(ESPECIALES).map(x => ({ x, s: mejor(ESPECIALES[x].k, t) })).filter(o => o.s > 0);
-      const zonas = Object.keys(ZONAS).map(z => ({ z, s: mejor(ZONAS[z].k, t) })).filter(o => o.s > 0);
-      const comp = Object.keys(COMPUESTAS).filter(c => mejor(COMPUESTAS[c].k, t) > 0);
-      const ests = Object.keys(ESTRUCTURAS).filter(x => mejor(ESTRUCTURAS[x].k, t) > 0);
+      const esps = Object.keys(ESPECIALES).map(x => ({ x, s: mejor(ESPECIALES[x].k, t, true) })).filter(o => o.s > 0);
+      const zonas = Object.keys(ZONAS).map(z => ({ z, s: mejor(ZONAS[z].k, t, true) })).filter(o => o.s > 0);
+      const comp = Object.keys(COMPUESTAS).filter(c => mejor(COMPUESTAS[c].k, t, true) > 0);
+      const ests = Object.keys(ESTRUCTURAS).filter(x => mejor(ESTRUCTURAS[x].k, t, true) > 0);
       const verbo = contiene(VERBO_EXP, frase);
       const corto = t.length <= 4;
       const hay = tecs.length || esps.length || zonas.length || comp.length || ests.length;
@@ -397,6 +451,12 @@ window.Juego = (() => {
         decir(b.p.quien === "acomp" ? "acomp" : "pac", b.p.a);
         return;
       }
+      if (b.tipo === "extra" || b.tipo === "comun") {
+        avanzar(12);
+        if (b.tipo === "extra") { if (st.resultadosDesde === null) st.resultadosDesde = i(); tarjeta(b.e.n, b.e.resultado); }
+        else tarjeta(b.e.n, "Solicitado. En esta estación no hay resultado para este estudio.");
+        return;
+      }
       if (b.tipo === "estudio") {
         const e = caso.estudios[b.n]; st.estudios.add(b.n); avanzar(12);
         if (e.ok && e.resultado) { if (st.resultadosDesde === null) st.resultadosDesde = i(); tarjeta(e.t, e.resultado); }
@@ -475,7 +535,7 @@ window.Juego = (() => {
         if (explorar(f, msgPregunta)) continue;
         const bs = entender(f);
         for (const b of bs) {
-          const clave = b.tipo + (b.n ?? b.id ?? "");
+          const clave = b.tipo === "comun" ? "comun" + b.e.n : b.tipo + (b.n ?? b.id ?? "");
           if (vistos.has(clave)) continue;
           vistos.add(clave); responder(b, f);
           if (st.fin) return;
