@@ -420,7 +420,19 @@
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["Materias"]])}
       <div class="hero"><h1 class="h-ico">${Icon.svg("book")} Materias</h1></div>
       ${sems.map(s => `<details class="sem" id="sem-${s.sem}"><summary>${ROMANO[s.sem]} semestre</summary>
-        <ul>${s.materias.map(m => `<li>${m}</li>`).join("")}</ul></details>`).join("")}`;
+        <ul>${s.materias.map(m => `<li><a href="#/materias/${U.slug(m)}">${m}</a></li>`).join("")}</ul></details>`).join("")}`;
+  }
+
+  function materia(id) {
+    const s = (window.MATERIAS || []).find(x => x.materias.some(m => U.slug(m) === id));
+    if (!s) return pronto("No encontrado");
+    const nombre = s.materias.find(m => U.slug(m) === id);
+    const bloque = (ic, t, d) => `<div class="card disabled">${Icon.tile(ic)}<h3>${t}</h3>
+        <p class="muted small">${d}</p><span class="chip">Próximamente</span></div>`;
+    app.innerHTML = `${crumbs([["Inicio", "#/"], ["Materias", "#/materias"], [nombre]])}
+      <div class="hero"><h1 class="h-ico">${Icon.svg("book")} ${nombre}</h1>
+        <p class="muted">${ROMANO[s.sem]} semestre</p></div>
+      <div class="grid">${bloque("list", "Guías", "Guías de estudio de la materia.")}${bloque("clipboard", "Exámenes", "Exámenes de práctica.")}</div>`;
   }
 
   /* ---------- Router ---------- */
@@ -442,7 +454,7 @@
       if (a === "caso") return caso(b);
       if (a === "diferencial") return diferencial(b);
     }
-    if (sec === "materias") return materias();
+    if (sec === "materias") return a ? materia(a) : materias();
     const nombres = { materias: "Materias", semestre: "Semestre", steps: "STEPS" };
     pronto(nombres[sec] || "No encontrado");
   }
