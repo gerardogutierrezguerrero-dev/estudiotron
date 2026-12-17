@@ -481,3 +481,12 @@ table.t tr:last-child td { border-bottom: none; }
 .jg-sistema { align-self: center; max-width: 95%; background: var(--warn-soft); border-color: var(--warn); font-size: .92rem; }
 .jg-conf { margin-top: 8px; }
 .jg-conf .btn.small { padding: 6px 12px; font-size: .85rem; }
+
+/* Materias: semestres desplegables */
+.sem { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin: 0 0 10px; }
+.sem summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 700; font-size: 1.1rem; }
+.sem summary::-webkit-details-marker { display: none; }
+.sem summary::after { content: "▾"; color: var(--muted); transition: transform .2s; }
+.sem[open] summary::after { transform: rotate(180deg); }
+.sem ul { margin: 0; padding: 0 18px 14px 38px; }
+.sem li { padding: 4px 0; }

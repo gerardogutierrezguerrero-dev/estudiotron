@@ -55,7 +55,7 @@
   /* ---------- Vistas ---------- */
   function home() {
     const secs = [
-      ["book", "Materias", "Materias de I a VI semestre, plan 2024-2.", "#/materias", true],
+      ["book", "Materias", "Materias de I a VI semestre.", "#/materias", true],
       ["calendar", "Semestre", "Organización por semestre.", "#/semestre", false],
       ["stethoscope", "ECOE", "Exploración física orientada al diagnóstico: por sistema, por síndrome y casos simulados.", "#/ecoe", true],
       ["globe", "STEPS", "Preparación USMLE.", "#/steps", false],
@@ -417,18 +417,10 @@
   const ROMANO = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
   function materias() {
     const sems = window.MATERIAS || [];
-    const total = sems.reduce((s, x) => s + x.materias.length, 0);
-    const card = m => `<div class="card">
-        ${Icon.tile("book")}<h3>${m.n}</h3>
-        <p class="muted small">${Object.entries(m.h).map(([k, v]) => `${k} ${v}`).join(" · ")}</p>
-        <span class="chip accent">${m.cr} créditos</span>${m.integradora ? `<span class="chip ok">Integradora</span>` : ""}</div>`;
     app.innerHTML = `${crumbs([["Inicio", "#/"], ["Materias"]])}
-      <div class="hero"><h1 class="h-ico">${Icon.svg("book")} Materias</h1>
-        <p class="muted">Licenciatura en Medicina, plan 2024-2: ${total} materias obligatorias de I a VI semestre.
-        Horas por semana: HC clase, HL laboratorio, HT taller, HPC práctica de campo, HCL clínica.</p></div>
-      ${sems.map(s => `<section class="section" id="sem-${s.sem}"><h2>${ROMANO[s.sem]} semestre
-        <span class="muted small">· ${s.materias.reduce((a, m) => a + m.cr, 0)} créditos</span></h2>
-        <div class="grid">${s.materias.map(card).join("")}</div></section>`).join("")}`;
+      <div class="hero"><h1 class="h-ico">${Icon.svg("book")} Materias</h1></div>
+      ${sems.map(s => `<details class="sem" id="sem-${s.sem}"><summary>${ROMANO[s.sem]} semestre</summary>
+        <ul>${s.materias.map(m => `<li>${m}</li>`).join("")}</ul></details>`).join("")}`;
   }
 
   /* ---------- Router ---------- */
